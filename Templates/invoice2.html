@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>GST Invoice</title>
+    <style>
+          /* ========================================
+           CSS VARIABLES - Modern Color Palette
+        ======================================== */
+          :root {
+              --primary: #1a365d;
+              --primary-dark: #0f2440;
+              --primary-light: #ebf0f8;
+              --accent: #2b6cb0;
+              --border: #d2d9e6;
+              --border-dark: #a0aec0;
+              --text: #1a202c;
+              --text-muted: #4a5568;
+              --text-light: #718096;
+              --surface: #ffffff;
+              --surface-alt: #f7fafc;
+              --row-stripe: #f7fafc;
+          }
+
+          /* ========================================
+           PAGE SETUP - Standard A4 Print
+        ======================================== */
+          @page {
+              size: A4 portrait;
+              margin: 4mm 10mm 10mm 10mm;
+          }
+
+          * {
+              box-sizing: border-box;
+              margin: 0;
+              padding: 0;
+          }
+
+          body {
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+              font-size: 8.5pt;
+              color: var(--text);
+              background: #ffffff;
+              line-height: 1.15;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+          }
+
+          /* ========================================
+           MASTER TABLE - CRITICAL: Keep structure
+        ======================================== */
+          table.invoice-master {
+              width: 100%;
+              border-collapse: collapse;
+              table-layout: fixed;
+          }
+
+          /* CRITICAL: Keeps header repeating on every page */
+          thead {
+              display: table-header-group;
+          }
+
+          tfoot {
+              display: table-footer-group;
+          }
+
+          /* Prevents product rows from splitting across pages */
+          tr {
+              page-break-inside: avoid;
+              break-inside: avoid;
+          }
+
+          /* Modern borders with softer colors */
+          th,
+          td {
+              border: 1px solid var(--border);
+              padding: 3px 5px;
+              text-align: center;
+              vertical-align: middle;
+              word-break: break-word;
+              line-height: 1.1;
+          }
+
+          /* ========================================
+           HEADER - Clean & Professional
+        ======================================== */
+          .header-title {
+              background: var(--primary);
+              color: #ffffff;
+              font-size: 16pt;
+              font-weight: 700;
+              text-align: center;
+              letter-spacing: 2px;
+              padding: 6px 0;
+              text-transform: uppercase;
+              border-bottom: 3px solid var(--accent);
+          }
+
+          /* ========================================
+           COMPANY INFO - Modern Layout
+        ======================================== */
+          .info-table {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 0;
+          }
+
+              .info-table tr {
+                  height: auto;
+              }
+
+              .info-table td {
+                  padding: 4px 8px;
+                  border: 1px solid var(--border);
+                  text-align: left;
+                  font-size: 8pt;
+                  line-height: 1.2;
+                  background: var(--surface);
+              }
+
+          .company-name {
+              font-size: 10.5pt;
+              font-weight: 700;
+              color: var(--primary);
+              background: var(--surface-alt);
+              padding: 5px 10px;
+              letter-spacing: 0.3px;
+          }
+
+          .info-table b {
+              color: var(--text-muted);
+              font-size: 7pt;
+              font-weight: 600;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+          }
+
+          .info-table .label {
+              color: var(--text-muted);
+              font-size: 7pt;
+              font-weight: 600;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+          }
+
+          .info-table .value {
+              color: var(--text);
+              font-weight: 600;
+          }
+
+          /* ========================================
+           ITEM HEADER - Modern Table Headers
+        ======================================== */
+          .item-head th {
+              background: var(--primary) !important;
+              color: #ffffff !important;
+              font-weight: 600;
+              font-size: 7.5pt;
+              padding: 5px 3px;
+              border: 1px solid var(--primary);
+              white-space: nowrap;
+              letter-spacing: 0.5px;
+              text-transform: uppercase;
+          }
+
+          /* ========================================
+           TABLE BODY - Clean Stripes
+        ======================================== */
+          tbody td {
+              font-size: 8pt;
+              padding: 3px 4px;
+              color: var(--text);
+              line-height: 1.1;
+          }
+
+          tbody tr:nth-child(even) {
+              background: var(--row-stripe);
+          }
+
+          tbody tr:nth-child(odd) {
+              background: var(--surface);
+          }
+
+          /* First column accent (S.No) */
+          tbody td:first-child {
+              font-weight: 600;
+              color: var(--accent);
+          }
+
+          /* ========================================
+           SUMMARY ROW - Keep structure
+        ======================================== */
+          tr.summary-wrapper-row {
+              background: var(--surface) !important;
+          }
+
+              tr.summary-wrapper-row > td {
+                  border: none !important;
+                  padding: 0 !important;
+                  text-align: left !important;
+              }
+
+          /* ========================================
+           TEXT ALIGNMENT HELPERS
+        ======================================== */
+          .text-left {
+              text-align: left;
+          }
+
+          .text-center {
+              text-align: center;
+          }
+
+          .text-right {
+              text-align: right;
+          }
+
+          .font-bold {
+              font-weight: 700;
+          }
+
+          /* ========================================
+           CONTINUATION
+        ======================================== */
+          .continuation-row td {
+              border: none !important;
+              padding-top: 4px;
+              text-align: right;
+              font-style: italic;
+              font-weight: 600;
+              font-size: 8pt;
+              color: var(--accent);
+          }
+
+          .page-number::before {
+              content: counter(page);
+          }
+
+          /* ========================================
+           SUMMARY BLOCK - Modern Card Style
+        ======================================== */
+          .final-summary-block {
+              page-break-inside: avoid;
+              break-inside: avoid;
+              margin-top: 4px;
+              /* REMOVED: overflow, border-radius - keep print safe */
+          }
+
+          .summary-grid {
+              width: 100%;
+              border-collapse: collapse;
+          }
+
+              .summary-grid td {
+                  border: 1px solid var(--border) !important;
+                  padding: 4px 8px !important;
+                  font-size: 8.4pt;
+                  color: var(--text);
+                  line-height: 1.1;
+                  background: var(--surface);
+              }
+
+          .summary-highlight {
+              background: var(--primary-light) !important;
+              font-weight: 700;
+              color: var(--primary);
+          }
+
+          /* ========================================
+           TERMS - Clean Typography
+        ======================================== */
+          .terms {
+              margin-top: 4px;
+              padding: 6px 10px;
+              border-top: 1px solid var(--border);
+              font-size: 7.5pt;
+              color: var(--text-muted);
+              line-height: 1.3;
+              background: var(--surface-alt);
+          }
+
+              .terms strong {
+                  color: var(--text);
+                  font-weight: 600;
+              }
+
+              .terms .term-item {
+                  padding: 1px 0;
+              }
+
+          /* ========================================
+           SIGNATURE - Modern Layout
+        ======================================== */
+          .signature-row {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-top: 8px;
+              font-weight: 600;
+              font-size: 8.5pt;
+              color: var(--text);
+              padding: 4px 0;
+          }
+
+          .net-payable-badge {
+              background: var(--primary);
+              color: #ffffff;
+              padding: 4px 14px;
+              border: 1px solid var(--primary);
+              font-size: 9.5pt;
+              font-weight: 700;
+              letter-spacing: 0.3px;
+              /* REMOVED: border-radius for print safety */
+          }
+
+          /* ========================================
+           PRINT OPTIMIZATIONS
+        ======================================== */
+          @media print {
+              body {
+                  font-size: 8pt;
+                  background: #ffffff;
+              }
+
+              .header-title {
+                  background: var(--primary) !important;
+                  -webkit-print-color-adjust: exact;
+                  print-color-adjust: exact;
+              }
+
+              .item-head th {
+                  background: var(--primary) !important;
+                  -webkit-print-color-adjust: exact;
+                  print-color-adjust: exact;
+              }
+
+              .summary-highlight {
+                  background: var(--primary-light) !important;
+                  -webkit-print-color-adjust: exact;
+                  print-color-adjust: exact;
+              }
+
+              .net-payable-badge {
+                  background: var(--primary) !important;
+                  -webkit-print-color-adjust: exact;
+                  print-color-adjust: exact;
+              }
+
+              .company-name {
+                  background: var(--surface-alt) !important;
+                  -webkit-print-color-adjust: exact;
+                  print-color-adjust: exact;
+              }
+
+              /* Ensure table headers repeat */
+              thead {
+                  display: table-header-group;
+              }
+
+              tfoot {
+                  display: table-footer-group;
+              }
+
+              /* Keep borders dark in print */
+              th,
+              td {
+                  border-color: var(--border-dark);
+              }
+
+              .summary-grid td {
+                  border-color: var(--border-dark) !important;
+              }
+          }
+
+          /* ========================================
+           RESPONSIVE - Mobile Friendly
+        ======================================== */
+          @media screen and (max-width: 768px) {
+              .info-table td {
+                  padding: 3px 5px;
+                  font-size: 7pt;
+              }
+
+              .company-name {
+                  font-size: 9pt;
+              }
+
+              .info-table b {
+                  font-size: 6.5pt;
+              }
+
+              th,
+              td {
+                  padding: 2px 3px;
+                  font-size: 6.5pt;
+              }
+
+              .header-title {
+                  font-size: 13pt;
+                  padding: 4px 0;
+              }
+
+              .net-payable-badge {
+                  font-size: 8pt;
+                  padding: 3px 10px;
+              }
+
+              .signature-row {
+                  flex-direction: column;
+                  gap: 6px;
+                  align-items: flex-start;
+              }
+
+              .summary-grid td {
+                  padding: 3px 5px !important;
+                  font-size: 7pt;
+              }
+
+              .terms {
+                  font-size: 6.5pt;
+                  padding: 4px 6px;
+              }
+          }
+    </style>
+    <!--<style>
+        /* PAGE SETUP - Standard A4 Print */
+        @page {
+            size: A4 portrait;
+            margin: 3mm 10mm 10mm 10mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 8.5pt;
+            color: #1a1a1a;
+            background: #ffffff;
+            margin-top: 0 !important;
+            line-height: 1.05;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /*==========================
+            MASTER TABLE
+        ===========================*/
+
+        table.invoice-master {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        /* Repeats Header Info on EVERY Page */
+        thead {
+            display: table-header-group;
+        }
+
+        /* Continuous Bottom Note on intermediate breaks */
+        tfoot {
+            display: table-footer-group;
+        }
+
+        /* Prevents product rows from slicing across page boundaries */
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* Clean border grid with tight, compact padding */
+        th, td {
+            border: 1px solid #2c3e50;
+            padding: 2px 4px;
+            text-align: center;
+            vertical-align: middle;
+            word-break: break-word;
+            line-height: 1.05;
+        }
+
+        /*==========================
+            HEADER
+        ===========================*/
+
+        .header-title {
+            font-size: 15pt;
+            font-weight: bold;
+            text-align: center;
+            background-color: #1f3a5f;
+            color: #ffffff;
+            border-bottom: 2px solid #1f3a5f;
+            padding: 3px 0;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /*==========================
+            COMPANY INFO
+        ===========================*/
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+            .info-table tr {
+                height: 18px;
+            }
+
+            .info-table td {
+                width: 25%;
+                text-align: left;
+                padding: 2px 6px;
+                border: 1px solid #2c3e50;
+                font-size: 8.3pt;
+                line-height: 1.1;
+                background-color: #f4f7fa;
+            }
+
+            .info-table b {
+                color: #1f3a5f;
+            }
+
+        /*==========================
+            ITEM HEADER
+        ===========================*/
+
+        .item-head th {
+            background-color: #1f3a5f !important;
+            color: #ffffff !important;
+            font-weight: bold;
+            font-size: 7.8pt;
+            padding: 3px 3px;
+            border: 1px solid #1f3a5f;
+            white-space: nowrap;
+        }
+
+        /*==========================
+            BODY
+        ===========================*/
+
+        tbody td {
+            font-size: 8pt;
+            padding: 2px 2px;
+            color: #1a1a1a;
+            line-height: 1.05;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f4f7fa;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        /* Special styling for summary row inside table body */
+        tr.summary-wrapper-row {
+            background: #ffffff !important;
+        }
+
+            tr.summary-wrapper-row > td {
+                border: none !important;
+                padding: 0 !important;
+                text-align: left !important;
+            }
+
+        /*==========================
+            HELPERS
+        ===========================*/
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .font-bold {
+            font-weight: bold;
+        }
+
+        /*==========================
+            CONTINUATION
+        ===========================*/
+
+        .continuation-row td {
+            border: none !important;
+            padding-top: 4px;
+            text-align: right;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 8pt;
+            color: #1f3a5f;
+        }
+
+        .page-number::before {
+            content: counter(page);
+        }
+
+        /*==========================
+            SUMMARY
+        ===========================*/
+
+        .final-summary-block {
+            page-break-inside: avoid;
+            break-inside: avoid;
+            margin-top: 4px;
+        }
+
+        .summary-grid {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .summary-grid td {
+                border: 1px solid #2c3e50 !important;
+                padding: 3px 6px !important;
+                font-size: 8.4pt;
+                color: #1a1a1a;
+                line-height: 1.1;
+            }
+
+        .summary-highlight {
+            background-color: #eaf0f7;
+            font-weight: bold;
+            color: #1f3a5f;
+        }
+
+        /*==========================
+            TERMS
+        ===========================*/
+
+        .terms {
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1px solid #2c3e50;
+            font-size: 7.7pt;
+            color: #444444;
+            line-height: 1.2;
+        }
+
+        /*==========================
+            SIGNATURE
+        ===========================*/
+
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-weight: bold;
+            font-size: 8.5pt;
+            color: #1a1a1a;
+        }
+
+        .net-payable-badge {
+            background-color: #1f3a5f;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 2px;
+            border: 1.5px solid #1f3a5f;
+            font-size: 9.5pt;
+            font-weight: bold;
+        }
+    </style>-->
+</head>
+<body>
+
+    <table class="invoice-master">
+        <!-- 1. HEADER (Repeats on Top of Every Page) -->
+        <thead>
+            <tr>
+                <td colspan="13" style="padding:0; border:1px solid #cbd5e0;">
+                    <div class="header-title">{{InvoiceType}}</div>
+
+                    <table class="info-table">
+
+                        <!-- Company Names -->
+                        <tr>
+                            <td colspan="2" class="company-name">{{SellerName}}</td>
+                            <td colspan="2" class="company-name">{{BuyerName}}</td>
+                        </tr>
+
+                        <!-- Addresses -->
+                        <tr>
+                            <td colspan="2">{{SellerAddress}}, {{SellerCity}}</td>
+                            <td colspan="2">{{BuyerAddress}}, {{BuyerCity}}</td>
+                        </tr>
+
+                        <!-- Seller Mobile | Buyer Mobile -->
+                        <tr>
+                            <td><b>Mobile</b></td>
+                            <td>{{SellerMobile}}</td>
+
+                            <td><b>Mobile</b></td>
+                            <td>{{BuyerPhone}}</td>
+                        </tr>
+
+                        <!-- Seller Phone | Buyer GST -->
+                        <tr>
+                            <td><span class="label">Phone</span></td>
+                            <td><span class="value">{{SellerPhone}}</span></td>
+
+                            <td><b>GST</b></td>
+                            <td>{{BuyerGST}}</td>
+                        </tr>
+
+                        <!-- Seller GST | Buyer DL -->
+                        <tr>
+                            <td><b>GST</b></td>
+                            <td>{{SellerGST}}</td>
+
+                            <td><b>Drug Lic.</b></td>
+                            <td>{{BuyerDrugLicense}}</td>
+                        </tr>
+
+                        <!-- Seller DL | MR -->
+                        <tr>
+                            <td><b>Drug Lic.</b></td>
+                            <td>{{SellerDrugLicense}}</td>
+
+                            <td><b>MR Name</b></td>
+                            <td>{{MRName}}</td>
+                        </tr>
+
+                        <!-- Invoice -->
+                        <tr>
+                            <td><b>Bill No.</b></td>
+                            <td>{{InvoiceNumber}}</td>
+
+                            <td><b>Date</b></td>
+                            <td>{{InvoiceDate}}</td>
+                        </tr>
+
+                    </table>
+                </td>
+            </tr>
+
+        </thead>
+
+        <tbody>
+            {{TableHeader}}
+            {{Items}}
+
+            <!-- TOTALS, TERMS, & SIGNATURE WRAPPED IN A TABLE ROW -->
+            <tr class="summary-wrapper-row">
+                <td colspan="13">
+                    <div class="final-summary-block">
+                        <table class="summary-grid">
+                            <tr>
+                                <td class="font-bold summary-highlight">{{AmountInWords}}</td>
+                                <td class="font-bold summary-highlight">SUB TOTAL</td>
+                                <td class="text-right summary-highlight">{{SubTotal}}</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold">TOTAL ITEM QTY : {{TotalItemQty}}</td>
+                                <td class="font-bold">CASH DISCOUNT</td>
+                                <td class="text-right">{{CashDiscount}}</td>
+                            </tr>
+                            <tr>
+                                <td>REMARKS: {{Remarks}}</td>
+                                <td class="font-bold">TAXABLE AMOUNT</td>
+                                <td class="text-right">{{TaxableAmount}}</td>
+                            </tr>
+                            <tr>
+                                <td>PARTY BALANCE : {{PartyBalance}}</td>
+                                <td class="font-bold">ADD CGST + SGST</td>
+                                <td class="text-right">{{CGST}}</td>
+                            </tr>
+                        </table>
+
+                        <div class="terms">
+                            {{TermsSection}}
+                        </div>
+
+                        <div class="signature-row">
+                            <span>Authorised Signatory</span>
+                            <span class="net-payable-badge">NET PAYABLE: ₹{{NetPayable}}</span>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

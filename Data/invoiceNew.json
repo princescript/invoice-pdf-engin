@@ -1,0 +1,1794 @@
+﻿[
+  {
+    "invoice_id": 1,
+    "invoice_type": "GST Invoice",
+    "invoice_number": "PS-4287",
+    "invoice_date": "2026-07-04",
+    "seller": {
+      "name": "PHARMA SOLUTION-AMLESH",
+      "address": "Shagun Garden Opp. City Hospital",
+      "city": "Vidisha",
+      "phone": "07592443414",
+      "mobile": [ "9981994850", "9425614850" ],
+      "gst_number": "23AQCPJ4047N1ZT",
+      "drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+    },
+    "buyer": {
+      "name": "SAWARIYA MEDICAL AGENCY",
+      "address": "Near Kalpatru Hospital, Bareth Road",
+      "city": "Ganjbasoda",
+      "mobile": [ "7000971169" ],
+      "gst_number": "23AMBPJ1341G1ZQ",
+      "drug_license": "20B/756/29/2020",
+      "mr_name": ""
+    },
+    "items": [
+      {
+        "line": 1,
+        "product_name": "ARISTOZYME DROP",
+        "quantity": 10.0,
+        "free_quantity": 0.0,
+        "packing": "1X15ML",
+        "batch_number": "DPB260347",
+        "expiry": "2027-07",
+        "hsn_code": "3004",
+        "mrp": 74.71,
+        "unit_price": 56.92,
+        "discount": 0.0,
+        "taxable_value": 569.20,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 2,
+        "product_name": "ARISTOZYME SYP (ethical)",
+        "quantity": 25.0,
+        "free_quantity": 0.0,
+        "packing": "1X200ML",
+        "batch_number": "DPB260728",
+        "expiry": "2027-09",
+        "hsn_code": "3004",
+        "mrp": 151.87,
+        "unit_price": 115.71,
+        "discount": 0.0,
+        "taxable_value": 2892.75,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 3,
+        "product_name": "FLEXON-MR TAB",
+        "quantity": 50.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "DPA260166",
+        "expiry": "2028-12",
+        "hsn_code": "3004",
+        "mrp": 32.20,
+        "unit_price": 24.54,
+        "discount": 0.0,
+        "taxable_value": 1227.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 4,
+        "product_name": "FLEXON SYP",
+        "quantity": 4.5,
+        "free_quantity": 0.5,
+        "packing": "1X60ML",
+        "batch_number": "DPL251594",
+        "expiry": "2027-10",
+        "hsn_code": "3004",
+        "mrp": 43.35,
+        "unit_price": 33.03,
+        "discount": 0.0,
+        "taxable_value": 148.64,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 5,
+        "product_name": "FLEXON TAB",
+        "quantity": 54.0,
+        "free_quantity": 6.0,
+        "packing": "1X15",
+        "batch_number": "DPC260399",
+        "expiry": "2029-02",
+        "hsn_code": "3004",
+        "mrp": 35.25,
+        "unit_price": 26.86,
+        "discount": 0.0,
+        "taxable_value": 1450.44,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 6,
+        "product_name": "GABANEURON-NT-100 TAB",
+        "quantity": 9.0,
+        "free_quantity": 0.0,
+        "packing": "1X15",
+        "batch_number": "2612307AR",
+        "expiry": "2028-10",
+        "hsn_code": "3004",
+        "mrp": 196.40,
+        "unit_price": 149.64,
+        "discount": 0.0,
+        "taxable_value": 1346.76,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 7,
+        "product_name": "*MEGA-CV-625 TAB",
+        "quantity": 6.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "MPD261322",
+        "expiry": "2027-09",
+        "hsn_code": "3004",
+        "mrp": 190.92,
+        "unit_price": 116.37,
+        "discount": 0.0,
+        "taxable_value": 698.22,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 8,
+        "product_name": "*MIKACIN-250 INJ (Aristo)",
+        "quantity": 80.0,
+        "free_quantity": 0.0,
+        "packing": "1X1VAIL",
+        "batch_number": "BLB260047",
+        "expiry": "2029-01",
+        "hsn_code": "3004",
+        "mrp": 67.10,
+        "unit_price": 24.21,
+        "discount": 0.0,
+        "taxable_value": 1936.80,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 9,
+        "product_name": "MONTINA-L TAB",
+        "quantity": 18.0,
+        "free_quantity": 2.0,
+        "packing": "1X10",
+        "batch_number": "SPA260076",
+        "expiry": "2027-12",
+        "hsn_code": "3004",
+        "mrp": 84.37,
+        "unit_price": 64.28,
+        "discount": 0.0,
+        "taxable_value": 1157.04,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 10,
+        "product_name": "PANTOP-40 TAB",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X15",
+        "batch_number": "SPC260399",
+        "expiry": "2028-08",
+        "hsn_code": "3004",
+        "mrp": 174.45,
+        "unit_price": 132.91,
+        "discount": 0.0,
+        "taxable_value": 2658.20,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 11,
+        "product_name": "*PANTOP-40 INJ",
+        "quantity": 200.0,
+        "free_quantity": 0.0,
+        "packing": "1X40MG",
+        "batch_number": "MPE261602",
+        "expiry": "2028-04",
+        "hsn_code": "3004",
+        "mrp": 54.22,
+        "unit_price": 15.89,
+        "discount": 0.0,
+        "taxable_value": 3178.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 12,
+        "product_name": "PANTOP-DSR CAP (1X15)",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X15",
+        "batch_number": "BPD260924",
+        "expiry": "2028-01",
+        "hsn_code": "3004",
+        "mrp": 226.40,
+        "unit_price": 172.50,
+        "discount": 0.0,
+        "taxable_value": 3450.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 13,
+        "product_name": "SMUTH SYP",
+        "quantity": 9.0,
+        "free_quantity": 1.0,
+        "packing": "1X110ML",
+        "batch_number": "MPD261123",
+        "expiry": "2028-03",
+        "hsn_code": "3004",
+        "mrp": 108.90,
+        "unit_price": 82.97,
+        "discount": 0.0,
+        "taxable_value": 746.73,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 14,
+        "product_name": "TELVAS-3D-40 TAB",
+        "quantity": 30.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "SPC260409",
+        "expiry": "2028-02",
+        "hsn_code": "3004",
+        "mrp": 125.00,
+        "unit_price": 95.24,
+        "discount": 0.0,
+        "taxable_value": 2857.20,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 15,
+        "product_name": "TELVAS-BETA-50 TAB",
+        "quantity": 10.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "BPD260685",
+        "expiry": "2028-03",
+        "hsn_code": "3004",
+        "mrp": 145.31,
+        "unit_price": 110.71,
+        "discount": 0.0,
+        "taxable_value": 1107.10,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 16,
+        "product_name": "TELVAS-CT-40 TAB",
+        "quantity": 3.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "SPA260093",
+        "expiry": "2027-12",
+        "hsn_code": "3004",
+        "mrp": 99.00,
+        "unit_price": 75.43,
+        "discount": 0.0,
+        "taxable_value": 226.29,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 17,
+        "product_name": "TELVAS-CT-40 TAB",
+        "quantity": 7.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "SPC260385",
+        "expiry": "2028-02",
+        "hsn_code": "3004",
+        "mrp": 99.00,
+        "unit_price": 75.43,
+        "discount": 0.0,
+        "taxable_value": 528.01,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 18,
+        "product_name": "TELVAS-H-80/12.5 TAB",
+        "quantity": 10.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "SPC260464",
+        "expiry": "2028-02",
+        "hsn_code": "3004",
+        "mrp": 175.00,
+        "unit_price": 133.34,
+        "discount": 0.0,
+        "taxable_value": 1333.40,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 19,
+        "product_name": "TELVAS-AM 40/5 TAB",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X15",
+        "batch_number": "BPD260682",
+        "expiry": "2028-03",
+        "hsn_code": "3004",
+        "mrp": 145.26,
+        "unit_price": 110.67,
+        "discount": 0.0,
+        "taxable_value": 2213.40,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 20,
+        "product_name": "TROMAX AMP.",
+        "quantity": 250.0,
+        "free_quantity": 0.0,
+        "packing": "1X3ML",
+        "batch_number": "MPD261146",
+        "expiry": "2029-03",
+        "hsn_code": "3004",
+        "mrp": 5.43,
+        "unit_price": 4.14,
+        "discount": 0.0,
+        "taxable_value": 1035.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 21,
+        "product_name": "AMOXICILLIN 500MG CAP",
+        "quantity": 100.0,
+        "free_quantity": 10.0,
+        "packing": "1X10",
+        "batch_number": "AMX260101",
+        "expiry": "2028-06",
+        "hsn_code": "3004",
+        "mrp": 85.50,
+        "unit_price": 65.20,
+        "discount": 0.0,
+        "taxable_value": 6520.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 22,
+        "product_name": "CIPROFLOXACIN 500MG TAB",
+        "quantity": 150.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "CIP260205",
+        "expiry": "2028-07",
+        "hsn_code": "3004",
+        "mrp": 45.75,
+        "unit_price": 34.85,
+        "discount": 0.0,
+        "taxable_value": 5227.50,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 23,
+        "product_name": "DICLOFENAC 50MG TAB",
+        "quantity": 200.0,
+        "free_quantity": 20.0,
+        "packing": "1X10",
+        "batch_number": "DIC260312",
+        "expiry": "2028-08",
+        "hsn_code": "3004",
+        "mrp": 28.90,
+        "unit_price": 22.00,
+        "discount": 0.0,
+        "taxable_value": 4400.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 24,
+        "product_name": "PARACETAMOL 500MG TAB",
+        "quantity": 500.0,
+        "free_quantity": 50.0,
+        "packing": "1X10",
+        "batch_number": "PAR260401",
+        "expiry": "2029-01",
+        "hsn_code": "3004",
+        "mrp": 15.25,
+        "unit_price": 11.60,
+        "discount": 0.0,
+        "taxable_value": 5800.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 25,
+        "product_name": "RABEPRAZOLE 20MG TAB",
+        "quantity": 60.0,
+        "free_quantity": 5.0,
+        "packing": "1X10",
+        "batch_number": "RAB260503",
+        "expiry": "2028-09",
+        "hsn_code": "3004",
+        "mrp": 95.60,
+        "unit_price": 72.80,
+        "discount": 0.0,
+        "taxable_value": 4368.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 26,
+        "product_name": "CEFIXIME 200MG TAB",
+        "quantity": 40.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "CEF260608",
+        "expiry": "2028-10",
+        "hsn_code": "3004",
+        "mrp": 165.30,
+        "unit_price": 126.00,
+        "discount": 0.0,
+        "taxable_value": 5040.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 27,
+        "product_name": "AZITHROMYCIN 500MG TAB",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X6",
+        "batch_number": "AZI260709",
+        "expiry": "2028-11",
+        "hsn_code": "3004",
+        "mrp": 210.25,
+        "unit_price": 160.20,
+        "discount": 0.0,
+        "taxable_value": 4806.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 28,
+        "product_name": "DOXYCYCLINE 100MG CAP",
+        "quantity": 80.0,
+        "free_quantity": 8.0,
+        "packing": "1X10",
+        "batch_number": "DOX260815",
+        "expiry": "2028-12",
+        "hsn_code": "3004",
+        "mrp": 52.40,
+        "unit_price": 39.90,
+        "discount": 0.0,
+        "taxable_value": 3192.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 29,
+        "product_name": "METRONIDAZOLE 400MG TAB",
+        "quantity": 120.0,
+        "free_quantity": 12.0,
+        "packing": "1X10",
+        "batch_number": "MET260920",
+        "expiry": "2029-02",
+        "hsn_code": "3004",
+        "mrp": 32.75,
+        "unit_price": 24.95,
+        "discount": 0.0,
+        "taxable_value": 2994.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 30,
+        "product_name": "CLAVAMOX 625MG TAB",
+        "quantity": 45.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "CLA261025",
+        "expiry": "2028-04",
+        "hsn_code": "3004",
+        "mrp": 185.90,
+        "unit_price": 141.60,
+        "discount": 0.0,
+        "taxable_value": 6372.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 31,
+        "product_name": "LEVOFLOXACIN 500MG TAB",
+        "quantity": 75.0,
+        "free_quantity": 5.0,
+        "packing": "1X10",
+        "batch_number": "LEV261128",
+        "expiry": "2028-05",
+        "hsn_code": "3004",
+        "mrp": 68.40,
+        "unit_price": 52.10,
+        "discount": 0.0,
+        "taxable_value": 3907.50,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 32,
+        "product_name": "MONTELUKAST 10MG TAB",
+        "quantity": 55.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "MON261230",
+        "expiry": "2028-06",
+        "hsn_code": "3004",
+        "mrp": 112.80,
+        "unit_price": 85.95,
+        "discount": 0.0,
+        "taxable_value": 4727.25,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 33,
+        "product_name": "ONDANSETRON 4MG TAB",
+        "quantity": 90.0,
+        "free_quantity": 10.0,
+        "packing": "1X10",
+        "batch_number": "OND261335",
+        "expiry": "2028-07",
+        "hsn_code": "3004",
+        "mrp": 78.90,
+        "unit_price": 60.10,
+        "discount": 0.0,
+        "taxable_value": 5409.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 34,
+        "product_name": "PANTOPRAZOLE 40MG INJ",
+        "quantity": 150.0,
+        "free_quantity": 15.0,
+        "packing": "1XVIAL",
+        "batch_number": "PAN261440",
+        "expiry": "2028-08",
+        "hsn_code": "3004",
+        "mrp": 58.75,
+        "unit_price": 44.75,
+        "discount": 0.0,
+        "taxable_value": 6712.50,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 35,
+        "product_name": "CEFTRIAXONE 1GM INJ",
+        "quantity": 200.0,
+        "free_quantity": 0.0,
+        "packing": "1XVIAL",
+        "batch_number": "CEF261545",
+        "expiry": "2028-09",
+        "hsn_code": "3004",
+        "mrp": 72.30,
+        "unit_price": 55.05,
+        "discount": 0.0,
+        "taxable_value": 11010.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      }
+    ],
+    "summary": {
+      "total_item_count": "35",
+      "sub_total": 30760.18,
+      "cash_discount": 3076.01,
+      "taxable_amount": 27684.17,
+      "cgst": 692.10,
+      "sgst": 692.10,
+      "net_payable": 29068.00,
+      "amount_in_words": "Rupees Twenty Nine Thousand Sixty Eight Only"
+    },
+    "remarks": "",
+    "party_balance": null,
+    "terms_and_conditions": [
+      "Goods once sold will not be taken back or exchanged.",
+      "Payment within due days otherwise 24% interest will be charged.",
+      "We are not responsible for breakage, shortage, leakage, damage or complaints once goods leave our premises."
+    ]
+  },
+  {
+    "invoice_id": 2,
+    "invoice_type": "GST Invoice",
+    "invoice_number": "PS-4288",
+    "invoice_date": "2026-07-05",
+    "seller": {
+      "name": "PHARMA SOLUTION-AMLESH",
+      "address": "Shagun Garden Opp. City Hospital",
+      "city": "Vidisha",
+      "phone": "07592443414",
+      "mobile": [ "9981994850", "9425614850" ],
+      "gst_number": "23AQCPJ4047N1ZT",
+      "drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+    },
+    "buyer": {
+      "name": "SAWARIYA MEDICAL AGENCY",
+      "address": "Near Kalpatru Hospital, Bareth Road",
+      "city": "Ganjbasoda",
+      "mobile": [ "7000971169" ],
+      "gst_number": "23AMBPJ1341G1ZQ",
+      "drug_license": "20B/756/29/2020",
+      "mr_name": ""
+    },
+    "items": [
+      {
+        "line": 1,
+        "product_name": "ARISTOZYME DROP",
+        "quantity": 10.0,
+        "free_quantity": 0.0,
+        "packing": "1X15ML",
+        "batch_number": "DPB260347",
+        "expiry": "2027-07",
+        "hsn_code": "3004",
+        "mrp": 74.71,
+        "unit_price": 56.92,
+        "discount": 0.0,
+        "taxable_value": 569.20,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 2,
+        "product_name": "ARISTOZYME SYP (ethical)",
+        "quantity": 25.0,
+        "free_quantity": 0.0,
+        "packing": "1X200ML",
+        "batch_number": "DPB260728",
+        "expiry": "2027-09",
+        "hsn_code": "3004",
+        "mrp": 151.87,
+        "unit_price": 115.71,
+        "discount": 0.0,
+        "taxable_value": 2892.75,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 3,
+        "product_name": "FLEXON-MR TAB",
+        "quantity": 50.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "DPA260166",
+        "expiry": "2028-12",
+        "hsn_code": "3004",
+        "mrp": 32.20,
+        "unit_price": 24.54,
+        "discount": 0.0,
+        "taxable_value": 1227.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 4,
+        "product_name": "FLEXON SYP",
+        "quantity": 4.5,
+        "free_quantity": 0.5,
+        "packing": "1X60ML",
+        "batch_number": "DPL251594",
+        "expiry": "2027-10",
+        "hsn_code": "3004",
+        "mrp": 43.35,
+        "unit_price": 33.03,
+        "discount": 0.0,
+        "taxable_value": 148.64,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 5,
+        "product_name": "FLEXON TAB",
+        "quantity": 54.0,
+        "free_quantity": 6.0,
+        "packing": "1X15",
+        "batch_number": "DPC260399",
+        "expiry": "2029-02",
+        "hsn_code": "3004",
+        "mrp": 35.25,
+        "unit_price": 26.86,
+        "discount": 0.0,
+        "taxable_value": 1450.44,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 6,
+        "product_name": "GABANEURON-NT-100 TAB",
+        "quantity": 9.0,
+        "free_quantity": 0.0,
+        "packing": "1X15",
+        "batch_number": "2612307AR",
+        "expiry": "2028-10",
+        "hsn_code": "3004",
+        "mrp": 196.40,
+        "unit_price": 149.64,
+        "discount": 0.0,
+        "taxable_value": 1346.76,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 7,
+        "product_name": "*MEGA-CV-625 TAB",
+        "quantity": 6.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "MPD261322",
+        "expiry": "2027-09",
+        "hsn_code": "3004",
+        "mrp": 190.92,
+        "unit_price": 116.37,
+        "discount": 0.0,
+        "taxable_value": 698.22,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 8,
+        "product_name": "*MIKACIN-250 INJ (Aristo)",
+        "quantity": 80.0,
+        "free_quantity": 0.0,
+        "packing": "1X1VAIL",
+        "batch_number": "BLB260047",
+        "expiry": "2029-01",
+        "hsn_code": "3004",
+        "mrp": 67.10,
+        "unit_price": 24.21,
+        "discount": 0.0,
+        "taxable_value": 1936.80,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 9,
+        "product_name": "MONTINA-L TAB",
+        "quantity": 18.0,
+        "free_quantity": 2.0,
+        "packing": "1X10",
+        "batch_number": "SPA260076",
+        "expiry": "2027-12",
+        "hsn_code": "3004",
+        "mrp": 84.37,
+        "unit_price": 64.28,
+        "discount": 0.0,
+        "taxable_value": 1157.04,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 10,
+        "product_name": "PANTOP-40 TAB",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X15",
+        "batch_number": "SPC260399",
+        "expiry": "2028-08",
+        "hsn_code": "3004",
+        "mrp": 174.45,
+        "unit_price": 132.91,
+        "discount": 0.0,
+        "taxable_value": 2658.20,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 11,
+        "product_name": "*PANTOP-40 INJ",
+        "quantity": 200.0,
+        "free_quantity": 0.0,
+        "packing": "1X40MG",
+        "batch_number": "MPE261602",
+        "expiry": "2028-04",
+        "hsn_code": "3004",
+        "mrp": 54.22,
+        "unit_price": 15.89,
+        "discount": 0.0,
+        "taxable_value": 3178.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 12,
+        "product_name": "PANTOP-DSR CAP (1X15)",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X15",
+        "batch_number": "BPD260924",
+        "expiry": "2028-01",
+        "hsn_code": "3004",
+        "mrp": 226.40,
+        "unit_price": 172.50,
+        "discount": 0.0,
+        "taxable_value": 3450.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 13,
+        "product_name": "SMUTH SYP",
+        "quantity": 9.0,
+        "free_quantity": 1.0,
+        "packing": "1X110ML",
+        "batch_number": "MPD261123",
+        "expiry": "2028-03",
+        "hsn_code": "3004",
+        "mrp": 108.90,
+        "unit_price": 82.97,
+        "discount": 0.0,
+        "taxable_value": 746.73,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 14,
+        "product_name": "TELVAS-3D-40 TAB",
+        "quantity": 30.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "SPC260409",
+        "expiry": "2028-02",
+        "hsn_code": "3004",
+        "mrp": 125.00,
+        "unit_price": 95.24,
+        "discount": 0.0,
+        "taxable_value": 2857.20,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 15,
+        "product_name": "TELVAS-BETA-50 TAB",
+        "quantity": 10.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "BPD260685",
+        "expiry": "2028-03",
+        "hsn_code": "3004",
+        "mrp": 145.31,
+        "unit_price": 110.71,
+        "discount": 0.0,
+        "taxable_value": 1107.10,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 16,
+        "product_name": "TELVAS-CT-40 TAB",
+        "quantity": 3.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "SPA260093",
+        "expiry": "2027-12",
+        "hsn_code": "3004",
+        "mrp": 99.00,
+        "unit_price": 75.43,
+        "discount": 0.0,
+        "taxable_value": 226.29,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 17,
+        "product_name": "TELVAS-CT-40 TAB",
+        "quantity": 7.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "SPC260385",
+        "expiry": "2028-02",
+        "hsn_code": "3004",
+        "mrp": 99.00,
+        "unit_price": 75.43,
+        "discount": 0.0,
+        "taxable_value": 528.01,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 18,
+        "product_name": "TELVAS-H-80/12.5 TAB",
+        "quantity": 10.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "SPC260464",
+        "expiry": "2028-02",
+        "hsn_code": "3004",
+        "mrp": 175.00,
+        "unit_price": 133.34,
+        "discount": 0.0,
+        "taxable_value": 1333.40,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 19,
+        "product_name": "TELVAS-AM 40/5 TAB",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X15",
+        "batch_number": "BPD260682",
+        "expiry": "2028-03",
+        "hsn_code": "3004",
+        "mrp": 145.26,
+        "unit_price": 110.67,
+        "discount": 0.0,
+        "taxable_value": 2213.40,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 20,
+        "product_name": "TROMAX AMP.",
+        "quantity": 250.0,
+        "free_quantity": 0.0,
+        "packing": "1X3ML",
+        "batch_number": "MPD261146",
+        "expiry": "2029-03",
+        "hsn_code": "3004",
+        "mrp": 5.43,
+        "unit_price": 4.14,
+        "discount": 0.0,
+        "taxable_value": 1035.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      }
+    ],
+    "summary": {
+      "total_item_count": "20",
+      "sub_total": 30760.18,
+      "cash_discount": 3076.01,
+      "taxable_amount": 27684.17,
+      "cgst": 692.10,
+      "sgst": 692.10,
+      "net_payable": 29068.00,
+      "amount_in_words": "Rupees Twenty Nine Thousand Sixty Eight Only"
+    },
+    "remarks": "",
+    "party_balance": null,
+    "terms_and_conditions": [
+      "Goods once sold will not be taken back or exchanged.",
+      "Payment within due days otherwise 24% interest will be charged.",
+      "We are not responsible for breakage, shortage, leakage, damage or complaints once goods leave our premises."
+    ]
+  },
+  {
+    "invoice_id": 3,
+    "invoice_type": "GST Invoice",
+    "invoice_number": "PS-4289",
+    "invoice_date": "2026-07-06",
+    "seller": {
+      "name": "PHARMA SOLUTION-AMLESH",
+      "address": "Shagun Garden Opp. City Hospital",
+      "city": "Vidisha",
+      "phone": "07592443414",
+      "mobile": [ "9981994850", "9425614850" ],
+      "gst_number": "23AQCPJ4047N1ZT",
+      "drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+    },
+    "buyer": {
+      "name": "SAWARIYA MEDICAL AGENCY",
+      "address": "Near Kalpatru Hospital, Bareth Road",
+      "city": "Ganjbasoda",
+      "mobile": [ "7000971169" ],
+      "gst_number": "23AMBPJ1341G1ZQ",
+      "drug_license": "20B/756/29/2020",
+      "mr_name": ""
+    },
+    "items": [
+      {
+        "line": 1,
+        "product_name": "ARISTOZYME DROP",
+        "quantity": 10.0,
+        "free_quantity": 0.0,
+        "packing": "1X15ML",
+        "batch_number": "DPB260347",
+        "expiry": "2027-07",
+        "hsn_code": "3004",
+        "mrp": 74.71,
+        "unit_price": 56.92,
+        "discount": 0.0,
+        "taxable_value": 569.20,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 2,
+        "product_name": "ARISTOZYME SYP (ethical)",
+        "quantity": 25.0,
+        "free_quantity": 0.0,
+        "packing": "1X200ML",
+        "batch_number": "DPB260728",
+        "expiry": "2027-09",
+        "hsn_code": "3004",
+        "mrp": 151.87,
+        "unit_price": 115.71,
+        "discount": 0.0,
+        "taxable_value": 2892.75,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 3,
+        "product_name": "FLEXON-MR TAB",
+        "quantity": 50.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "DPA260166",
+        "expiry": "2028-12",
+        "hsn_code": "3004",
+        "mrp": 32.20,
+        "unit_price": 24.54,
+        "discount": 0.0,
+        "taxable_value": 1227.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 4,
+        "product_name": "FLEXON SYP",
+        "quantity": 4.5,
+        "free_quantity": 0.5,
+        "packing": "1X60ML",
+        "batch_number": "DPL251594",
+        "expiry": "2027-10",
+        "hsn_code": "3004",
+        "mrp": 43.35,
+        "unit_price": 33.03,
+        "discount": 0.0,
+        "taxable_value": 148.64,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 5,
+        "product_name": "FLEXON TAB",
+        "quantity": 54.0,
+        "free_quantity": 6.0,
+        "packing": "1X15",
+        "batch_number": "DPC260399",
+        "expiry": "2029-02",
+        "hsn_code": "3004",
+        "mrp": 35.25,
+        "unit_price": 26.86,
+        "discount": 0.0,
+        "taxable_value": 1450.44,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 6,
+        "product_name": "AZITHRO 500 TAB",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X3",
+        "batch_number": "AZ260101",
+        "expiry": "2028-01",
+        "hsn_code": "3004",
+        "mrp": 120.00,
+        "unit_price": 40.025,
+        "discount": 0.0,
+        "taxable_value": 800.50,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 7,
+        "product_name": "PANTOPRAZOLE 40 TAB",
+        "quantity": 100.0,
+        "free_quantity": 10.0,
+        "packing": "1X10",
+        "batch_number": "PNT260201",
+        "expiry": "2028-03",
+        "hsn_code": "3004",
+        "mrp": 180.00,
+        "unit_price": 12.00,
+        "discount": 0.0,
+        "taxable_value": 1200.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 8,
+        "product_name": "CETIRIZINE TAB",
+        "quantity": 50.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "CET260301",
+        "expiry": "2027-12",
+        "hsn_code": "3004",
+        "mrp": 90.00,
+        "unit_price": 9.005,
+        "discount": 0.0,
+        "taxable_value": 450.25,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 9,
+        "product_name": "AMOXICILLIN 500 CAP",
+        "quantity": 75.0,
+        "free_quantity": 5.0,
+        "packing": "1X10",
+        "batch_number": "AMX260401",
+        "expiry": "2028-05",
+        "hsn_code": "3004",
+        "mrp": 150.00,
+        "unit_price": 12.676,
+        "discount": 0.0,
+        "taxable_value": 950.75,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 10,
+        "product_name": "PARACETAMOL TAB",
+        "quantity": 100.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "PCM260501",
+        "expiry": "2028-06",
+        "hsn_code": "3004",
+        "mrp": 45.00,
+        "unit_price": 3.00,
+        "discount": 0.0,
+        "taxable_value": 300.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 11,
+        "product_name": "MULTIVITAMIN SYRUP",
+        "quantity": 30.0,
+        "free_quantity": 0.0,
+        "packing": "1X200ML",
+        "batch_number": "MVS260601",
+        "expiry": "2027-11",
+        "hsn_code": "3004",
+        "mrp": 250.00,
+        "unit_price": 70.013,
+        "discount": 0.0,
+        "taxable_value": 2100.40,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 12,
+        "product_name": "CALCIUM TABLET",
+        "quantity": 45.0,
+        "free_quantity": 5.0,
+        "packing": "1X15",
+        "batch_number": "CAL260701",
+        "expiry": "2028-07",
+        "hsn_code": "3004",
+        "mrp": 225.00,
+        "unit_price": 15.013,
+        "discount": 0.0,
+        "taxable_value": 675.60,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 13,
+        "product_name": "ORS POWDER",
+        "quantity": 25.0,
+        "free_quantity": 0.0,
+        "packing": "1X21G",
+        "batch_number": "ORS260801",
+        "expiry": "2027-08",
+        "hsn_code": "3004",
+        "mrp": 10.00,
+        "unit_price": 6.01,
+        "discount": 0.0,
+        "taxable_value": 150.25,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 14,
+        "product_name": "DICLOFENAC GEL",
+        "quantity": 60.0,
+        "free_quantity": 0.0,
+        "packing": "1X30GM",
+        "batch_number": "DIC260901",
+        "expiry": "2028-09",
+        "hsn_code": "3004",
+        "mrp": 150.00,
+        "unit_price": 13.015,
+        "discount": 0.0,
+        "taxable_value": 780.90,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 15,
+        "product_name": "LEVOCETIRIZINE TAB",
+        "quantity": 100.0,
+        "free_quantity": 10.0,
+        "packing": "1X10",
+        "batch_number": "LEV261001",
+        "expiry": "2028-10",
+        "hsn_code": "3004",
+        "mrp": 120.00,
+        "unit_price": 11.00,
+        "discount": 0.0,
+        "taxable_value": 1100.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      }
+    ],
+    "summary": {
+      "total_item_count": "15",
+      "sub_total": 14796.68,
+      "cash_discount": 1479.67,
+      "taxable_amount": 13317.01,
+      "cgst": 332.93,
+      "sgst": 332.93,
+      "net_payable": 13982.87,
+      "amount_in_words": "Rupees Thirteen Thousand Nine Hundred Eighty Two and Eighty Seven Paise Only"
+    },
+    "remarks": "",
+    "party_balance": null,
+    "terms_and_conditions": [
+      "Goods once sold will not be taken back or exchanged.",
+      "Payment within due days otherwise 24% interest will be charged.",
+      "We are not responsible for breakage, shortage, leakage, damage or complaints once goods leave our premises."
+    ]
+  },
+  {
+    "invoice_id": 4,
+    "invoice_type": "GST Invoice",
+    "invoice_number": "PS-4290",
+    "invoice_date": "2026-08-03",
+    "seller": {
+      "name": "PHARMA SOLUTION-AMLESH",
+      "address": "Shagun Garden Opp. City Hospital",
+      "city": "Vidisha",
+      "phone": "07592443414",
+      "mobile": [ "9981994850", "9425614850" ],
+      "gst_number": "23AQCPJ4047N1ZT",
+      "drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+    },
+    "buyer": {
+      "name": "LIFE CARE MEDICAL STORE",
+      "address": "Hospital Road",
+      "city": "Sagar",
+      "mobile": [ "9876543210" ],
+      "gst_number": "23AAACL1234F1ZX",
+      "drug_license": "20B/654/29/2022",
+      "mr_name": "Rahul Sharma"
+    },
+    "items": [
+      {
+        "line": 1,
+        "product_name": "DOLO 650 TAB",
+        "quantity": 20.0,
+        "free_quantity": 2.0,
+        "packing": "1X15",
+        "batch_number": "DL260101",
+        "expiry": "2028-05",
+        "hsn_code": "3004",
+        "mrp": 34.50,
+        "unit_price": 26.00,
+        "discount": 5.0,
+        "taxable_value": 494.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 2,
+        "product_name": "AZITHRAL 500 TAB",
+        "quantity": 10.0,
+        "free_quantity": 0.0,
+        "packing": "1X3",
+        "batch_number": "AZ260245",
+        "expiry": "2027-11",
+        "hsn_code": "3004",
+        "mrp": 118.00,
+        "unit_price": 92.00,
+        "discount": 0.0,
+        "taxable_value": 920.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 3,
+        "product_name": "ORS POWDER",
+        "quantity": 30.0,
+        "free_quantity": 5.0,
+        "packing": "21GM",
+        "batch_number": "OR260512",
+        "expiry": "2027-08",
+        "hsn_code": "3004",
+        "mrp": 22.00,
+        "unit_price": 16.50,
+        "discount": 0.0,
+        "taxable_value": 495.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 4,
+        "product_name": "PANTOCID DSR CAPS",
+        "quantity": 15.0,
+        "free_quantity": 1.0,
+        "packing": "1X10",
+        "batch_number": "PD260731",
+        "expiry": "2028-02",
+        "hsn_code": "3004",
+        "mrp": 145.00,
+        "unit_price": 112.00,
+        "discount": 5.0,
+        "taxable_value": 1596.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 5,
+        "product_name": "BECOSULES CAPS",
+        "quantity": 25.0,
+        "free_quantity": 3.0,
+        "packing": "1X20",
+        "batch_number": "BC260845",
+        "expiry": "2028-07",
+        "hsn_code": "3004",
+        "mrp": 48.00,
+        "unit_price": 36.00,
+        "discount": 0.0,
+        "taxable_value": 900.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 6,
+        "product_name": "CALPOL 500 TAB",
+        "quantity": 40.0,
+        "free_quantity": 4.0,
+        "packing": "1X20",
+        "batch_number": "CP260912",
+        "expiry": "2028-09",
+        "hsn_code": "3004",
+        "mrp": 28.00,
+        "unit_price": 21.00,
+        "discount": 5.0,
+        "taxable_value": 798.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 7,
+        "product_name": "CROCIN 650 TAB",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X15",
+        "batch_number": "CR261023",
+        "expiry": "2028-10",
+        "hsn_code": "3004",
+        "mrp": 38.00,
+        "unit_price": 29.00,
+        "discount": 0.0,
+        "taxable_value": 870.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 8,
+        "product_name": "OMEPRAZOLE CAPS",
+        "quantity": 20.0,
+        "free_quantity": 2.0,
+        "packing": "1X10",
+        "batch_number": "OM261134",
+        "expiry": "2028-11",
+        "hsn_code": "3004",
+        "mrp": 65.00,
+        "unit_price": 50.00,
+        "discount": 0.0,
+        "taxable_value": 1000.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 9,
+        "product_name": "RABEKIND DSR CAPS",
+        "quantity": 15.0,
+        "free_quantity": 1.0,
+        "packing": "1X10",
+        "batch_number": "RK261245",
+        "expiry": "2028-12",
+        "hsn_code": "3004",
+        "mrp": 98.00,
+        "unit_price": 75.00,
+        "discount": 5.0,
+        "taxable_value": 1068.75,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 10,
+        "product_name": "LEVOFLOXACIN TAB",
+        "quantity": 20.0,
+        "free_quantity": 2.0,
+        "packing": "1X10",
+        "batch_number": "LV261356",
+        "expiry": "2029-01",
+        "hsn_code": "3004",
+        "mrp": 55.00,
+        "unit_price": 42.00,
+        "discount": 0.0,
+        "taxable_value": 840.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 11,
+        "product_name": "MONTELUKAST TAB",
+        "quantity": 12.0,
+        "free_quantity": 1.0,
+        "packing": "1X10",
+        "batch_number": "MT261467",
+        "expiry": "2029-02",
+        "hsn_code": "3004",
+        "mrp": 145.00,
+        "unit_price": 110.00,
+        "discount": 5.0,
+        "taxable_value": 1254.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 12,
+        "product_name": "FEXOFENADINE TAB",
+        "quantity": 25.0,
+        "free_quantity": 2.0,
+        "packing": "1X15",
+        "batch_number": "FX261578",
+        "expiry": "2029-03",
+        "hsn_code": "3004",
+        "mrp": 72.00,
+        "unit_price": 55.00,
+        "discount": 0.0,
+        "taxable_value": 1375.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 13,
+        "product_name": "GLYBOMET TAB",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X15",
+        "batch_number": "GB261689",
+        "expiry": "2029-04",
+        "hsn_code": "3004",
+        "mrp": 35.00,
+        "unit_price": 26.00,
+        "discount": 0.0,
+        "taxable_value": 780.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 14,
+        "product_name": "TELMA 40 TAB",
+        "quantity": 20.0,
+        "free_quantity": 2.0,
+        "packing": "1X10",
+        "batch_number": "TM261790",
+        "expiry": "2029-05",
+        "hsn_code": "3004",
+        "mrp": 88.00,
+        "unit_price": 67.00,
+        "discount": 5.0,
+        "taxable_value": 1273.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 15,
+        "product_name": "ATORVA 20 TAB",
+        "quantity": 15.0,
+        "free_quantity": 1.0,
+        "packing": "1X10",
+        "batch_number": "AT261901",
+        "expiry": "2029-06",
+        "hsn_code": "3004",
+        "mrp": 110.00,
+        "unit_price": 85.00,
+        "discount": 0.0,
+        "taxable_value": 1275.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 16,
+        "product_name": "CLOTRIMAZOLE CRM",
+        "quantity": 10.0,
+        "free_quantity": 1.0,
+        "packing": "20GM",
+        "batch_number": "CL262012",
+        "expiry": "2029-07",
+        "hsn_code": "3004",
+        "mrp": 32.00,
+        "unit_price": 24.00,
+        "discount": 0.0,
+        "taxable_value": 240.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 17,
+        "product_name": "MUCOWIN SYRUP",
+        "quantity": 12.0,
+        "free_quantity": 1.0,
+        "packing": "100ML",
+        "batch_number": "MW262123",
+        "expiry": "2029-08",
+        "hsn_code": "3004",
+        "mrp": 68.00,
+        "unit_price": 52.00,
+        "discount": 5.0,
+        "taxable_value": 592.80,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 18,
+        "product_name": "BANDY PLUS TAB",
+        "quantity": 25.0,
+        "free_quantity": 2.0,
+        "packing": "1X10",
+        "batch_number": "BP262234",
+        "expiry": "2029-09",
+        "hsn_code": "3004",
+        "mrp": 42.00,
+        "unit_price": 32.00,
+        "discount": 0.0,
+        "taxable_value": 800.00,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      },
+      {
+        "line": 19,
+        "product_name": "ZINC TAB",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X15",
+        "batch_number": "ZC262345",
+        "expiry": "2029-10",
+        "hsn_code": "3004",
+        "mrp": 18.00,
+        "unit_price": 14.00,
+        "discount": 0.0,
+        "taxable_value": 420.00,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 20,
+        "product_name": "VITAMIN D3 60K CAPS",
+        "quantity": 10.0,
+        "free_quantity": 1.0,
+        "packing": "1X4",
+        "batch_number": "VD262456",
+        "expiry": "2029-11",
+        "hsn_code": "3004",
+        "mrp": 280.00,
+        "unit_price": 215.00,
+        "discount": 5.0,
+        "taxable_value": 2042.50,
+        "gst": {
+          "cgst_percent": 6.0,
+          "sgst_percent": 6.0
+        }
+      }
+    ],
+    "summary": {
+      "total_item_count": "20",
+      "sub_total": 19374.05,
+      "cash_discount": 662.30,
+      "taxable_amount": 19374.05,
+      "cgst": 1076.96,
+      "sgst": 1076.96,
+      "net_payable": 21205.97,
+      "amount_in_words": "Rupees Twenty One Thousand Two Hundred Five and Ninety Seven Paise Only"
+    },
+    "remarks": "Thank you for your business.",
+    "party_balance": 15420.75,
+    "terms_and_conditions": [
+      "Goods once sold will not be taken back or exchanged.",
+      "Interest @24% per annum will be charged on overdue payments.",
+      "Subject to Vidisha jurisdiction only."
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "templete_id": 1,
+    "name": "Classic Invoice",
+    "html_path": "Templates/invoice2.html",
+    "shil_name": "modern-blue.png"
+  },
+  {
+    "templete_id": 2,
+    "name": "Modern Blue",
+    "html_path": "Templates/invoice1.html",
+    "shil_name": "classic-invoice.png"
+  },
+  {
+    "templete_id": 3,
+    "name": "Compact Invoice Half Page",
+    "html_path": "Templates/compactinvoice3.html",
+    "shil_name": "Compact-invoice.png"
+  },
+  {
+    "templete_id": 4,
+    "name": "Invoice-Eighty MM",
+    "html_path": "Templates/invoice-eightymm.html",
+    "shil_name": "Compact-invoice.png"
+  }
+
+]
