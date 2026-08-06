@@ -214,7 +214,8 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
         return sb.ToString();
     }
 
-    protected string GenerateItemsHtml(List<Item>? items, List<InvoiceColumnConfiguration> columns)
+    // In BaseInvoiceRenderer.cs
+    protected virtual string GenerateItemsHtml(List<Item>? items, List<InvoiceColumnConfiguration> columns)
     {
         if (items == null || items.Count == 0) return string.Empty;
 

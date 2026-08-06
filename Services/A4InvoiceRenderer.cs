@@ -1,5 +1,6 @@
 ﻿// server/Services/Renderers/A4InvoiceRenderer.cs
 using server.Models;
+using System.Text;
 
 namespace server.Services.Renderers;
 
@@ -8,8 +9,8 @@ public class A4InvoiceRenderer : BaseInvoiceRenderer
     public A4InvoiceRenderer(IWebHostEnvironment env) : base(env) { }
 
     protected override int GetRowsPerPage()
-    {
-        return 21; // 18 rows per A4 page
+    { 
+        return 32; // 32 is the right rows per A4 page for now 
     }
 
     protected override List<InvoiceColumnConfiguration> GetDefaultColumns()
@@ -68,5 +69,57 @@ public class A4InvoiceRenderer : BaseInvoiceRenderer
     {
         if (item.gst == null) return "0.0+0.0";
         return $"{item.gst.cgst_percent:F1}+{item.gst.sgst_percent:F1}";
+    }
+
+    // ==================== ADD THIS OVERRIDE ====================
+    protected override string GenerateItemsHtml(List<Item>? items, List<InvoiceColumnConfiguration> columns)
+    {
+        if (items == null || items.Count == 0) return string.Empty;
+
+        // Define which columns should be bold (S.No, Product, Qty, Free, MRP, Rate)
+        var boldColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "line",          // S.No
+            "product_name",  // Product
+            "quantity",      // Qty
+            "free_quantity", // Free
+            "mrp",           // MRP
+            "unit_price"     // Rate
+        };
+
+        var sb = new StringBuilder();
+        foreach (var item in items)
+        {
+            sb.AppendLine("<tr>");
+            foreach (var col in columns)
+            {
+                var cellValue = GetPropertyValue(item, col.column_key);
+                var alignClass = GetAlignmentClass(col.column_key);
+
+                // Check if this column should be bold
+                if (boldColumns.Contains(col.column_key))
+                {
+                    // Extract class name from alignClass
+                    var classAttr = alignClass.Replace("class=\"", "").Replace("\"", "");
+                    if (!string.IsNullOrEmpty(classAttr))
+                    {
+                        // Add bold class to existing classes
+                        sb.AppendLine($"    <td class=\"{classAttr.Trim()} bold-cell\">{cellValue}</td>");
+                    }
+                    else
+                    {
+                        // If no alignment class, just add bold class
+                        sb.AppendLine($"    <td class=\"bold-cell\">{cellValue}</td>");
+                    }
+                }
+                else
+                {
+                    // Regular cell without bold
+                    sb.AppendLine($"    <td{alignClass}>{cellValue}</td>");
+                }
+            }
+            sb.AppendLine("</tr>");
+        }
+        return sb.ToString();
     }
 }

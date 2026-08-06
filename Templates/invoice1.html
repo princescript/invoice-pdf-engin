@@ -25,19 +25,75 @@
             line-height: 1.25;
         }
 
+
         .page {
+            position: relative; /* IMPORTANT: needed for absolute positioning of watermark */
             width: 100%;
             max-width: 210mm;
             margin: 0 auto 8px auto;
             border: 1px solid #222;
             padding: 5px 6px 4px 6px;
             background: #fff;
+            overflow: hidden; /* Prevents watermark from spilling out */
         }
 
             .page:last-child {
                 margin-bottom: 0;
             }
 
+        .watermark-container {
+            position: absolute;
+            top: 20mm;
+            right: 20mm;
+            bottom: 20mm;
+            left: 20mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .watermark-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-25deg);
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 50pt; /* Bigger */
+            font-weight: 900;
+            letter-spacing: 3px; /* Slightly tighter */
+            word-spacing: 0;
+            white-space: nowrap;
+            text-align: center;
+            display: inline-block;
+            color: rgba(0, 0, 0, 0.72);
+            -webkit-text-stroke: 0.4px rgba(0, 0, 0, 0.15);
+            /* Soft shadow for depth */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.18);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .page > *:not(.watermark-container) {
+            position: relative;
+            z-index: 1;
+        }
+
+
+        /* Watermark styling for print */
+        @media print {
+            .watermark-text {
+                color: rgba(160, 160, 180, 0.10);
+                opacity: 1;
+            }
+
+            .page {
+                border: 1px solid #000;
+                padding: 4px;
+            }
+        }
         /* --- HEADER (merged layout) --- */
         .header-container {
             display: flex;
@@ -81,8 +137,6 @@
             font-weight: bold;
             text-transform: uppercase;
             margin: 0 0 3px 0;
-            border-bottom: 1px solid #222;
-            padding-bottom: 2px;
         }
 
         .qr-container {
@@ -128,7 +182,7 @@
         .invoice-master td {
             border-left: 0.5px solid #666;
             border-right: 0.5px solid #666;
-            padding: 2px 3px;
+            padding: 3px 3px;
             vertical-align: middle;
             word-wrap: break-word;
         }
@@ -279,11 +333,19 @@
                 padding: 4px;
             }
         }
+
+        .bold-cell {
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
-
+    <!-- Invoice banner (clean) -->
+    <div class="invoice-banner">GST INVOICE</div>
     <div class="page">
+        <div class="watermark-container">
+            <div class="watermark-text">{{SellerName}}</div>
+        </div>
         <!-- ============ HEADER (merged) ============ -->
         <div class="header-container">
             <div class="header-left">
@@ -319,15 +381,11 @@
                 </div>
             </div>
         </div>
-
-        <!-- Invoice banner (clean) -->
-        <div class="invoice-banner">GST INVOICE</div>
-
         <!-- ============ ITEMS TABLE ============ -->
         <table class="invoice-master">
             <colgroup>
                 <col style="width: 4%;" />   <!-- SN -->
-                <col style="width: 25%;" />  <!-- Product -->
+                <col style="width: 24%;" />  <!-- Product -->
                 <col style="width: 6%;" />   <!-- Qty -->
                 <col style="width: 5%;" />   <!-- Free -->
                 <col style="width: 7%;" />   <!-- Pack -->
@@ -338,26 +396,12 @@
                 <col style="width: 7%;" />   <!-- Rate -->
                 <col style="width: 8%;" />   <!-- Value -->
                 <col style="width: 5%;" />   <!-- Disc% -->
-                <col style="width: 6%;" />   <!-- GST% -->
+                <col style="width: 7%;" />   <!-- GST% -->
             </colgroup>
 
             <!-- header row (merged) -->
             <thead>
-                <tr>
-                    <th>SN.</th>
-                    <th>Product Name</th>
-                    <th>Qty</th>
-                    <th>Free</th>
-                    <th>Packing</th>
-                    <th>Batch</th>
-                    <th>Exp</th>
-                    <th>MRP</th>
-                    <th>HSN</th>
-                    <th>Rate</th>
-                    <th>Value</th>
-                    <th>Disc%</th>
-                    <th>GST%</th>
-                </tr>
+                {{TableHeader}}
             </thead>
             <tbody>
                 {{Items}}
