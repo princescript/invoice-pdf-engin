@@ -17,10 +17,10 @@ public class A4InvoiceRenderer : BaseInvoiceRenderer
         return new List<InvoiceColumnConfiguration>
         {
             new() { column_key = "line", column_name = "S.No", display_order = 1, is_visible = true },
-            new() { column_key = "product_name", column_name = "Product Name", display_order = 2, is_visible = true },
+            new() { column_key = "product_name", column_name = "Product", display_order = 2, is_visible = true },
             new() { column_key = "quantity", column_name = "Qty", display_order = 3, is_visible = true },
             new() { column_key = "free_quantity", column_name = "Free", display_order = 4, is_visible = true },
-            new() { column_key = "packing", column_name = "Packing", display_order = 5, is_visible = true },
+            new() { column_key = "packing", column_name = "Pack", display_order = 5, is_visible = true },
             new() { column_key = "batch_number", column_name = "Batch", display_order = 6, is_visible = true },
             new() { column_key = "expiry", column_name = "Exp", display_order = 7, is_visible = true },
             new() { column_key = "mrp", column_name = "MRP", display_order = 8, is_visible = true },
@@ -34,8 +34,11 @@ public class A4InvoiceRenderer : BaseInvoiceRenderer
 
     protected override string GetAlignmentClass(string key, bool isHeader = false)
     {
-        if (key.Equals("line", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("quantity", StringComparison.OrdinalIgnoreCase) ||
+        if (key.Equals("line", StringComparison.OrdinalIgnoreCase))
+        {
+            return " class=\"text-center\"";
+        }
+        if (key.Equals("quantity", StringComparison.OrdinalIgnoreCase) ||
             key.Equals("free_quantity", StringComparison.OrdinalIgnoreCase) ||
             key.Equals("packing", StringComparison.OrdinalIgnoreCase) ||
             key.Equals("batch_number", StringComparison.OrdinalIgnoreCase) ||
@@ -58,12 +61,12 @@ public class A4InvoiceRenderer : BaseInvoiceRenderer
     protected override string FormatProductName(Item item)
     {
         var name = System.Net.WebUtility.HtmlEncode(item.product_name ?? string.Empty);
-        var hsn = System.Net.WebUtility.HtmlEncode(item.hsn_code ?? string.Empty);
-
-        if (!string.IsNullOrWhiteSpace(hsn))
-        {
-            return $"{name} ";
-        }
         return name;
+    }
+
+    protected override string FormatGst(Item item)
+    {
+        if (item.gst == null) return "0.0+0.0";
+        return $"{item.gst.cgst_percent:F1}+{item.gst.sgst_percent:F1}";
     }
 }
