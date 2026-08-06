@@ -1,4 +1,4 @@
-﻿// server/Services/BaseInvoiceRenderer.cs (Modified)
+﻿// server/Services/BaseInvoiceRenderer.cs
 using server.Models;
 using System.Reflection;
 using System.Text;
@@ -33,10 +33,16 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
     {
         try
         {
-            // Paginate the invoice
+            // 1. Get visible columns
+            var visibleColumns = GetVisibleColumns(activeColumns);
+
+            // 2. Build common placeholders (Seller, Buyer, Invoice - never change)
+            var commonPlaceholders = BuildCommonPlaceholders(invoice);
+
+            // 3. Paginate items
             var pages = _paginator.Paginate(invoice, GetRowsPerPage());
 
-            // Generate HTML for each page
+            // 4. Generate HTML for each page
             var allPagesHtml = new StringBuilder();
 
             foreach (var page in pages)
@@ -44,7 +50,8 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
                 var pageHtml = RenderPage(
                     page,
                     templateHtml,
-                    activeColumns
+                    visibleColumns,
+                    commonPlaceholders
                 );
                 allPagesHtml.Append(pageHtml);
             }
@@ -58,30 +65,124 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
         }
     }
 
-    protected virtual int GetRowsPerPage()
+    /// <summary>
+    /// Build placeholders that are common across ALL pages (Seller, Buyer, Invoice details)
+    /// These never change between pages
+    /// </summary>
+    protected virtual Dictionary<string, string> BuildCommonPlaceholders(InvoiceNew invoice)
     {
-        // Default 18 rows per page for A4
-        // Override in derived classes for different sizes
-        return 18;
+        return new Dictionary<string, string>
+        {
+            // Seller
+            ["{{SellerName}}"] = invoice.seller?.seller_name ?? string.Empty,
+            ["{{SellerAddress}}"] = invoice.seller?.seller_address ?? string.Empty,
+            ["{{SellerCity}}"] = invoice.seller?.seller_city ?? string.Empty,
+            ["{{SellerMobile}}"] = FormatPhoneNumbers(invoice.seller?.seller_mobile),
+            ["{{SellerPhone}}"] = invoice.seller?.seller_phone ?? string.Empty,
+            ["{{SellerGST}}"] = invoice.seller?.seller_gst_number ?? string.Empty,
+            ["{{SellerDrugLicense}}"] = FormatPhoneNumbers(invoice.seller?.seller_drug_licenses),
+
+            // Buyer
+            ["{{BuyerName}}"] = invoice.buyer?.buyer_name ?? string.Empty,
+            ["{{BuyerAddress}}"] = invoice.buyer?.buyer_address ?? string.Empty,
+            ["{{BuyerCity}}"] = invoice.buyer?.buyer_city ?? string.Empty,
+            ["{{BuyerPhone}}"] = FormatPhoneNumbers(invoice.buyer?.buyer_mobile),
+            ["{{BuyerGST}}"] = invoice.buyer?.buyer_gst_number ?? string.Empty,
+            ["{{BuyerDrugLicense}}"] = invoice.buyer?.buyer_drug_license ?? string.Empty,
+            ["{{MRName}}"] = invoice.buyer?.mr_name ?? string.Empty,
+
+            // Invoice
+            ["{{InvoiceNumber}}"] = invoice.invoice_number ?? "N/A",
+            ["{{InvoiceDate}}"] = invoice.invoice_date.ToString("dd-MM-yyyy"),
+            ["{{InvoiceType}}"] = invoice.invoice_type ?? "GST INVOICE",
+        };
+    }
+
+    /// <summary>
+    /// Build placeholders that are specific to a page (Items, Page Number, Summary)
+    /// These change for every page
+    /// </summary>
+    protected virtual Dictionary<string, string> BuildPagePlaceholders(
+        InvoicePage page,
+        string tableHeaderHtml,
+        string itemsHtml,
+        string termsHtml)
+    {
+        var invoice = page.Header;
+        var continuationText = page.IsLastPage ? "" : "Continued...";
+        var pageIndicator = $"Page {page.PageNumber} of {page.TotalPages}";
+        var showSummary = page.IsLastPage ? "block" : "none";
+
+        return new Dictionary<string, string>
+        {
+            // Page Info
+            ["{{PageNumber}}"] = page.PageNumber.ToString(),
+            ["{{TotalPages}}"] = page.TotalPages.ToString(),
+            ["{{PageIndicator}}"] = pageIndicator,
+            ["{{ContinuationText}}"] = continuationText,
+
+            // Table
+            ["{{TableHeader}}"] = tableHeaderHtml,
+            ["{{Items}}"] = itemsHtml,
+
+            // Summary - Only on last page
+            ["{{ShowSummary}}"] = showSummary,
+            ["{{AmountInWords}}"] = page.IsLastPage ? (invoice.summary?.amount_in_words ?? string.Empty) : string.Empty,
+            ["{{SubTotal}}"] = page.IsLastPage ? (invoice.summary?.sub_total.ToString("F2") ?? "0.00") : string.Empty,
+            ["{{TotalItemQty}}"] = page.IsLastPage ? (invoice.summary?.total_item_count ?? "0") : string.Empty,
+            ["{{CashDiscount}}"] = page.IsLastPage ? (invoice.summary?.cash_discount.ToString("F2") ?? "0.00") : string.Empty,
+            ["{{Remarks}}"] = page.IsLastPage ? (invoice.remarks ?? string.Empty) : string.Empty,
+            ["{{TaxableAmount}}"] = page.IsLastPage ? (invoice.summary?.taxable_amount.ToString("F2") ?? "0.00") : string.Empty,
+            ["{{SGST}}"] = page.IsLastPage ? (invoice.summary?.sgst.ToString("F2") ?? "0.00") : string.Empty,
+            ["{{CGST}}"] = page.IsLastPage ? (invoice.summary?.cgst.ToString("F2") ?? "0.00") : string.Empty,
+            ["{{PartyBalance}}"] = page.IsLastPage ? (invoice.party_balance?.ToString("F2") ?? "0.00") : string.Empty,
+            ["{{NetPayable}}"] = page.IsLastPage ? (invoice.summary?.net_payable.ToString("F2") ?? "0.00") : string.Empty,
+
+            // Terms - Only on last page
+            ["{{TermsSection}}"] = page.IsLastPage ? termsHtml : string.Empty,
+        };
     }
 
     protected virtual string RenderPage(
         InvoicePage page,
         string templateHtml,
-        List<InvoiceColumnConfiguration>? activeColumns = null)
+        List<InvoiceColumnConfiguration> visibleColumns,
+        Dictionary<string, string> commonPlaceholders)
     {
-        var visibleColumns = GetVisibleColumns(activeColumns);
+        // Generate page-specific HTML
         var tableHeaderHtml = GenerateTableHeaderHtml(visibleColumns);
         var itemsHtml = GenerateItemsHtml(page.Items, visibleColumns);
         var termsHtml = GenerateTermsHtml(page.Header.terms_and_conditions);
 
-        // Apply placeholders with page context
-        return ApplyPagePlaceholders(
+        // Build page-specific placeholders
+        var pagePlaceholders = BuildPagePlaceholders(
             page,
-            templateHtml,
             tableHeaderHtml,
             itemsHtml,
-            termsHtml);
+            termsHtml
+        );
+
+        // Apply all placeholders
+        var pageHtml = templateHtml;
+
+        // Apply common placeholders (Seller, Buyer, Invoice)
+        foreach (var kvp in commonPlaceholders)
+        {
+            pageHtml = pageHtml.Replace(kvp.Key, kvp.Value);
+        }
+
+        // Apply page-specific placeholders (Items, Page Number, Summary)
+        foreach (var kvp in pagePlaceholders)
+        {
+            pageHtml = pageHtml.Replace(kvp.Key, kvp.Value);
+        }
+
+        return pageHtml;
+    }
+
+    protected virtual int GetRowsPerPage()
+    {
+        return 18; // Default for A4
     }
 
     protected abstract List<InvoiceColumnConfiguration> GetDefaultColumns();
@@ -103,7 +204,7 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
     protected string GenerateTableHeaderHtml(List<InvoiceColumnConfiguration> columns)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("<tr>");
+        sb.AppendLine("<tr class=\"item-head\">");
         foreach (var col in columns)
         {
             var alignClass = GetAlignmentClass(col.column_key, true);
@@ -190,72 +291,6 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
             sb.AppendLine($"<div class=\"term-item\">{i + 1}. {System.Net.WebUtility.HtmlEncode(terms[i])}</div>");
         }
         return sb.ToString();
-    }
-
-    protected string ApplyPagePlaceholders(
-        InvoicePage page,
-        string templateHtml,
-        string tableHeaderHtml,
-        string itemsHtml,
-        string termsHtml)
-    {
-        var invoice = page.Header;
-
-        // Add page number and continuation info
-        var continuationText = page.IsLastPage ? "" : "Continued...";
-        var pageIndicator = $"Page {page.PageNumber} of {page.TotalPages}";
-
-        return templateHtml
-            // Seller
-            .Replace("{{SellerName}}", invoice.seller?.seller_name ?? string.Empty)
-            .Replace("{{SellerAddress}}", invoice.seller?.seller_address ?? string.Empty)
-            .Replace("{{SellerCity}}", invoice.seller?.seller_city ?? string.Empty)
-            .Replace("{{SellerMobile}}", FormatPhoneNumbers(invoice.seller?.seller_mobile))
-            .Replace("{{SellerPhone}}", invoice.seller?.seller_phone ?? string.Empty)
-            .Replace("{{SellerGST}}", invoice.seller?.seller_gst_number ?? string.Empty)
-            .Replace("{{SellerDrugLicense}}", FormatPhoneNumbers(invoice.seller?.seller_drug_licenses))
-
-            // Buyer
-            .Replace("{{BuyerName}}", invoice.buyer?.buyer_name ?? string.Empty)
-            .Replace("{{BuyerAddress}}", invoice.buyer?.buyer_address ?? string.Empty)
-            .Replace("{{BuyerCity}}", invoice.buyer?.buyer_city ?? string.Empty)
-            .Replace("{{BuyerPhone}}", FormatPhoneNumbers(invoice.buyer?.buyer_mobile))
-            .Replace("{{BuyerGST}}", invoice.buyer?.buyer_gst_number ?? string.Empty)
-            .Replace("{{BuyerDrugLicense}}", invoice.buyer?.buyer_drug_license ?? string.Empty)
-            .Replace("{{MRName}}", invoice.buyer?.mr_name ?? string.Empty)
-
-            // Invoice
-            .Replace("{{InvoiceNumber}}", invoice.invoice_number ?? "N/A")
-            .Replace("{{InvoiceDate}}", invoice.invoice_date.ToString("dd-MM-yyyy"))
-            .Replace("{{InvoiceType}}", invoice.invoice_type ?? "GST INVOICE")
-
-            // Page Info
-            .Replace("{{PageNumber}}", page.PageNumber.ToString())
-            .Replace("{{TotalPages}}", page.TotalPages.ToString())
-            .Replace("{{PageIndicator}}", pageIndicator)
-            .Replace("{{ContinuationText}}", continuationText)
-
-            // Table
-            .Replace("{{TableHeader}}", tableHeaderHtml)
-            .Replace("{{Items}}", itemsHtml)
-
-            // Summary - Only on last page
-            .Replace("{{AmountInWords}}", page.IsLastPage ? (invoice.summary?.amount_in_words ?? string.Empty) : string.Empty)
-            .Replace("{{SubTotal}}", page.IsLastPage ? (invoice.summary?.sub_total.ToString("F2") ?? "0.00") : string.Empty)
-            .Replace("{{TotalItemQty}}", page.IsLastPage ? (invoice.summary?.total_item_count ?? "0") : string.Empty)
-            .Replace("{{CashDiscount}}", page.IsLastPage ? (invoice.summary?.cash_discount.ToString("F2") ?? "0.00") : string.Empty)
-            .Replace("{{Remarks}}", page.IsLastPage ? (invoice.remarks ?? string.Empty) : string.Empty)
-            .Replace("{{TaxableAmount}}", page.IsLastPage ? (invoice.summary?.taxable_amount.ToString("F2") ?? "0.00") : string.Empty)
-            .Replace("{{SGST}}", page.IsLastPage ? (invoice.summary?.sgst.ToString("F2") ?? "0.00") : string.Empty)
-            .Replace("{{CGST}}", page.IsLastPage ? (invoice.summary?.cgst.ToString("F2") ?? "0.00") : string.Empty)
-            .Replace("{{PartyBalance}}", page.IsLastPage ? (invoice.party_balance?.ToString("F2") ?? "0.00") : string.Empty)
-            .Replace("{{NetPayable}}", page.IsLastPage ? (invoice.summary?.net_payable.ToString("F2") ?? "0.00") : string.Empty)
-
-            // Terms - Only on last page
-            .Replace("{{TermsSection}}", page.IsLastPage ? termsHtml : string.Empty)
-
-            // Show/Hide summary visibility
-            .Replace("{{ShowSummary}}", page.IsLastPage ? "block" : "none");
     }
 
     protected string FormatPhoneNumbers(List<string>? numbers)

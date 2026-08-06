@@ -9,7 +9,7 @@ public class A4InvoiceRenderer : BaseInvoiceRenderer
 
     protected override int GetRowsPerPage()
     {
-        return 18; // 18 rows per A4 page
+        return 21; // 18 rows per A4 page
     }
 
     protected override List<InvoiceColumnConfiguration> GetDefaultColumns()
