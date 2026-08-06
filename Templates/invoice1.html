@@ -28,6 +28,19 @@
         }
 
         /*==========================
+            PAGE CONTAINER
+        ===========================*/
+        .page-container {
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .page-container:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+
+        /*==========================
             MASTER TABLE
         ===========================*/
 
@@ -40,11 +53,6 @@
         /* Repeats Header Info on EVERY Page */
         thead {
             display: table-header-group;
-        }
-
-        /* Continuous Bottom Note on intermediate breaks */
-        tfoot {
-            display: table-footer-group;
         }
 
         /* Prevents product rows from slicing across page boundaries */
@@ -122,6 +130,7 @@
         .value {
             color: #111827;
         }
+
         /*==========================
             ITEM HEADER
         ===========================*/
@@ -206,13 +215,14 @@
         }
 
         /*==========================
-            SUMMARY
+            SUMMARY - Only on last page
         ===========================*/
 
         .final-summary-block {
             page-break-inside: avoid;
             break-inside: avoid;
             margin-top: 6px;
+            display: {{ShowSummary}};
         }
 
         .summary-grid {
@@ -235,7 +245,7 @@
         }
 
         /*==========================
-            TERMS
+            TERMS - Only on last page
         ===========================*/
 
         .terms {
@@ -245,14 +255,15 @@
             font-size: 7.7pt;
             color: #64748b;
             line-height: 1.25;
+            display: {{ShowSummary}};
         }
 
         /*==========================
-            SIGNATURE
+            SIGNATURE - Only on last page
         ===========================*/
 
         .signature-row {
-            display: flex;
+            display: {{ShowSummary}};
             justify-content: space-between;
             align-items: center;
             margin-top: 10px;
@@ -271,127 +282,150 @@
             font-weight: bold;
             letter-spacing: 0.3px;
         }
+
+        /* Page indicator */
+        .page-indicator {
+            text-align: center;
+            font-size: 8pt;
+            color: #94a3b8;
+            margin-top: 2px;
+            padding: 2px;
+        }
+
+        /* Hide page indicator on print */
+        @media print {
+            .page-indicator {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <table class="invoice-master">
-        <!-- 1. HEADER (Repeats on Top of Every Page) -->
-        <thead>
-            <tr>
-                <td colspan="13" style="padding:0; border:1px solid #cbd5e0;">
-                    <div class="header-title">{{InvoiceType}}</div>
+    <!-- Each page is wrapped in a page-container div -->
+    <div class="page-container">
+        <table class="invoice-master">
+            <!-- 1. HEADER (Repeats on Top of Every Page) -->
+            <thead>
+                <tr>
+                    <td colspan="13" style="padding:0; border:1px solid #cbd5e0;">
+                        <div class="header-title">{{InvoiceType}}</div>
 
-                    <table class="info-table">
-
-                        <!-- Company Names -->
-                        <tr>
-                            <td colspan="2" class="company-name">{{SellerName}}</td>
-                            <td colspan="2" class="company-name">{{BuyerName}}</td>
-                        </tr>
-
-                        <!-- Addresses -->
-                        <tr>
-                            <td colspan="2">{{SellerAddress}}, {{SellerCity}}</td>
-                            <td colspan="2">{{BuyerAddress}}, {{BuyerCity}}</td>
-                        </tr>
-
-                        <!-- Seller Mobile | Buyer Mobile -->
-                        <tr>
-                            <td><b>Mobile</b></td>
-                            <td>{{SellerMobile}}</td>
-
-                            <td><b>Mobile</b></td>
-                            <td>{{BuyerPhone}}</td>
-                        </tr>
-
-                        <!-- Seller Phone | Buyer GST -->
-                        <tr>
-                            <td><span class="label">Phone</span></td>
-                            <td><span class="value">{{SellerPhone}}</span></td>
-
-                            <td><b>GST</b></td>
-                            <td>{{BuyerGST}}</td>
-                        </tr>
-
-                        <!-- Seller GST | Buyer DL -->
-                        <tr>
-                            <td><b>GST</b></td>
-                            <td>{{SellerGST}}</td>
-
-                            <td><b>Drug Lic.</b></td>
-                            <td>{{BuyerDrugLicense}}</td>
-                        </tr>
-
-                        <!-- Seller DL | MR -->
-                        <tr>
-                            <td><b>Drug Lic.</b></td>
-                            <td>{{SellerDrugLicense}}</td>
-
-                            <td><b>MR Name</b></td>
-                            <td>{{MRName}}</td>
-                        </tr>
-
-                        <!-- Invoice -->
-                        <tr>
-                            <td><b>Bill No.</b></td>
-                            <td>{{InvoiceNumber}}</td>
-
-                            <td><b>Date</b></td>
-                            <td>{{InvoiceDate}}</td>
-                        </tr>
-
-                    </table>
-                </td>
-            </tr>
-            {{TableHeader}}
-
-        </thead>
-
-        <!-- 3. ITEMS & SUMMARY (Both placed within same table body) -->
-        <tbody>
-            {{Items}}
-
-            <!-- TOTALS, TERMS, & SIGNATURE WRAPPED IN A TABLE ROW -->
-            <tr class="summary-wrapper-row">
-                <td colspan="13">
-                    <div class="final-summary-block">
-                        <table class="summary-grid">
+                        <table class="info-table">
+                            <!-- Company Names -->
                             <tr>
-                                <td class="font-bold summary-highlight">{{AmountInWords}}</td>
-                                <td class="font-bold summary-highlight">SUB TOTAL</td>
-                                <td class="text-right summary-highlight">{{SubTotal}}</td>
+                                <td colspan="2" class="company-name">{{SellerName}}</td>
+                                <td colspan="2" class="company-name">{{BuyerName}}</td>
                             </tr>
+
+                            <!-- Addresses -->
                             <tr>
-                                <td class="font-bold">TOTAL ITEM QTY : {{TotalItemQty}}</td>
-                                <td class="font-bold">CASH DISCOUNT</td>
-                                <td class="text-right">{{CashDiscount}}</td>
+                                <td colspan="2">{{SellerAddress}}, {{SellerCity}}</td>
+                                <td colspan="2">{{BuyerAddress}}, {{BuyerCity}}</td>
                             </tr>
+
+                            <!-- Seller Mobile | Buyer Mobile -->
                             <tr>
-                                <td>REMARKS: {{Remarks}}</td>
-                                <td class="font-bold">TAXABLE AMOUNT</td>
-                                <td class="text-right">{{TaxableAmount}}</td>
+                                <td><b>Mobile</b></td>
+                                <td>{{SellerMobile}}</td>
+                                <td><b>Mobile</b></td>
+                                <td>{{BuyerPhone}}</td>
                             </tr>
+
+                            <!-- Seller Phone | Buyer GST -->
                             <tr>
-                                <td>PARTY BALANCE : {{PartyBalance}}</td>
-                                <td class="font-bold">ADD CGST + SGST</td>
-                                <td class="text-right">{{CGST}}</td>
+                                <td><span class="label">Phone</span></td>
+                                <td><span class="value">{{SellerPhone}}</span></td>
+                                <td><b>GST</b></td>
+                                <td>{{BuyerGST}}</td>
+                            </tr>
+
+                            <!-- Seller GST | Buyer DL -->
+                            <tr>
+                                <td><b>GST</b></td>
+                                <td>{{SellerGST}}</td>
+                                <td><b>Drug Lic.</b></td>
+                                <td>{{BuyerDrugLicense}}</td>
+                            </tr>
+
+                            <!-- Seller DL | MR -->
+                            <tr>
+                                <td><b>Drug Lic.</b></td>
+                                <td>{{SellerDrugLicense}}</td>
+                                <td><b>MR Name</b></td>
+                                <td>{{MRName}}</td>
+                            </tr>
+
+                            <!-- Invoice -->
+                            <tr>
+                                <td><b>Bill No.</b></td>
+                                <td>{{InvoiceNumber}}</td>
+                                <td><b>Date</b></td>
+                                <td>{{InvoiceDate}}</td>
                             </tr>
                         </table>
+                    </td>
+                </tr>
+                {{TableHeader}}
+            </thead>
 
-                        <div class="terms">
-                            {{TermsSection}}
-                        </div>
+            <!-- 3. ITEMS & SUMMARY (Both placed within same table body) -->
+            <tbody>
+                {{Items}}
 
-                        <div class="signature-row">
-                            <span>Authorised Signatory</span>
-                            <span class="net-payable-badge">NET PAYABLE: ₹{{NetPayable}}</span>
+                <!-- TOTALS, TERMS, & SIGNATURE WRAPPED IN A TABLE ROW -->
+                <tr class="summary-wrapper-row">
+                    <td colspan="13">
+                        <div class="final-summary-block">
+                            <table class="summary-grid">
+                                <tr>
+                                    <td class="font-bold summary-highlight">{{AmountInWords}}</td>
+                                    <td class="font-bold summary-highlight">SUB TOTAL</td>
+                                    <td class="text-right summary-highlight">{{SubTotal}}</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">TOTAL ITEM QTY : {{TotalItemQty}}</td>
+                                    <td class="font-bold">CASH DISCOUNT</td>
+                                    <td class="text-right">{{CashDiscount}}</td>
+                                </tr>
+                                <tr>
+                                    <td>REMARKS: {{Remarks}}</td>
+                                    <td class="font-bold">TAXABLE AMOUNT</td>
+                                    <td class="text-right">{{TaxableAmount}}</td>
+                                </tr>
+                                <tr>
+                                    <td>PARTY BALANCE : {{PartyBalance}}</td>
+                                    <td class="font-bold">ADD CGST + SGST</td>
+                                    <td class="text-right">{{CGST}}</td>
+                                </tr>
+                            </table>
+
+                            <div class="terms">
+                                {{TermsSection}}
+                            </div>
+
+                            <div class="signature-row">
+                                <span>Authorised Signatory</span>
+                                <span class="net-payable-badge">NET PAYABLE: ₹{{NetPayable}}</span>
+                            </div>
                         </div>
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+                    </td>
+                </tr>
+
+                <!-- Continuation indicator for non-last pages -->
+                <tr class="continuation-row" style="display: {{#if IsLastPage}}none{{else}}table-row{{/if}};">
+                    <td colspan="13">
+                        <span>{{ContinuationText}} - Page {{PageNumber}} of {{TotalPages}}</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Page indicator (visible on screen, hidden in print) -->
+        <div class="page-indicator">
+            {{PageIndicator}}
+        </div>
+    </div>
 
 </body>
-</html> 
+</html>

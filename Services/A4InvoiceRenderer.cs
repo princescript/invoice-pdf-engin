@@ -1,10 +1,16 @@
-﻿using server.Models;
+﻿// server/Services/Renderers/A4InvoiceRenderer.cs
+using server.Models;
 
 namespace server.Services.Renderers;
 
 public class A4InvoiceRenderer : BaseInvoiceRenderer
 {
     public A4InvoiceRenderer(IWebHostEnvironment env) : base(env) { }
+
+    protected override int GetRowsPerPage()
+    {
+        return 18; // 18 rows per A4 page
+    }
 
     protected override List<InvoiceColumnConfiguration> GetDefaultColumns()
     {

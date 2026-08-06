@@ -60,11 +60,6 @@ public class PdfGenerator
             {
                 PrintBackground = options.PrintBackground,
                 Margin = options.Margin,
-
-                // NEW
-                DisplayHeaderFooter = options.DisplayHeaderFooter,
-                HeaderTemplate = options.HeaderTemplate,
-                FooterTemplate = options.FooterTemplate
             };
 
             // Standard paper sizes (A4, Letter...)
@@ -138,10 +133,5 @@ public class PdfOptions
 
     public Margin Margin { get; set; } = new();
 
-    public bool DisplayHeaderFooter { get; set; }
-
-    public string? HeaderTemplate { get; set; }
-
-    public string? FooterTemplate { get; set; }
 }
 

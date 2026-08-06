@@ -21,23 +21,23 @@ public class InvoiceNew
 
 public class Seller
 {
-    public string name { get; set; } = string.Empty;
-    public string address { get; set; } = string.Empty;
-    public string city { get; set; } = string.Empty;
-    public string phone { get; set; } = string.Empty;
-    public List<string> mobile { get; set; } = [];
-    public string gst_number { get; set; } = string.Empty;
-    public List<string> drug_licenses { get; set; } = [];
+    public string seller_name { get; set; } = string.Empty;
+    public string seller_address { get; set; } = string.Empty;
+    public string seller_city { get; set; } = string.Empty;
+    public string seller_phone { get; set; } = string.Empty;
+    public List<string> seller_mobile { get; set; } = [];
+    public string seller_gst_number { get; set; } = string.Empty;
+    public List<string> seller_drug_licenses { get; set; } = [];
 }
 
 public class Buyer
 {
-    public string name { get; set; } = string.Empty;
-    public string address { get; set; } = string.Empty;
-    public string city { get; set; } = string.Empty;
-    public List<string> mobile { get; set; } = [];
-    public string gst_number { get; set; } = string.Empty;
-    public string drug_license { get; set; } = string.Empty;
+    public string buyer_name { get; set; } = string.Empty;
+    public string buyer_address { get; set; } = string.Empty;
+    public string buyer_city { get; set; } = string.Empty;
+    public List<string> buyer_mobile { get; set; } = [];
+    public string buyer_gst_number { get; set; } = string.Empty;
+    public string buyer_drug_license { get; set; } = string.Empty;
     public string mr_name { get; set; } = string.Empty;
 }
 

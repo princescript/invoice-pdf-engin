@@ -5,21 +5,21 @@
     "invoice_number": "PS-4287",
     "invoice_date": "2026-07-04",
     "seller": {
-      "name": "PHARMA SOLUTION-AMLESH",
-      "address": "Shagun Garden Opp. City Hospital",
-      "city": "Vidisha",
-      "phone": "07592443414",
-      "mobile": [ "9981994850", "9425614850" ],
-      "gst_number": "23AQCPJ4047N1ZT",
-      "drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+      "seller_name": "PHARMA SOLUTION-AMLESH",
+      "seller_address": "Shagun Garden Opp. City Hospital",
+      "seller_city": "Vidisha",
+      "seller_phone": "07592443414",
+      "seller_mobile": [ "9981994850", "9425614850" ],
+      "seller_gst_number": "23AQCPJ4047N1ZT",
+      "seller_drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
     },
     "buyer": {
-      "name": "SAWARIYA MEDICAL AGENCY",
-      "address": "Near Kalpatru Hospital, Bareth Road",
-      "city": "Ganjbasoda",
-      "mobile": [ "7000971169" ],
-      "gst_number": "23AMBPJ1341G1ZQ",
-      "drug_license": "20B/756/29/2020",
+      "buyer_name": "SAWARIYA MEDICAL AGENCY",
+      "buyer_address": "Near Kalpatru Hospital, Bareth Road",
+      "buyer_city": "Ganjbasoda",
+      "buyer_mobile": [ "7000971169" ],
+      "buyer_gst_number": "23AMBPJ1341G1ZQ",
+      "buyer_drug_license": "20B/756/29/2020",
       "mr_name": ""
     },
     "items": [
@@ -678,21 +678,21 @@
     "invoice_number": "PS-4288",
     "invoice_date": "2026-07-05",
     "seller": {
-      "name": "PHARMA SOLUTION-AMLESH",
-      "address": "Shagun Garden Opp. City Hospital",
-      "city": "Vidisha",
-      "phone": "07592443414",
-      "mobile": [ "9981994850", "9425614850" ],
-      "gst_number": "23AQCPJ4047N1ZT",
-      "drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+      "seller_name": "PHARMA SOLUTION-AMLESH",
+      "seller_address": "Shagun Garden Opp. City Hospital",
+      "seller_city": "Vidisha",
+      "seller_phone": "07592443414",
+      "seller_mobile": [ "9981994850", "9425614850" ],
+      "seller_gst_number": "23AQCPJ4047N1ZT",
+      "seller_drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
     },
     "buyer": {
-      "name": "SAWARIYA MEDICAL AGENCY",
-      "address": "Near Kalpatru Hospital, Bareth Road",
-      "city": "Ganjbasoda",
-      "mobile": [ "7000971169" ],
-      "gst_number": "23AMBPJ1341G1ZQ",
-      "drug_license": "20B/756/29/2020",
+      "buyer_name": "SAWARIYA MEDICAL AGENCY",
+      "buyer_address": "Near Kalpatru Hospital, Bareth Road",
+      "buyer_city": "Ganjbasoda",
+      "buyer_mobile": [ "7000971169" ],
+      "buyer_gst_number": "23AMBPJ1341G1ZQ",
+      "buyer_drug_license": "20B/756/29/2020",
       "mr_name": ""
     },
     "items": [
@@ -1081,21 +1081,21 @@
     "invoice_number": "PS-4289",
     "invoice_date": "2026-07-06",
     "seller": {
-      "name": "PHARMA SOLUTION-AMLESH",
-      "address": "Shagun Garden Opp. City Hospital",
-      "city": "Vidisha",
-      "phone": "07592443414",
-      "mobile": [ "9981994850", "9425614850" ],
-      "gst_number": "23AQCPJ4047N1ZT",
-      "drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+      "seller_name": "PHARMA SOLUTION-AMLESH",
+      "seller_address": "Shagun Garden Opp. City Hospital",
+      "seller_city": "Vidisha",
+      "seller_phone": "07592443414",
+      "seller_mobile": [ "9981994850", "9425614850" ],
+      "seller_gst_number": "23AQCPJ4047N1ZT",
+      "seller_drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
     },
     "buyer": {
-      "name": "SAWARIYA MEDICAL AGENCY",
-      "address": "Near Kalpatru Hospital, Bareth Road",
-      "city": "Ganjbasoda",
-      "mobile": [ "7000971169" ],
-      "gst_number": "23AMBPJ1341G1ZQ",
-      "drug_license": "20B/756/29/2020",
+      "buyer_name": "SAWARIYA MEDICAL AGENCY",
+      "buyer_address": "Near Kalpatru Hospital, Bareth Road",
+      "buyer_city": "Ganjbasoda",
+      "buyer_mobile": [ "7000971169" ],
+      "buyer_gst_number": "23AMBPJ1341G1ZQ",
+      "buyer_drug_license": "20B/756/29/2020",
       "mr_name": ""
     },
     "items": [
@@ -1394,21 +1394,21 @@
     "invoice_number": "PS-4290",
     "invoice_date": "2026-08-03",
     "seller": {
-      "name": "PHARMA SOLUTION-AMLESH",
-      "address": "Shagun Garden Opp. City Hospital",
-      "city": "Vidisha",
-      "phone": "07592443414",
-      "mobile": [ "9981994850", "9425614850" ],
-      "gst_number": "23AQCPJ4047N1ZT",
-      "drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+      "seller_name": "PHARMA SOLUTION-AMLESH",
+      "seller_address": "Shagun Garden Opp. City Hospital",
+      "seller_city": "Vidisha",
+      "seller_phone": "07592443414",
+      "seller_mobile": [ "9981994850", "9425614850" ],
+      "seller_gst_number": "23AQCPJ4047N1ZT",
+      "seller_drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
     },
     "buyer": {
-      "name": "LIFE CARE MEDICAL STORE",
-      "address": "Hospital Road",
-      "city": "Sagar",
-      "mobile": [ "9876543210" ],
-      "gst_number": "23AAACL1234F1ZX",
-      "drug_license": "20B/654/29/2022",
+      "buyer_name": "LIFE CARE MEDICAL STORE",
+      "buyer_address": "Hospital Road",
+      "buyer_city": "Sagar",
+      "buyer_mobile": [ "9876543210" ],
+      "buyer_gst_number": "23AAACL1234F1ZX",
+      "buyer_drug_license": "20B/654/29/2022",
       "mr_name": "Rahul Sharma"
     },
     "items": [

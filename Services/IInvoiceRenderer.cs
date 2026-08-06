@@ -1,4 +1,5 @@
-﻿using server.Models;
+﻿// server/Services/BaseInvoiceRenderer.cs (Modified)
+using server.Models;
 using System.Reflection;
 using System.Text;
 
@@ -11,14 +12,17 @@ public interface IInvoiceRenderer
         string templateHtml,
         List<InvoiceColumnConfiguration>? columns);
 }
+
 public abstract class BaseInvoiceRenderer : IInvoiceRenderer
 {
     protected readonly IWebHostEnvironment _env;
     protected readonly PropertyInfo[] _itemProperties;
+    protected readonly InvoicePaginator _paginator;
 
     protected BaseInvoiceRenderer(IWebHostEnvironment env)
     {
         _env = env;
+        _paginator = new InvoicePaginator();
         _itemProperties = typeof(Item).GetProperties(BindingFlags.Public | BindingFlags.Instance);
     }
 
@@ -29,18 +33,55 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
     {
         try
         {
-            var visibleColumns = GetVisibleColumns(activeColumns);
-            var tableHeaderHtml = GenerateTableHeaderHtml(visibleColumns);
-            var itemsHtml = GenerateItemsHtml(invoice.items?.OrderBy(i => i.line).ToList(), visibleColumns);
-            var termsHtml = GenerateTermsHtml(invoice.terms_and_conditions);
+            // Paginate the invoice
+            var pages = _paginator.Paginate(invoice, GetRowsPerPage());
 
-            return ApplyPlaceholders(invoice, templateHtml, tableHeaderHtml, itemsHtml, termsHtml);
+            // Generate HTML for each page
+            var allPagesHtml = new StringBuilder();
+
+            foreach (var page in pages)
+            {
+                var pageHtml = RenderPage(
+                    page,
+                    templateHtml,
+                    activeColumns
+                );
+                allPagesHtml.Append(pageHtml);
+            }
+
+            return allPagesHtml.ToString();
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Error rendering invoice: {ex.Message}");
             return templateHtml;
         }
+    }
+
+    protected virtual int GetRowsPerPage()
+    {
+        // Default 18 rows per page for A4
+        // Override in derived classes for different sizes
+        return 18;
+    }
+
+    protected virtual string RenderPage(
+        InvoicePage page,
+        string templateHtml,
+        List<InvoiceColumnConfiguration>? activeColumns = null)
+    {
+        var visibleColumns = GetVisibleColumns(activeColumns);
+        var tableHeaderHtml = GenerateTableHeaderHtml(visibleColumns);
+        var itemsHtml = GenerateItemsHtml(page.Items, visibleColumns);
+        var termsHtml = GenerateTermsHtml(page.Header.terms_and_conditions);
+
+        // Apply placeholders with page context
+        return ApplyPagePlaceholders(
+            page,
+            templateHtml,
+            tableHeaderHtml,
+            itemsHtml,
+            termsHtml);
     }
 
     protected abstract List<InvoiceColumnConfiguration> GetDefaultColumns();
@@ -151,30 +192,36 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
         return sb.ToString();
     }
 
-    protected string ApplyPlaceholders(
-        InvoiceNew invoice,
+    protected string ApplyPagePlaceholders(
+        InvoicePage page,
         string templateHtml,
         string tableHeaderHtml,
         string itemsHtml,
         string termsHtml)
     {
+        var invoice = page.Header;
+
+        // Add page number and continuation info
+        var continuationText = page.IsLastPage ? "" : "Continued...";
+        var pageIndicator = $"Page {page.PageNumber} of {page.TotalPages}";
+
         return templateHtml
             // Seller
-            .Replace("{{SellerName}}", invoice.seller?.name ?? string.Empty)
-            .Replace("{{SellerAddress}}", invoice.seller?.address ?? string.Empty)
-            .Replace("{{SellerCity}}", invoice.seller?.city ?? string.Empty)
-            .Replace("{{SellerMobile}}", FormatPhoneNumbers(invoice.seller?.mobile))
-            .Replace("{{SellerPhone}}", invoice.seller?.phone ?? string.Empty)
-            .Replace("{{SellerGST}}", invoice.seller?.gst_number ?? string.Empty)
-            .Replace("{{SellerDrugLicense}}", FormatPhoneNumbers(invoice.seller?.drug_licenses))
+            .Replace("{{SellerName}}", invoice.seller?.seller_name ?? string.Empty)
+            .Replace("{{SellerAddress}}", invoice.seller?.seller_address ?? string.Empty)
+            .Replace("{{SellerCity}}", invoice.seller?.seller_city ?? string.Empty)
+            .Replace("{{SellerMobile}}", FormatPhoneNumbers(invoice.seller?.seller_mobile))
+            .Replace("{{SellerPhone}}", invoice.seller?.seller_phone ?? string.Empty)
+            .Replace("{{SellerGST}}", invoice.seller?.seller_gst_number ?? string.Empty)
+            .Replace("{{SellerDrugLicense}}", FormatPhoneNumbers(invoice.seller?.seller_drug_licenses))
 
             // Buyer
-            .Replace("{{BuyerName}}", invoice.buyer?.name ?? string.Empty)
-            .Replace("{{BuyerAddress}}", invoice.buyer?.address ?? string.Empty)
-            .Replace("{{BuyerCity}}", invoice.buyer?.city ?? string.Empty)
-            .Replace("{{BuyerPhone}}", FormatPhoneNumbers(invoice.buyer?.mobile))
-            .Replace("{{BuyerGST}}", invoice.buyer?.gst_number ?? string.Empty)
-            .Replace("{{BuyerDrugLicense}}", invoice.buyer?.drug_license ?? string.Empty)
+            .Replace("{{BuyerName}}", invoice.buyer?.buyer_name ?? string.Empty)
+            .Replace("{{BuyerAddress}}", invoice.buyer?.buyer_address ?? string.Empty)
+            .Replace("{{BuyerCity}}", invoice.buyer?.buyer_city ?? string.Empty)
+            .Replace("{{BuyerPhone}}", FormatPhoneNumbers(invoice.buyer?.buyer_mobile))
+            .Replace("{{BuyerGST}}", invoice.buyer?.buyer_gst_number ?? string.Empty)
+            .Replace("{{BuyerDrugLicense}}", invoice.buyer?.buyer_drug_license ?? string.Empty)
             .Replace("{{MRName}}", invoice.buyer?.mr_name ?? string.Empty)
 
             // Invoice
@@ -182,24 +229,33 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
             .Replace("{{InvoiceDate}}", invoice.invoice_date.ToString("dd-MM-yyyy"))
             .Replace("{{InvoiceType}}", invoice.invoice_type ?? "GST INVOICE")
 
+            // Page Info
+            .Replace("{{PageNumber}}", page.PageNumber.ToString())
+            .Replace("{{TotalPages}}", page.TotalPages.ToString())
+            .Replace("{{PageIndicator}}", pageIndicator)
+            .Replace("{{ContinuationText}}", continuationText)
+
             // Table
             .Replace("{{TableHeader}}", tableHeaderHtml)
             .Replace("{{Items}}", itemsHtml)
 
-            // Summary
-            .Replace("{{AmountInWords}}", invoice.summary?.amount_in_words ?? string.Empty)
-            .Replace("{{SubTotal}}", invoice.summary?.sub_total.ToString("F2") ?? "0.00")
-            .Replace("{{TotalItemQty}}", invoice.summary?.total_item_count ?? "0")
-            .Replace("{{CashDiscount}}", invoice.summary?.cash_discount.ToString("F2") ?? "0.00")
-            .Replace("{{Remarks}}", invoice.remarks ?? string.Empty)
-            .Replace("{{TaxableAmount}}", invoice.summary?.taxable_amount.ToString("F2") ?? "0.00")
-            .Replace("{{SGST}}", invoice.summary?.sgst.ToString("F2") ?? "0.00")
-            .Replace("{{CGST}}", invoice.summary?.cgst.ToString("F2") ?? "0.00")
-            .Replace("{{PartyBalance}}", invoice.party_balance?.ToString("F2") ?? "0.00")
-            .Replace("{{NetPayable}}", invoice.summary?.net_payable.ToString("F2") ?? "0.00")
+            // Summary - Only on last page
+            .Replace("{{AmountInWords}}", page.IsLastPage ? (invoice.summary?.amount_in_words ?? string.Empty) : string.Empty)
+            .Replace("{{SubTotal}}", page.IsLastPage ? (invoice.summary?.sub_total.ToString("F2") ?? "0.00") : string.Empty)
+            .Replace("{{TotalItemQty}}", page.IsLastPage ? (invoice.summary?.total_item_count ?? "0") : string.Empty)
+            .Replace("{{CashDiscount}}", page.IsLastPage ? (invoice.summary?.cash_discount.ToString("F2") ?? "0.00") : string.Empty)
+            .Replace("{{Remarks}}", page.IsLastPage ? (invoice.remarks ?? string.Empty) : string.Empty)
+            .Replace("{{TaxableAmount}}", page.IsLastPage ? (invoice.summary?.taxable_amount.ToString("F2") ?? "0.00") : string.Empty)
+            .Replace("{{SGST}}", page.IsLastPage ? (invoice.summary?.sgst.ToString("F2") ?? "0.00") : string.Empty)
+            .Replace("{{CGST}}", page.IsLastPage ? (invoice.summary?.cgst.ToString("F2") ?? "0.00") : string.Empty)
+            .Replace("{{PartyBalance}}", page.IsLastPage ? (invoice.party_balance?.ToString("F2") ?? "0.00") : string.Empty)
+            .Replace("{{NetPayable}}", page.IsLastPage ? (invoice.summary?.net_payable.ToString("F2") ?? "0.00") : string.Empty)
 
-            // Terms
-            .Replace("{{TermsSection}}", termsHtml);
+            // Terms - Only on last page
+            .Replace("{{TermsSection}}", page.IsLastPage ? termsHtml : string.Empty)
+
+            // Show/Hide summary visibility
+            .Replace("{{ShowSummary}}", page.IsLastPage ? "block" : "none");
     }
 
     protected string FormatPhoneNumbers(List<string>? numbers)

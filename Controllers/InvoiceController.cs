@@ -62,19 +62,6 @@ public class InvoiceController : ControllerBase
             "a4" => new PdfOptions
             {
                 Format = "A4",
-                DisplayHeaderFooter = true,
-
-                HeaderTemplate = "<div></div>",
-
-                FooterTemplate =
-                @"<div style='width:100%;
-                     font-size:9px;
-                     color:#555;
-                     padding:0 10mm;
-                     text-align:right;'>
-                Page <span class='pageNumber'></span> of
-                <span class='totalPages'></span>
-                </div>",
                 Margin = new Margin
                 {
                     Top = "4mm",
@@ -88,19 +75,6 @@ public class InvoiceController : ControllerBase
             {
                 Width = "210mm",
                 Height = "148.5mm",
-                DisplayHeaderFooter = true,
-
-                HeaderTemplate = "<div></div>",
-
-                FooterTemplate =
-                @"<div style='width:100%;
-                     font-size:9px;
-                     color:#555;
-                     padding:0 10mm;
-                     text-align:right;'>
-                Page <span class='pageNumber'></span> of
-                <span class='totalPages'></span>
-                </div>",
                 Margin = new Margin
                 {
                     Top = "4mm",
