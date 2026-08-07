@@ -197,7 +197,7 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
             Mrp = item.mrp,
             UnitPrice = item.unit_price,
             Discount = item.discount,
-            TaxableValue = item.taxable_value,
+            TaxableAmount = item.taxable_value,
 
             CgstPercent =
                 item.gst?.cgst_percent ?? 0m,
@@ -207,7 +207,7 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
 
             GstFormatted = FormatGst(item),
 
-            Amount = CalculateAmount(item)
+            //Amount = CalculateAmount(item)
         };
     }
 
@@ -245,12 +245,12 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
         };
     }
 
-    protected virtual decimal CalculateAmount(Item item)
-    {
-        return
-            (item.unit_price * item.quantity)
-            - item.discount;
-    }
+    //protected virtual decimal CalculateAmount(Item item)
+    //{
+    //    return
+    //        (item.unit_price * item.quantity)
+    //        - item.discount;
+    //}
 
     protected virtual int GetRowsPerPage()
     {

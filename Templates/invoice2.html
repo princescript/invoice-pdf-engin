@@ -393,19 +393,18 @@
         <table class="invoice-master">
             <colgroup>
                 <col style="width: 4%;" />   <!-- SN -->
-                <col style="width: 20%;" />  <!-- Product -->
+                <col style="width: 23%;" />  <!-- Product -->
                 <col style="width: 4%;" />   <!-- Qty -->
                 <col style="width: 4%;" />   <!-- Free -->
-                <col style="width: 6%;" />   <!-- Pack -->
+                <col style="width: 7%;" />   <!-- Pack -->
                 <col style="width: 9%;" />   <!-- Batch -->
                 <col style="width: 7%;" />   <!-- Exp -->
                 <col style="width: 7%;" />   <!-- MRP -->
                 <col style="width: 6%;" />   <!-- HSN -->
                 <col style="width: 7%;" />   <!-- Rate -->
-                <col style="width: 8%;" />   <!-- Taxable Value -->
                 <col style="width: 5%;" />   <!-- Disc% -->
                 <col style="width: 7%;" />   <!-- GST% -->
-                <col style="width: 8%;" />   <!-- Amount -->
+                <col style="width: 10%;" />  <!-- Amount -->
             </colgroup>
 
             <thead>
@@ -420,10 +419,9 @@
                     <th class="text-right">MRP</th>
                     <th class="text-center">HSN</th>
                     <th class="text-right">Rate</th>
-                    <th class="text-right">Taxable</th>
                     <th class="text-center">Disc%</th>
                     <th class="text-center">GST%</th>
-                    <th class="text-right">Amount</th>
+                    <th class="text-right"> Amount</th>
                 </tr>
             </thead>
             <tbody>
@@ -440,10 +438,9 @@
                     <td class="text-right">@item.Mrp.ToString("0.00")</td>
                     <td class="text-center">@item.HsnCode</td>
                     <td class="text-right">@item.UnitPrice.ToString("0.00")</td>
-                    <td class="text-right">@item.TaxableValue.ToString("0.00")</td>
                     <td class="text-center">@item.Discount.ToString("0.##")%</td>
                     <td class="text-center">@item.GstFormatted</td>
-                    <td class="text-right bold-cell">@item.Amount.ToString("0.00")</td>
+                    <td class="text-right">@item.TaxableAmount.ToString("0.00")</td>
                 </tr>
                 }
             </tbody>
@@ -524,9 +521,12 @@
         @if (Model.Page.HasCarriedForward)
         {
         <div class="page-carry-forward">
-            <span class="cf-label">C/F TOTAL</span>
+            <span>
+                @Model.Page.ContinuationText
+            </span>
 
             <span>
+                C/F TOTAL
                 @Model.Page.CarriedForward.ToString("0.00")
             </span>
         </div>
