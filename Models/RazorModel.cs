@@ -83,11 +83,12 @@ public class InvoiceItemTemplateModel
     public decimal Mrp { get; set; }
     public decimal UnitPrice { get; set; }
     public decimal Discount { get; set; }
-    public decimal CgstPercent { get; set; }
-    public decimal SgstPercent { get; set; }
-    public string GstFormatted { get; set; } = "";
     public decimal TaxableAmount { get; set; }
 
+    public decimal CgstPercent { get; set; }
+    public decimal SgstPercent { get; set; }
+
+    public string GstFormatted { get; set; } = "";
 
 }
 

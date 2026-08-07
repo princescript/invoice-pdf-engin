@@ -1,3 +1,8 @@
+@using System
+@using System.Linq
+@using System.Collections.Generic
+@model server.Models.InvoiceTemplateModel
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,10 +10,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GST Invoice · Merged</title>
     <style>
-        /* PAGE SETUP – A4 portrait, minimal margin */
+
+        /* PAGE SETUP – A4 portrait, zero outer margin */
         @@page {
             size: A4 portrait;
-            margin: 4mm;
+            margin: 8px;
         }
 
         * {
@@ -17,35 +23,39 @@
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            color: #111;
             font-family: "Courier New", Courier, monospace;
             font-size: 8pt;
-            color: #111;
-            background: #fff;
-            line-height: 1.25;
+            line-height: 1.2;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
+        /* Fixed Exact A4 Canvas with zero padding */
         .page {
             position: relative;
-            width: 100%;
-            max-width: 210mm;
-            margin: 0 auto 8px auto;
-            border: 1px solid #222;
-            padding: 5px 6px 4px 6px;
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            padding: 0;
+            border: 1px solid #000;
             background: #fff;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-
-            .page:last-child {
-                margin-bottom: 0;
-            }
 
         .watermark-container {
             position: absolute;
-            top: 20mm;
-            right: 20mm;
-            bottom: 20mm;
-            left: 20mm;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -58,16 +68,14 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) rotate(-25deg);
-            font-family: "Segoe UI", Arial, sans-serif;
+            font-family: Arial, sans-serif;
             font-size: 50pt;
-            font-weight: 900;
+            font-weight: 500;
             letter-spacing: 3px;
             white-space: nowrap;
             text-align: center;
             display: inline-block;
-            color: rgba(0, 0, 0, 0.72);
-            -webkit-text-stroke: 0.4px rgba(0, 0, 0, 0.15);
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.18);
+            color: rgba(0, 0, 0, 0.08);
             pointer-events: none;
             user-select: none;
             z-index: 0;
@@ -78,25 +86,29 @@
             z-index: 1;
         }
 
-        @@media print {
-            .watermark-text {
-                color: rgba(160, 160, 180, 0.10);
-                opacity: 1;
-            }
-
-            .page {
-                border: 1px solid #000;
-                padding: 4px;
-            }
+        /* --- TOP SECTION WRAPPER FOR DYNAMIC STRETCH --- */
+        .top-section {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
         }
 
-        /* --- HEADER --- */
+        /* --- INVOICE TYPE HEADER BANNER --- */
+        .invoice-banner {
+            text-align: center;
+            font-size: 10pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 2px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* --- HEADER BLOCK --- */
         .header-container {
             display: flex;
             justify-content: space-between;
             border-bottom: 1px solid #222;
-            padding-bottom: 4px;
-            margin-bottom: 4px;
+            padding: 4px;
         }
 
         .header-left {
@@ -112,35 +124,27 @@
         .header-right {
             width: 40%;
             border-left: 1px solid #222;
-            padding-left: 6px;
+            padding-left: 4px;
         }
 
         .company-name {
-            font-size: 13pt;
+            font-size: 11pt;
             font-weight: bold;
             color: #111;
         }
 
         .buyer-name {
-            font-size: 10.5pt;
+            font-size: 10pt;
             font-weight: bold;
-            margin-bottom: 2px;
-        }
-
-        .invoice-banner {
-            text-align: left;
-            font-size: 11pt;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin: 0 0 3px 0;
+            margin-bottom: 1px;
         }
 
         .qr-container {
-            width: 62px;
-            height: 62px;
+            width: 58px;
+            height: 58px;
             border: 1px solid #222;
-            padding: 2px;
-            margin-left: 6px;
+            padding: 1px;
+            margin-left: 4px;
             flex-shrink: 0;
         }
 
@@ -166,11 +170,10 @@
             text-align: left;
         }
 
-        /* --- B/F and C/F styles --- */
+        /* --- B/F and C/F STYLES --- */
         .page-brought-forward {
-            border-bottom: 1px solid #888;
-            padding: 2px 0 3px 0;
-            margin-bottom: 4px;
+            border-bottom: 1px solid #222;
+            padding: 2px 4px;
             display: flex;
             justify-content: flex-end;
             font-weight: bold;
@@ -181,35 +184,47 @@
                 margin-right: 8px;
             }
 
-        .page-carry-forward {
-            margin-top: 3px;
-            border-top: 1px solid #888;
-            padding-top: 2px;
+        /* --- MASTER TABLE WRAPPER & FULL-HEIGHT STRETCH --- */
+        .table-wrapper {
+            flex-grow: 1;
             display: flex;
-            justify-content: flex-end;
-            font-weight: bold;
-            font-size: 8pt;
+            flex-direction: column;
         }
 
-            .page-carry-forward .cf-label {
-                margin-right: 8px;
-            }
-
-        /* --- MASTER TABLE --- */
         table.invoice-master {
             width: 100%;
+            height: 100%; /* Expands table through all leftover space */
             border-collapse: collapse;
             table-layout: fixed;
-            font-size: 7.8pt;
+            font-size: 7.5pt;
         }
 
+        /* VERTICAL LINES ONLY FOR TABLE CELLS */
         .invoice-master th,
         .invoice-master td {
-            border-left: 0.5px solid #666;
-            border-right: 0.5px solid #666;
-            padding: 3px 3px;
-            vertical-align: middle;
+            border-left: 0.5px solid #222;
+            border-right: 0.5px solid #222;
+            border-top: none;
+            border-bottom: none;
+            padding: 3px 2px;
             word-wrap: break-word;
+        }
+
+        .invoice-master th {
+            background-color: #333;
+            color: #fff;
+            font-weight: bold;
+            font-size: 7.5pt;
+            text-align: center;
+            padding: 3px 2px;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+            height: 1px; /* Retains natural header height */
+            vertical-align: middle;
+        }
+
+        .invoice-master td {
+            vertical-align: top; /* Keeps content top-aligned while vertical borders fill empty space */
         }
 
             .invoice-master th:first-child,
@@ -222,319 +237,409 @@
                 border-right: none;
             }
 
-        .invoice-master th {
-            background-color: #333;
-            color: #fff;
-            font-weight: bold;
-            font-size: 7.5pt;
-            text-align: center;
-            padding: 3px 2px;
-            border-left: 0.5px solid #555;
-            border-right: 0.5px solid #555;
-        }
-
-        /* --- FOOTER / SUMMARY --- */
         .footer-wrapper {
             border-top: 1px solid #222;
-            margin-top: 4px;
-            padding-top: 4px;
-        }
-
-        .amount-in-words {
-            font-size: 9.5pt;
-            font-weight: bold;
-            border-bottom: 1px solid #888;
-            padding: 2px 0 3px 0;
-            margin-bottom: 3px;
+            padding: 0;
+            background: #fff;
         }
 
         .summary-flex {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
+            align-items: stretch;
         }
 
         .summary-left {
-            width: 60%;
+            width: 65%;
+            padding: 3px 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .summary-right {
-            width: 38%;
-            border-left: 1px solid #888;
-            padding-left: 6px;
+            width: 35%;
+            border-left: 1px solid #222;
+            padding: 3px 4px;
+        }
+
+        .amount-in-words {
+            font-size: 8pt;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .summary-meta-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.5pt;
+            margin-bottom: 2px;
+        }
+
+        .meta-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .balance-highlight {
+            font-size: 8.5pt;
         }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
-            font-weight: bold;
-            font-size: 8pt;
+            font-size: 7.5pt;
             padding: 1px 0;
         }
 
-            .summary-row.total-row {
+        /* GST Breakdown Table */
+        table.gst-breakdown-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 3px;
+            font-size: 7pt;
+        }
+
+            table.gst-breakdown-table th,
+            table.gst-breakdown-table td {
                 border-top: 1px solid #222;
-                margin-top: 2px;
-                padding-top: 2px;
-                font-size: 9pt;
+                border-left: 0.5px solid #222;
+                padding: 1px 3px;
             }
 
+                table.gst-breakdown-table th:first-child,
+                table.gst-breakdown-table td:first-child {
+                    border-left: none;
+                }
+
+            table.gst-breakdown-table th {
+                font-weight: normal;
+            }
+
+        /* Bottom Legal & Signature Grid */
+        .bottom-legal-flex {
+            display: flex;
+            border-top: 1px solid #222;
+            align-items: stretch;
+        }
+
         .terms-block {
-            margin-top: 4px;
-            border-top: 1px solid #888;
-            padding-top: 3px;
-            font-size: 7.5pt;
-            line-height: 1.3;
+            width: 65%;
+            padding: 3px 4px;
+            font-size: 6.5pt;
+            line-height: 1.15;
+            border-right: 1px solid #222;
+        }
+
+        .signature-net-container {
+            width: 35%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .signature-block {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-top: 6px;
-            padding-top: 4px;
-            border-top: 1px solid #222;
+            padding: 3px 4px;
+            font-size: 7.5pt;
+            text-align: right;
         }
 
         .net-payable-badge {
-            background-color: #333;
-            color: #fff;
-            padding: 2px 10px;
-            font-size: 9.5pt;
+            display: flex;
+            justify-content: space-between;
+            background-color: #fff;
+            color: #000;
+            padding: 2px 4px;
+            font-size: 9pt;
             font-weight: bold;
-            border: 1px solid #111;
+            border-top: 1px solid #222;
         }
 
         .page-indicator {
             text-align: center;
-            font-size: 7.5pt;
+            font-size: 7pt;
             color: #555;
-            margin-top: 2px;
+            padding: 2px 0;
+            border-top: 1px solid #222;
         }
 
         @@media print {
-            .page-indicator {
-                display: none;
-            }
-
-            body {
-                padding: 0;
-            }
-
             .page {
                 border: 1px solid #000;
-                padding: 4px;
             }
-        }
-
-        .bold-cell {
-            font-weight: bold;
         }
     </style>
 </head>
 <body>
+    <!-- ============ HEADER BANNER ============ -->
     <div class="invoice-banner">@Model.Invoice.Type</div>
     <div class="page">
         <div class="watermark-container">
             <div class="watermark-text">@Model.Seller.Name</div>
         </div>
 
-        <!-- ============ HEADER ============ -->
-        <div class="header-container">
-            <div class="header-left">
-                <div class="seller-block">
-                    <div class="company-name">@Model.Seller.Name</div>
-                    <div>@Model.Seller.Address, @Model.Seller.City</div>
-                    <div><span class="font-bold">Phone :</span> @Model.Seller.Phone</div>
-                    <div><span class="font-bold">Mob   :</span> @Model.Seller.Mobile</div>
-                    <div><span class="font-bold">GST No:</span> @Model.Seller.GST</div>
-                    <div><span class="font-bold">DL No :</span> @Model.Seller.DrugLicense</div>
-                </div>
-                <div class="qr-container">
-                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <path fill="#2f2f2f" d="M0,0 h35 v35 h-35 z M5,5 v25 h25 v-25 z M10,10 h15 v15 h-15 z" />
-                        <path fill="#2f2f2f" d="M65,0 h35 v35 h-35 z M70,5 v25 h25 v-25 z M75,10 h15 v15 h-15 z" />
-                        <path fill="#2f2f2f" d="M0,65 h35 v35 h-35 z M5,70 v25 h25 v-25 z M10,75 h15 v15 h-15 z" />
-                        <path fill="#2f2f2f" d="M40,0 h15 v15 h-15 z M40,20 h10 v15 h-10 z M45,40 h20 v10 h-20 z M0,40 h25 v15 h-25 z" />
-                        <path fill="#2f2f2f" d="M70,40 h15 v10 h-15 z M85,55 h15 v20 h-15 z M65,65 h15 v15 h-15 z M40,65 h15 v35 h-15 z" />
-                        <path fill="#2f2f2f" d="M55,80 h20 v20 h-20 z M80,85 h20 v15 h-20 z" />
-                    </svg>
-                </div>
-            </div>
-            <div class="header-right">
-                <div class="buyer-name">@Model.Buyer.Name</div>
-                <div>@Model.Buyer.Address, @Model.Buyer.City</div>
-                <div><span class="font-bold">Mob :</span> @Model.Buyer.Mobile</div>
-                <div style="margin-top: 3px; border-top: 1px solid #aaa; padding-top: 3px;">
-                    <div><span class="font-bold">Bill No :</span> @Model.Invoice.Number</div>
-                    <div><span class="font-bold">Date    :</span> @Model.Invoice.Date</div>
-                    <div><span class="font-bold">GST No  :</span> @Model.Buyer.GST</div>
-                    <div><span class="font-bold">DL No   :</span> @Model.Buyer.DrugLicense</div>
-                    <div><span class="font-bold">MR Name :</span> @Model.Buyer.MRName</div>
-                    @if (!string.IsNullOrEmpty(Model.Invoice.Remarks))
-                    {
-                    <div><span class="font-bold">Remarks :</span> @Model.Invoice.Remarks</div>
-                    }
-                </div>
-            </div>
-        </div>
-
-        <!-- ============ B/F ============ -->
-        @if (Model.Page.Number > 1 && Model.Page.BroughtForward != 0)
-        {
-        <div class="page-brought-forward">
-            <span class="bf-label">B/F TOTAL</span>
-            <span>@Model.Page.BroughtForward.ToString("0.00")</span>
-        </div>
-        }
-
-        <!-- ============ ITEMS TABLE ============ -->
-        <table class="invoice-master">
-            <colgroup>
-                <col style="width: 4%;" />   <!-- SN -->
-                <col style="width: 23%;" />  <!-- Product -->
-                <col style="width: 4%;" />   <!-- Qty -->
-                <col style="width: 4%;" />   <!-- Free -->
-                <col style="width: 7%;" />   <!-- Pack -->
-                <col style="width: 9%;" />   <!-- Batch -->
-                <col style="width: 7%;" />   <!-- Exp -->
-                <col style="width: 7%;" />   <!-- MRP -->
-                <col style="width: 6%;" />   <!-- HSN -->
-                <col style="width: 7%;" />   <!-- Rate -->
-                <col style="width: 5%;" />   <!-- Disc% -->
-                <col style="width: 7%;" />   <!-- GST% -->
-                <col style="width: 10%;" />  <!-- Amount -->
-            </colgroup>
-
-            <thead>
-                <tr class="item-head">
-                    <th class="text-center">SN</th>
-                    <th class="text-left">Product</th>
-                    <th class="text-center">Qty</th>
-                    <th class="text-center">Free</th>
-                    <th class="text-center">Pack</th>
-                    <th class="text-center">Batch</th>
-                    <th class="text-center">Exp</th>
-                    <th class="text-right">MRP</th>
-                    <th class="text-center">HSN</th>
-                    <th class="text-right">Rate</th>
-                    <th class="text-center">Disc%</th>
-                    <th class="text-center">GST%</th>
-                    <th class="text-right"> Amount</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model.Page.Items)
-                {
-                <tr>
-                    <td class="text-center">@item.Line</td>
-                    <td class="text-left">@item.ProductName</td>
-                    <td class="text-center">@item.Quantity.ToString("0.##")</td>
-                    <td class="text-center">@item.FreeQuantity.ToString("0.##")</td>
-                    <td class="text-center">@item.Packing</td>
-                    <td class="text-center">@item.BatchNumber</td>
-                    <td class="text-center">@item.Expiry</td>
-                    <td class="text-right">@item.Mrp.ToString("0.00")</td>
-                    <td class="text-center">@item.HsnCode</td>
-                    <td class="text-right">@item.UnitPrice.ToString("0.00")</td>
-                    <td class="text-center">@item.Discount.ToString("0.##")%</td>
-                    <td class="text-center">@item.GstFormatted</td>
-                    <td class="text-right">@item.TaxableAmount.ToString("0.00")</td>
-                </tr>
-                }
-            </tbody>
-        </table>
-
-        <!-- ============ FOOTER & SUMMARY ============ -->
-        @if (Model.Page.IsLastPage && Model.Page.Summary != null)
-        {
-        <div class="footer-wrapper">
-            <div class="amount-in-words">
-                @Model.Page.Summary.AmountInWords
-            </div>
-
-            <div class="summary-flex">
-                <div class="summary-left">
-                    <div class="summary-row">
-                        <span>TOTAL ITEM QTY :</span>
-                        <span>@Model.Page.Summary.TotalItemCount</span>
+        <!-- ============ TOP MAIN SECTION ============ -->
+        <div class="top-section">
+            <!-- ============ HEADER ============ -->
+            <div class="header-container">
+                <div class="header-left">
+                    <div class="seller-block">
+                        <div class="company-name">@Model.Seller.Name</div>
+                        <div>@Model.Seller.Address, @Model.Seller.City</div>
+                        <div><span class="font-bold">Phone :</span> @Model.Seller.Phone</div>
+                        <div class="font-bold"><span>Mob :</span> @Model.Seller.Mobile</div>
+                        <div class="font-bold"><span>GST No:</span> @Model.Seller.GST</div>
+                        <div class="font-bold"><span>DL No :</span> @Model.Seller.DrugLicense</div>
+                    </div>
+                    <div class="qr-container">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="#2f2f2f" d="M0,0 h35 v35 h-35 z M5,5 v25 h25 v-25 z M10,10 h15 v15 h-15 z" />
+                            <path fill="#2f2f2f" d="M65,0 h35 v35 h-35 z M70,5 v25 h25 v-25 z M75,10 h15 v15 h-15 z" />
+                            <path fill="#2f2f2f" d="M0,65 h35 v35 h-35 z M5,70 v25 h25 v-25 z M10,75 h15 v15 h-15 z" />
+                            <path fill="#2f2f2f" d="M40,0 h15 v15 h-15 z M40,20 h10 v15 h-10 z M45,40 h20 v10 h-20 z M0,40 h25 v15 h-25 z" />
+                            <path fill="#2f2f2f" d="M70,40 h15 v10 h-15 z M85,55 h15 v20 h-15 z M65,65 h15 v15 h-15 z M40,65 h15 v35 h-15 z" />
+                            <path fill="#2f2f2f" d="M55,80 h20 v20 h-20 z M80,85 h20 v15 h-20 z" />
+                        </svg>
                     </div>
                 </div>
-
-                <div class="summary-right">
-                    <div class="summary-row">
-                        <span>SUB TOTAL</span>
-                        <span>@Model.Page.Summary.SubTotal.ToString("0.00")</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>CASH DISCOUNT</span>
-                        <span>@Model.Page.Summary.CashDiscount.ToString("0.00")</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>TAXABLE AMOUNT</span>
-                        <span>@Model.Page.Summary.TaxableAmount.ToString("0.00")</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>ADD SGST</span>
-                        <span>@Model.Page.Summary.Sgst.ToString("0.00")</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>ADD CGST</span>
-                        <span>@Model.Page.Summary.Cgst.ToString("0.00")</span>
-                    </div>
-                    <div class="summary-row total-row">
-                        <span>BALANCE / NET</span>
-                        <span>@Model.Page.Summary.NetPayable.ToString("0.00")</span>
+                <div class="header-right">
+                    <div class="buyer-name">@Model.Buyer.Name</div>
+                    <div>@Model.Buyer.Address, @Model.Buyer.City</div>
+                    <div><span class="font-bold">Mob :</span> @Model.Buyer.Mobile</div>
+                    <div style="margin-top: 2px; border-top: 1px solid #aaa; padding-top: 2px;">
+                        <div class="font-bold"><span>Bill No :</span> @Model.Invoice.Number</div>
+                        <div><span>Date:</span> @Model.Invoice.Date</div>
+                        <div class="font-bold"><span>GST No  :</span> @Model.Buyer.GST</div>
+                        <div class="font-bold"><span>DL No   :</span> @Model.Buyer.DrugLicense</div>
+                        <div class="font-bold"><span>MR Name :</span> @Model.Buyer.MRName</div>
+                        @if (!string.IsNullOrEmpty(Model.Invoice.Remarks))
+                        {
+                        <div><span class="font-bold">Remarks :</span> @Model.Invoice.Remarks</div>
+                        }
                     </div>
                 </div>
             </div>
 
-            <!-- Terms -->
-            @if (Model.Page.Terms != null && Model.Page.Terms.Count > 0)
+            <!-- ============ B/F ============ -->
+            @if (Model.Page.Number > 1 && Model.Page.BroughtForward != 0)
             {
-            <div class="terms-block">
-                <span class="font-bold">Terms &amp; Conditions :</span>
-                <br />
-                @for (int i = 0; i < Model.Page.Terms.Count; i++)
-                {
-                <div>@(i + 1). @Model.Page.Terms[i]</div>
-                }
+            <div class="page-brought-forward">
+                <span class="bf-label">B/F TOTAL</span>
+                <span>@Model.Page.BroughtForward.ToString("0.00")</span>
             </div>
             }
 
-            <!-- Signature -->
-            <div class="signature-block">
-                <div>
-                    <div>For <span class="font-bold">@Model.Seller.Name</span></div>
-                    <br /><br />
-                    <div>Authorised Signatory</div>
-                </div>
-                <div class="net-payable-badge">
-                    NET PAYABLE: ₹@Model.Page.Summary.NetPayable.ToString("0.00")
-                </div>
+            <!-- ============ ITEMS TABLE ============ -->
+            <div class="table-wrapper">
+                <table class="invoice-master">
+                    <colgroup>
+                        <col style="width: 4%;" />   <!-- SN -->
+                        <col style="width: 23%;" />  <!-- Product -->
+                        <col style="width: 4%;" />   <!-- Qty -->
+                        <col style="width: 4%;" />   <!-- Free -->
+                        <col style="width: 7%;" />   <!-- Pack -->
+                        <col style="width: 9%;" />   <!-- Batch -->
+                        <col style="width: 7%;" />   <!-- Exp -->
+                        <col style="width: 7%;" />   <!-- MRP -->
+                        <col style="width: 6%;" />   <!-- HSN -->
+                        <col style="width: 10%;" />  <!-- Amount -->
+                        <col style="width: 7%;" />   <!-- Rate -->
+                        <col style="width: 5%;" />   <!-- Disc% -->
+                        <col style="width: 7%;" />   <!-- GST% -->
+                    </colgroup>
+
+                    <thead>
+                        <tr class="item-head">
+                            <th class="text-center">SN</th>
+                            <th class="text-left">Product</th>
+                            <th class="text-center">Qty</th>
+                            <th class="text-center">Free</th>
+                            <th class="text-center">Pack</th>
+                            <th class="text-center">Batch</th>
+                            <th class="text-center">Exp</th>
+                            <th class="text-right">MRP</th>
+                            <th class="text-center">HSN</th>
+                            <th class="text-right">Price</th>
+                            <th class="text-right">Rate</th>
+                            <th class="text-center">Disc%</th>
+                            <th class="text-center">GST%</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Page.Items)
+                        {
+                        <tr>
+                            <td class="text-center font-bold">@item.Line</td>
+                            <td class="text-left font-bold">@item.ProductName</td>
+                            <td class="text-center font-bold">@item.Quantity.ToString("0.##")</td>
+                            <td class="text-center font-bold">@item.FreeQuantity.ToString("0.##")</td>
+                            <td class="text-center">@item.Packing</td>
+                            <td class="text-center">@item.BatchNumber</td>
+                            <td class="text-center">@item.Expiry</td>
+                            <td class="text-right font-bold">@item.Mrp.ToString("0.00")</td>
+                            <td class="text-center">@item.HsnCode</td>
+                            <td class="text-right">@item.TaxableAmount.ToString("0.00")</td>
+                            <td class="text-right font-bold">@item.UnitPrice.ToString("0.00")</td>
+                            <td class="text-center">@item.Discount.ToString("0.##")%</td>
+                            <td class="text-center">@item.GstFormatted</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
             </div>
         </div>
-        }
 
-        <!-- ============ C/F ============ -->
-        @if (Model.Page.HasCarriedForward)
-        {
-        <div class="page-carry-forward">
-            <span>
-                @Model.Page.ContinuationText
-            </span>
+        <!-- ============ BOTTOM FOOTER SECTION ============ -->
+        <div>
+            <!-- ============ FOOTER & SUMMARY ============ -->
+            @if (Model.Page.IsLastPage && Model.Page.Summary != null)
+            {
+            <div class="footer-wrapper">
+                <!-- Main Upper Footer (Left Info + Right Totals) -->
+                <div class="summary-flex">
+                    <!-- Left Summary Block -->
+                    <div class="summary-left">
+                        <div class="amount-in-words">Rupees @Model.Page.Summary.AmountInWords</div>
 
-            <span>
-                C/F TOTAL
-                @Model.Page.CarriedForward.ToString("0.00")
-            </span>
-        </div>
-        }
+                        <div class="summary-meta-grid">
+                            <div class="meta-row">
+                                <span>TOTAL ITEM QTY :</span>
+                                <span class="font-bold">@Model.Page.Summary.TotalItemCount</span>
+                            </div>
+                            <div class="meta-row balance-highlight">
+                                <span>BALANCE :</span>
+                                <span class="font-bold">@Model.Invoice.PartyBalance.ToString("0.00")</span>
+                            </div>
+                        </div>
 
-        <!-- Page Indicator -->
-        <div class="page-indicator">
-            Page @Model.Page.Number of @Model.Page.TotalPages
+                        <div class="summary-row">
+                            <span>REMARKS :</span>
+                            <span>@Model.Invoice.Remarks</span>
+                        </div>
+
+                        <!-- GST Tax Breakdown Table -->
+                        <table class="gst-breakdown-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-right">Tax</th>
+                                    <th class="text-right">Taxable Amount</th>
+                                    <th class="text-right">CGST</th>
+                                    <th class="text-right">SGST</th>
+                                    <th class="text-right">IGST</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                var itemsList = (IEnumerable
+                                <server.Models.InvoiceItemTemplateModel>
+                                    )Model.Page.Items;
+                                    var taxGroups = itemsList
+                                    .GroupBy(i => i.CgstPercent + i.SgstPercent)
+                                    .OrderBy(g => g.Key);
+                                    }
+                                    @foreach (var group in taxGroups)
+                                    {
+                                    var taxRate = group.Key;
+                                    var taxableAmt = group.Sum(i => i.TaxableAmount);
+                                    var cgstAmt = group.Sum(i => i.TaxableAmount * (i.CgstPercent / 100m));
+                                    var sgstAmt = group.Sum(i => i.TaxableAmount * (i.SgstPercent / 100m));
+
+                                    <tr>
+                                        <td class="text-right">@taxRate.ToString("0.00")</td>
+                                        <td class="text-right">@taxableAmt.ToString("0.00")</td>
+                                        <td class="text-right">@cgstAmt.ToString("0.00")</td>
+                                        <td class="text-right">@sgstAmt.ToString("0.00")</td>
+                                        <td class="text-right">0.00</td>
+                                    </tr>
+                                    }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Right Totals Block -->
+                    <div class="summary-right">
+                        <div class="summary-row">
+                            <span>SUB TOTAL</span>
+                            <span>@Model.Page.Summary.SubTotal.ToString("0.00")</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>CASH DISCOUNT</span>
+                            <span>@Model.Page.Summary.CashDiscount.ToString("0.00")</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>TAXABLE AMOUNT</span>
+                            <span>@Model.Page.Summary.TaxableAmount.ToString("0.00")</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>ADD SGST</span>
+                            <span>@Model.Page.Summary.Sgst.ToString("0.00")</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>ADD CGST</span>
+                            <span>@Model.Page.Summary.Cgst.ToString("0.00")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lower Footer (Terms & Conditions + Signature & Net Payable) -->
+                <div class="bottom-legal-flex">
+                    <div class="terms-block">
+                        <div class="font-bold">Terms &amp; Conditions :-</div>
+                        @if (Model.Page.Terms != null && Model.Page.Terms.Count > 0)
+                        {
+                        for (int i = 0; i < Model.Page.Terms.Count; i++)
+                        {
+                        <div>@(i + 1). @Model.Page.Terms[i]</div>
+                        }
+                        }
+                    </div>
+
+                    <div class="signature-net-container">
+                        <div class="signature-block">
+                            <div>For <span class="font-bold">@Model.Seller.Name</span></div>
+                            <div style="margin-top: 18px;">Authorised Signatory</div>
+                        </div>
+                        <div class="net-payable-badge">
+                            <span>NET PAYABLE</span>
+                            <span>@Model.Page.Summary.NetPayable.ToString("0.00")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+
+            @if (Model.Page.HasCarriedForward)
+            {
+            <div class="footer-wrapper">
+                <div class="summary-flex">
+                    <div class="summary-left">
+                        <div class="amount-in-words">&nbsp;</div>
+                        <div class="summary-row">&nbsp;</div>
+                    </div>
+                    <div class="summary-right">
+                        <div class="summary-row">&nbsp;</div>
+                        <div class="summary-row">&nbsp;</div>
+                    </div>
+                </div>
+                <div class="bottom-legal-flex">
+                    <div class="terms-block">
+                        <span>@Model.Page.ContinuationText</span>
+                    </div>
+                    <div class="signature-net-container">
+                        <div class="net-payable-badge">
+                            <span>C/F TOTAL</span>
+                            <span>@Model.Page.CarriedForward.ToString("0.00")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+
+            <!-- Page Indicator -->
+            <div class="page-indicator">
+                Page @Model.Page.Number of @Model.Page.TotalPages
+            </div>
         </div>
     </div>
 </body>
