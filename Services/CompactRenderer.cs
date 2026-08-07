@@ -18,25 +18,7 @@ public class CompactInvoiceRenderer : BaseInvoiceRenderer
         };
     }
 
-    protected override string GetAlignmentClass(string key, bool isHeader = false)
-    {
-        if (key.Equals("line", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("quantity", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("packing", StringComparison.OrdinalIgnoreCase))
-        {
-            return " class=\"text-center\"";
-        }
-        if (key.Equals("unit_price", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("taxable_value", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("mrp", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("discount", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("amount", StringComparison.OrdinalIgnoreCase))
-        {
-            return " class=\"text-right\"";
-        }
-        return " class=\"text-left\"";
-    }
-
+   
     protected override string FormatProductName(Item item)
     {
         var name = System.Net.WebUtility.HtmlEncode(item.product_name ?? string.Empty);

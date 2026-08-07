@@ -54,7 +54,7 @@ public class InvoiceController : ControllerBase
         var renderer = _rendererFactory.GetRenderer(invoiceType);
         
         // Render entire invoice into single contiguous HTML (no manual page slicing)
-        var fullHtml = renderer.Render(invoice, templateHtml, activeColumns);
+        var fullHtml = await renderer.RenderAsync(invoice, templateHtml, activeColumns);
 
         PdfOptions pdfOptions = invoiceType.ToLower() switch
         {

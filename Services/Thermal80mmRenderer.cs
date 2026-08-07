@@ -19,22 +19,7 @@ public class Thermal80mmRenderer : BaseInvoiceRenderer
         };
     }
 
-    protected override string GetAlignmentClass(string key, bool isHeader = false)
-    {
-        if (key.Equals("line", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("quantity", StringComparison.OrdinalIgnoreCase))
-        {
-            return " class=\"center\"";
-        }
-        if (key.Equals("unit_price", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("taxable_value", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("mrp", StringComparison.OrdinalIgnoreCase) ||
-            key.Equals("discount", StringComparison.OrdinalIgnoreCase))
-        {
-            return " class=\"right\"";
-        }
-        return string.Empty;
-    }
+   
 
     protected override string FormatProductName(Item item)
     {

@@ -6,7 +6,7 @@
     <title>GST Invoice · Merged</title>
     <style>
         /* PAGE SETUP – A4 portrait, minimal margin */
-        @page {
+        @@page {
             size: A4 portrait;
             margin: 4mm;
         }
@@ -25,16 +25,15 @@
             line-height: 1.25;
         }
 
-
         .page {
-            position: relative; /* IMPORTANT: needed for absolute positioning of watermark */
+            position: relative;
             width: 100%;
             max-width: 210mm;
             margin: 0 auto 8px auto;
             border: 1px solid #222;
             padding: 5px 6px 4px 6px;
             background: #fff;
-            overflow: hidden; /* Prevents watermark from spilling out */
+            overflow: hidden;
         }
 
             .page:last-child {
@@ -53,36 +52,33 @@
             z-index: 0;
             pointer-events: none;
         }
+
         .watermark-text {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) rotate(-25deg);
             font-family: "Segoe UI", Arial, sans-serif;
-            font-size: 50pt; /* Bigger */
+            font-size: 50pt;
             font-weight: 900;
-            letter-spacing: 3px; /* Slightly tighter */
-            word-spacing: 0;
+            letter-spacing: 3px;
             white-space: nowrap;
             text-align: center;
             display: inline-block;
-            color: rgba(0, 0, 0, 0.72); 
-
+            color: rgba(0, 0, 0, 0.72);
             -webkit-text-stroke: 0.4px rgba(0, 0, 0, 0.15);
-            /* Soft shadow for depth */
             text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.18);
             pointer-events: none;
             user-select: none;
             z-index: 0;
         }
+
         .page > *:not(.watermark-container) {
             position: relative;
             z-index: 1;
         }
-       
 
-        /* Watermark styling for print */
-        @media print {
+        @@media print {
             .watermark-text {
                 color: rgba(160, 160, 180, 0.10);
                 opacity: 1;
@@ -93,7 +89,8 @@
                 padding: 4px;
             }
         }
-        /* --- HEADER (merged layout) --- */
+
+        /* --- HEADER --- */
         .header-container {
             display: flex;
             justify-content: space-between;
@@ -169,7 +166,36 @@
             text-align: left;
         }
 
-        /* --- MASTER TABLE (unified) --- */
+        /* --- B/F and C/F styles --- */
+        .page-brought-forward {
+            border-bottom: 1px solid #888;
+            padding: 2px 0 3px 0;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: flex-end;
+            font-weight: bold;
+            font-size: 8pt;
+        }
+
+            .page-brought-forward .bf-label {
+                margin-right: 8px;
+            }
+
+        .page-carry-forward {
+            margin-top: 3px;
+            border-top: 1px solid #888;
+            padding-top: 2px;
+            display: flex;
+            justify-content: flex-end;
+            font-weight: bold;
+            font-size: 8pt;
+        }
+
+            .page-carry-forward .cf-label {
+                margin-right: 8px;
+            }
+
+        /* --- MASTER TABLE --- */
         table.invoice-master {
             width: 100%;
             border-collapse: collapse;
@@ -181,7 +207,7 @@
         .invoice-master td {
             border-left: 0.5px solid #666;
             border-right: 0.5px solid #666;
-            padding:3px 3px;
+            padding: 3px 3px;
             vertical-align: middle;
             word-wrap: break-word;
         }
@@ -207,7 +233,7 @@
             border-right: 0.5px solid #555;
         }
 
-        /* --- FOOTER / SUMMARY (merged best) --- */
+        /* --- FOOTER / SUMMARY --- */
         .footer-wrapper {
             border-top: 1px solid #222;
             margin-top: 4px;
@@ -254,27 +280,6 @@
                 font-size: 9pt;
             }
 
-        /* tax table inside left */
-        table.tax-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 4px 0 2px 0;
-            font-size: 7.5pt;
-        }
-
-            table.tax-table th,
-            table.tax-table td {
-                border: 0.5px solid #666;
-                padding: 2px 4px;
-                text-align: right;
-            }
-
-            table.tax-table th {
-                background-color: #eaeaea;
-                font-weight: bold;
-                text-align: center;
-            }
-
         .terms-block {
             margin-top: 4px;
             border-top: 1px solid #888;
@@ -301,16 +306,6 @@
             border: 1px solid #111;
         }
 
-        /* continuation / page indicator */
-        .continuation-row td {
-            border: none !important;
-            text-align: right;
-            font-style: italic;
-            font-weight: bold;
-            color: #0055aa;
-            padding: 4px 0 !important;
-        }
-
         .page-indicator {
             text-align: center;
             font-size: 7.5pt;
@@ -318,7 +313,7 @@
             margin-top: 2px;
         }
 
-        @media print {
+        @@media print {
             .page-indicator {
                 display: none;
             }
@@ -336,26 +331,25 @@
         .bold-cell {
             font-weight: bold;
         }
-
     </style>
 </head>
 <body>
-    <!-- Invoice banner (clean) -->
-    <div class="invoice-banner">GST INVOICE</div>
+    <div class="invoice-banner">@Model.Invoice.Type</div>
     <div class="page">
         <div class="watermark-container">
-            <div class="watermark-text">{{SellerName}}</div>
+            <div class="watermark-text">@Model.Seller.Name</div>
         </div>
-        <!-- ============ HEADER (merged) ============ -->
+
+        <!-- ============ HEADER ============ -->
         <div class="header-container">
             <div class="header-left">
                 <div class="seller-block">
-                    <div class="company-name">{{SellerName}}</div>
-                    <div>{{SellerAddress}}, {{SellerCity}}</div>
-                    <div><span class="font-bold">Phone :</span> {{SellerPhone}}</div>
-                    <div><span class="font-bold">Mob   :</span> {{SellerMobile}}</div>
-                    <div><span class="font-bold">GST No:</span> {{SellerGST}}</div>
-                    <div><span class="font-bold">DL No :</span> {{SellerDrugLicense}}</div>
+                    <div class="company-name">@Model.Seller.Name</div>
+                    <div>@Model.Seller.Address, @Model.Seller.City</div>
+                    <div><span class="font-bold">Phone :</span> @Model.Seller.Phone</div>
+                    <div><span class="font-bold">Mob   :</span> @Model.Seller.Mobile</div>
+                    <div><span class="font-bold">GST No:</span> @Model.Seller.GST</div>
+                    <div><span class="font-bold">DL No :</span> @Model.Seller.DrugLicense</div>
                 </div>
                 <div class="qr-container">
                     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -369,107 +363,179 @@
                 </div>
             </div>
             <div class="header-right">
-                <div class="buyer-name">{{BuyerName}}</div>
-                <div>{{BuyerAddress}}, {{BuyerCity}}</div>
-                <div><span class="font-bold">Mob :</span> {{BuyerPhone}}</div>
+                <div class="buyer-name">@Model.Buyer.Name</div>
+                <div>@Model.Buyer.Address, @Model.Buyer.City</div>
+                <div><span class="font-bold">Mob :</span> @Model.Buyer.Mobile</div>
                 <div style="margin-top: 3px; border-top: 1px solid #aaa; padding-top: 3px;">
-                    <div><span class="font-bold">Bill No :</span> {{InvoiceNumber}}</div>
-                    <div><span class="font-bold">Date    :</span> {{InvoiceDate}}</div>
-                    <div><span class="font-bold">GST No  :</span> {{BuyerGST}}</div>
-                    <div><span class="font-bold">DL No   :</span> {{BuyerDrugLicense}}</div>
-                    <div><span class="font-bold">MR Name :</span> {{MRName}}</div>
+                    <div><span class="font-bold">Bill No :</span> @Model.Invoice.Number</div>
+                    <div><span class="font-bold">Date    :</span> @Model.Invoice.Date</div>
+                    <div><span class="font-bold">GST No  :</span> @Model.Buyer.GST</div>
+                    <div><span class="font-bold">DL No   :</span> @Model.Buyer.DrugLicense</div>
+                    <div><span class="font-bold">MR Name :</span> @Model.Buyer.MRName</div>
+                    @if (!string.IsNullOrEmpty(Model.Invoice.Remarks))
+                    {
+                    <div><span class="font-bold">Remarks :</span> @Model.Invoice.Remarks</div>
+                    }
                 </div>
             </div>
         </div>
+
+        <!-- ============ B/F ============ -->
+        @if (Model.Page.Number > 1 && Model.Page.BroughtForward != 0)
+        {
+        <div class="page-brought-forward">
+            <span class="bf-label">B/F TOTAL</span>
+            <span>@Model.Page.BroughtForward.ToString("0.00")</span>
+        </div>
+        }
+
         <!-- ============ ITEMS TABLE ============ -->
         <table class="invoice-master">
             <colgroup>
                 <col style="width: 4%;" />   <!-- SN -->
-                <col style="width: 24%;" />  <!-- Product -->
-                <col style="width: 6%;" />   <!-- Qty -->
-                <col style="width: 5%;" />   <!-- Free -->
-                <col style="width: 7%;" />   <!-- Pack -->
-                <col style="width: 10%;" />  <!-- Batch -->
+                <col style="width: 20%;" />  <!-- Product -->
+                <col style="width: 4%;" />   <!-- Qty -->
+                <col style="width: 4%;" />   <!-- Free -->
+                <col style="width: 6%;" />   <!-- Pack -->
+                <col style="width: 9%;" />   <!-- Batch -->
                 <col style="width: 7%;" />   <!-- Exp -->
                 <col style="width: 7%;" />   <!-- MRP -->
                 <col style="width: 6%;" />   <!-- HSN -->
                 <col style="width: 7%;" />   <!-- Rate -->
-                <col style="width: 8%;" />   <!-- Value -->
+                <col style="width: 8%;" />   <!-- Taxable Value -->
                 <col style="width: 5%;" />   <!-- Disc% -->
                 <col style="width: 7%;" />   <!-- GST% -->
+                <col style="width: 8%;" />   <!-- Amount -->
             </colgroup>
 
-            <!-- header row (merged) -->
             <thead>
-                {{TableHeader}}
+                <tr class="item-head">
+                    <th class="text-center">SN</th>
+                    <th class="text-left">Product</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-center">Free</th>
+                    <th class="text-center">Pack</th>
+                    <th class="text-center">Batch</th>
+                    <th class="text-center">Exp</th>
+                    <th class="text-right">MRP</th>
+                    <th class="text-center">HSN</th>
+                    <th class="text-right">Rate</th>
+                    <th class="text-right">Taxable</th>
+                    <th class="text-center">Disc%</th>
+                    <th class="text-center">GST%</th>
+                    <th class="text-right">Amount</th>
+                </tr>
             </thead>
             <tbody>
-                {{Items}}
+                @foreach (var item in Model.Page.Items)
+                {
+                <tr>
+                    <td class="text-center">@item.Line</td>
+                    <td class="text-left">@item.ProductName</td>
+                    <td class="text-center">@item.Quantity.ToString("0.##")</td>
+                    <td class="text-center">@item.FreeQuantity.ToString("0.##")</td>
+                    <td class="text-center">@item.Packing</td>
+                    <td class="text-center">@item.BatchNumber</td>
+                    <td class="text-center">@item.Expiry</td>
+                    <td class="text-right">@item.Mrp.ToString("0.00")</td>
+                    <td class="text-center">@item.HsnCode</td>
+                    <td class="text-right">@item.UnitPrice.ToString("0.00")</td>
+                    <td class="text-right">@item.TaxableValue.ToString("0.00")</td>
+                    <td class="text-center">@item.Discount.ToString("0.##")%</td>
+                    <td class="text-center">@item.GstFormatted</td>
+                    <td class="text-right bold-cell">@item.Amount.ToString("0.00")</td>
+                </tr>
+                }
             </tbody>
         </table>
 
-        <!-- ============ FOOTER & SUMMARY (merged) ============ -->
+        <!-- ============ FOOTER & SUMMARY ============ -->
+        @if (Model.Page.IsLastPage && Model.Page.Summary != null)
+        {
         <div class="footer-wrapper">
             <div class="amount-in-words">
-                {{AmountInWords}}
+                @Model.Page.Summary.AmountInWords
             </div>
 
             <div class="summary-flex">
                 <div class="summary-left">
                     <div class="summary-row">
                         <span>TOTAL ITEM QTY :</span>
-                        <span>{{TotalItemQty}}</span>
+                        <span>@Model.Page.Summary.TotalItemCount</span>
                     </div>
-                    <div style="margin: 2px 0;"><span class="font-bold">REMARKS :</span> {{Remarks}}</div>
-
-                    <!-- Tax breakdown table -->
-                    <table class="tax-table">
-                        <thead>
-                            <tr><th>Tax %</th><th>Taxable Amt</th><th>CGST</th><th>SGST</th><th>IGST</th></tr>
-                        </thead>
-                        <tbody>
-                            {{TaxBreakdownRows}}
-                        </tbody>
-                    </table>
                 </div>
 
                 <div class="summary-right">
-                    <div class="summary-row"><span>SUB TOTAL</span><span>{{SubTotal}}</span></div>
-                    <div class="summary-row"><span>CASH DISCOUNT</span><span>{{CashDiscount}}</span></div>
-                    <div class="summary-row"><span>TAXABLE AMOUNT</span><span>{{TaxableAmount}}</span></div>
-                    <div class="summary-row"><span>ADD SGST</span><span>{{SGST}}</span></div>
-                    <div class="summary-row"><span>ADD CGST</span><span>{{CGST}}</span></div>
-                    <div class="summary-row total-row"><span>BALANCE / NET</span><span>{{NetPayable}}</span></div>
+                    <div class="summary-row">
+                        <span>SUB TOTAL</span>
+                        <span>@Model.Page.Summary.SubTotal.ToString("0.00")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>CASH DISCOUNT</span>
+                        <span>@Model.Page.Summary.CashDiscount.ToString("0.00")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>TAXABLE AMOUNT</span>
+                        <span>@Model.Page.Summary.TaxableAmount.ToString("0.00")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>ADD SGST</span>
+                        <span>@Model.Page.Summary.Sgst.ToString("0.00")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>ADD CGST</span>
+                        <span>@Model.Page.Summary.Cgst.ToString("0.00")</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>BALANCE / NET</span>
+                        <span>@Model.Page.Summary.NetPayable.ToString("0.00")</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Terms (merged) -->
+            <!-- Terms -->
+            @if (Model.Page.Terms != null && Model.Page.Terms.Count > 0)
+            {
             <div class="terms-block">
-                <span class="font-bold">Terms &amp; Conditions :</span><br />
-                1. Goods once sold will not be taken back or Exchange.<br />
-                2. Payment within Due days otherwise 24% interest will be charged.<br />
-                3. We are not responsible for any breakage, shortage, leakage, damage or any kind of complaints as soon as goods leave our premises.
+                <span class="font-bold">Terms &amp; Conditions :</span>
+                <br />
+                @for (int i = 0; i < Model.Page.Terms.Count; i++)
+                {
+                <div>@(i + 1). @Model.Page.Terms[i]</div>
+                }
             </div>
+            }
 
-            <!-- Signature + net payable badge -->
+            <!-- Signature -->
             <div class="signature-block">
                 <div>
-                    <div>For <span class="font-bold">{{SellerName}}</span></div>
+                    <div>For <span class="font-bold">@Model.Seller.Name</span></div>
                     <br /><br />
                     <div>Authorised Signatory</div>
                 </div>
-                <div class="net-payable-badge">NET PAYABLE: ₹{{NetPayable}}</div>
+                <div class="net-payable-badge">
+                    NET PAYABLE: ₹@Model.Page.Summary.NetPayable.ToString("0.00")
+                </div>
             </div>
         </div>
+        }
 
-        <!-- continuation / page indicator (optional) -->
-        <div class="continuation-row" style="margin-top: 3px; border-top: 1px solid #ccc; padding-top: 2px;">
-            <div style="text-align: right; font-style: italic; font-weight: bold; color: #0066cc;">
-                {{ContinuationText}} - Page {{PageNumber}} of {{TotalPages}}
-            </div>
+        <!-- ============ C/F ============ -->
+        @if (Model.Page.HasCarriedForward)
+        {
+        <div class="page-carry-forward">
+            <span class="cf-label">C/F TOTAL</span>
+
+            <span>
+                @Model.Page.CarriedForward.ToString("0.00")
+            </span>
         </div>
-        <div class="page-indicator">{{PageIndicator}}</div>
+        }
+
+        <!-- Page Indicator -->
+        <div class="page-indicator">
+            Page @Model.Page.Number of @Model.Page.TotalPages
+        </div>
     </div>
-
 </body>
 </html>

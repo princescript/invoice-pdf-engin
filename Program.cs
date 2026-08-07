@@ -1,3 +1,4 @@
+using RazorLight;
 using server.Services;
 using server.Services.Renderers;
 
@@ -13,6 +14,7 @@ builder.Services.AddScoped<IInvoiceRenderer, CompactInvoiceRenderer>();
 
 // Register factory (will receive all IInvoiceRenderer instances via IEnumerable)
 builder.Services.AddScoped<InvoiceRendererFactory>();
+
 
 // Add controllers
 builder.Services.AddControllers();
