@@ -43,7 +43,6 @@
             max-height: 297mm;
             margin: 0 auto;
             padding: 8px; /* Holds padding within exact A4 boundary */
-            border: 1px solid #000;
             background: #fff;
             overflow: hidden;
             display: flex;
@@ -108,72 +107,118 @@
             overflow: hidden;
         }
 
-        /* --- HEADER BLOCK --- */
         .header-container {
-            display: flex;
-            justify-content: space-between;
-            border: 1px solid #222;
-            padding: 4px;
-            flex-shrink: 0;
+            width: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #000;
         }
 
+        .header-top-label {
+            text-align: right;
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .header-box {
+            display: flex;
+            border: 1.5px solid #000;
+            width: 100%;
+        }
+
+        /* ================= LEFT SECTION CSS ================= */
         .header-left {
-            width: 58%;
+            width: 60%;
             display: flex;
+            flex-direction: column;
             justify-content: space-between;
+            padding: 3px 5px 2px 5px;
         }
 
-            .header-left .seller-block {
-                flex: 1;
-            }
+        .seller-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
 
-        .header-right {
-            width: 40%;
-            border-left: 1px solid #222;
-            padding-left: 4px;
+        .seller-info {
+            flex-grow: 1;
         }
 
         .company-name {
-            font-size: 10pt;
-            font-weight: bold;
-            color: #111;
+            font-size: 13pt;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.2px;
+            line-height: 1.1;
         }
 
-        .buyer-name {
-            font-size: 9.5pt;
-            font-weight: bold;
-            margin-bottom: 1px;
+        .seller-address {
+            font-size: 8.5pt;
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+
+        .seller-city {
+            font-size: 8.5pt;
+            margin-top: 12px;
         }
 
         .qr-container {
-            width: 54px;
-            height: 54px;
-            border: 1px solid #222;
-            padding: 1px;
-            margin-left: 4px;
+            width: 68px;
+            height: 68px;
             flex-shrink: 0;
+            margin-left: 6px;
+            margin-top: 1px;
         }
 
             .qr-container svg {
                 width: 100%;
                 height: 100%;
-                display: block;
             }
+
+        /* Bottom full-width rows under QR and Seller Info */
+        .seller-bottom-details {
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        .contact-row {
+            font-size: 7.5pt;
+            font-weight: bold;
+            margin-bottom: 1px;
+        }
+
+        .license-row {
+            font-size: 7.5pt;
+            font-weight: bold;
+            border-top: 1.5px solid #000;
+            padding-top: 1px;
+        }
+
+        /* ================= RIGHT SECTION CSS ================= */
+        .header-right {
+            width: 40%;
+            border-left: 1.5px solid #000;
+            padding: 3px 5px;
+            font-size: 8pt;
+            line-height: 1.25;
+        }
+
+        .buyer-name {
+            font-size: 8.5pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+        }
 
         .font-bold {
             font-weight: bold;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .text-right {
-            text-align: right;
-        }
-
-        .text-left {
-            text-align: left;
         }
 
         /* --- B/F and C/F STYLES --- */
@@ -325,7 +370,7 @@
             display: flex;
             justify-content: space-between;
             font-size: 7pt;
-            padding: 0.5px 0;
+            /*            padding: 0.5px 0;*/
         }
 
         /* Tight GST Breakdown Table */
@@ -386,6 +431,9 @@
         }
 
         .signature-block {
+            display: flex;
+            justify-items: center;
+            justify-content: space-between;
             padding: 2px 4px;
             font-size: 7pt;
             text-align: right;
@@ -409,15 +457,13 @@
             }
 
             .page {
-                border: 1px solid #000;
+                border: none;
             }
         }
     </style>
 </head>
 <body>
     <div class="page">
-        <!-- ============ VERY TOP BANNER ============ -->
-        <div class="invoice-banner">@Model.Invoice.Type</div>
 
         <div class="watermark-container">
             <div class="watermark-text">@Model.Seller.Name</div>
@@ -425,55 +471,69 @@
 
         <!-- ============ TOP MAIN SECTION ============ -->
         <div class="top-section">
+
             <!-- ============ HEADER ============ -->
             <div class="header-container">
-                <div class="header-left">
-                    <div class="seller-block">
-                        <div class="company-name">@Model.Seller.Name</div>
-                        <div>@Model.Seller.Address, @Model.Seller.City</div>
-                        <div><span class="font-bold">Phone :</span> @Model.Seller.Phone</div>
-                        <div class="font-bold"><span>Mob :</span> @Model.Seller.Mobile</div>
-                        <div class="font-bold"><span>GST No:</span> @Model.Seller.GST</div>
-                        <div class="font-bold"><span>DL No :</span> @Model.Seller.DrugLicense</div>
+                <div class="header-top-label">GST INVOICE</div>
+
+                <div class="header-box">
+                    <!-- LEFT SECTION -->
+                    <div class="header-left">
+                        <!-- Top sub-row: Seller details on left, QR on right -->
+                        <div class="seller-top-row">
+                            <div class="seller-info">
+                                <div class="company-name">@Model.Seller.Name</div>
+                                <div class="seller-address">@Model.Seller.Address</div>
+                                <div class="seller-city">@Model.Seller.City</div>
+                            </div>
+
+                            <div class="qr-container">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="#000" d="M0,0 h35 v35 h-35 z M5,5 v25 h25 v-25 z M10,10 h15 v15 h-15 z" />
+                                    <path fill="#000" d="M65,0 h35 v35 h-35 z M70,5 v25 h25 v-25 z M75,10 h15 v15 h-15 z" />
+                                    <path fill="#000" d="M0,65 h35 v35 h-35 z M5,70 v25 h25 v-25 z M10,75 h15 v15 h-15 z" />
+                                    <path fill="#000" d="M40,0 h15 v15 h-15 z M40,20 h10 v15 h-10 z M45,40 h20 v10 h-20 z M0,40 h25 v15 h-25 z" />
+                                    <path fill="#000" d="M70,40 h15 v10 h-15 z M85,55 h15 v20 h-15 z M65,65 h15 v15 h-15 z M40,65 h15 v35 h-15 z" />
+                                    <path fill="#000" d="M55,80 h20 v20 h-20 z M80,85 h20 v15 h-20 z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Bottom sub-row: Phone/Mob and GST/DL running full width under both -->
+                        <div class="seller-bottom-details">
+                            <div class="contact-row flex-between">
+                                <span>PHONE NO. : @Model.Seller.Phone</span>
+                                <span>MOB: @Model.Seller.Mobile</span>
+                            </div>
+                            <div class="license-row flex-between">
+                                <span>GST NO.: @Model.Seller.GST</span>
+                                <span>DL.NO.: @Model.Seller.DrugLicense</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="qr-container">
-                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <path fill="#2f2f2f" d="M0,0 h35 v35 h-35 z M5,5 v25 h25 v-25 z M10,10 h15 v15 h-15 z" />
-                            <path fill="#2f2f2f" d="M65,0 h35 v35 h-35 z M70,5 v25 h25 v-25 z M75,10 h15 v15 h-15 z" />
-                            <path fill="#2f2f2f" d="M0,65 h35 v35 h-35 z M5,70 v25 h25 v-25 z M10,75 h15 v15 h-15 z" />
-                            <path fill="#2f2f2f" d="M40,0 h15 v15 h-15 z M40,20 h10 v15 h-10 z M45,40 h20 v10 h-20 z M0,40 h25 v15 h-25 z" />
-                            <path fill="#2f2f2f" d="M70,40 h15 v10 h-15 z M85,55 h15 v20 h-15 z M65,65 h15 v15 h-15 z M40,65 h15 v35 h-15 z" />
-                            <path fill="#2f2f2f" d="M55,80 h20 v20 h-20 z M80,85 h20 v15 h-20 z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="header-right">
-                    <div class="buyer-name">@Model.Buyer.Name</div>
-                    <div>@Model.Buyer.Address, @Model.Buyer.City</div>
-                    <div><span class="font-bold">Mob :</span> @Model.Buyer.Mobile</div>
-                    <div style="margin-top: 2px; border-top: 1px solid #aaa; padding-top: 2px;">
-                        <div class="font-bold"><span>Bill No :</span> @Model.Invoice.Number</div>
-                        <div><span>Date:</span> @Model.Invoice.Date</div>
-                        <div class="font-bold"><span>GST No  :</span> @Model.Buyer.GST</div>
-                        <div class="font-bold"><span>DL No   :</span> @Model.Buyer.DrugLicense</div>
-                        <div class="font-bold"><span>MR Name :</span> @Model.Buyer.MRName</div>
+
+                    <!-- RIGHT SECTION -->
+                    <div class="header-right">
+                        <div class="buyer-name">@Model.Buyer.Name</div>
+                        <div class="buyer-address">@Model.Buyer.Address</div>
+                        <div class="flex-between">
+                            <div>City: @Model.Buyer.City</div>
+                            <div>Mb: @Model.Buyer.Mobile</div>
+                        </div>
+                        <div class="flex-between">
+                            <div><span class="font-bold">Bill No.:</span> @Model.Invoice.Number</div>
+                            <div><span class="font-bold">Date:</span> @Model.Invoice.Date</div>
+                        </div>
+                        <div><span class="font-bold">GST No.:</span> @Model.Buyer.GST</div>
+                        <div><span class="font-bold">DL No.:</span> @Model.Buyer.DrugLicense</div>
+                        <div><span class="font-bold">MR Name.:</span> @Model.Buyer.MRName</div>
                         @if (!string.IsNullOrEmpty(Model.Invoice.Remarks))
                         {
-                        <div><span class="font-bold">Remarks :</span> @Model.Invoice.Remarks</div>
+                        <div><span class="font-bold">Remarks:</span> @Model.Invoice.Remarks</div>
                         }
                     </div>
                 </div>
             </div>
-
-            <!-- ============ B/F ============ -->
-            @if (Model.Page.Number > 1 && Model.Page.BroughtForward != 0)
-            {
-            <div class="page-brought-forward">
-                <span class="bf-label">B/F TOTAL</span>
-                <span>@Model.Page.BroughtForward.ToString("0.00")</span>
-            </div>
-            }
-
             <!-- ============ ITEMS TABLE ============ -->
             <div class="table-wrapper">
                 <table class="invoice-master">
@@ -566,7 +626,7 @@
                         </div>
                         <div class="meta-row balance-highlight">
                             <span>BALANCE :</span>
-                            <span class="font-bold">@Model.Invoice.PartyBalance.ToString("0.00")</span>
+                            <span class="font-bold">@Model.Page.Summary.NetPayable.ToString("0.00")</span>
                         </div>
                     </div>
 
@@ -664,14 +724,16 @@
                 </div>
 
                 <div class="signature-net-container">
-                    <div class="signature-block">
-                        <div>For <span class="font-bold">@Model.Seller.Name</span></div>
-                        <div style="margin-top: 10px;">Authorised Signatory</div>
-                    </div>
+
                     <div class="net-payable-badge">
                         <span>NET PAYABLE</span>
                         <span>@Model.Page.Summary.NetPayable.ToString("0.00")</span>
                     </div>
+                    <div class="signature-block">
+                        <div>For <span class="font-bold">@Model.Seller.Name</span></div>
+                        <div>Authorised Signatory</div>
+                    </div>
+
                 </div>
                 }
                 else
