@@ -1,45 +1,71 @@
 ﻿using server.Models;
-using System.Text;
 
 namespace server.Services.Renderers;
 
-public class Thermal80mmRenderer : BaseInvoiceRenderer
+public sealed class Thermal80mmRenderer : BaseInvoiceRenderer
 {
-    public Thermal80mmRenderer(IWebHostEnvironment env) : base(env) { }
+    public Thermal80mmRenderer(IWebHostEnvironment env)
+        : base(env)
+    {
+    }
+
+    protected override int GetRowsPerPage()
+    {
+        return int.MaxValue;
+    }
 
     protected override List<InvoiceColumnConfiguration> GetDefaultColumns()
     {
-        return new List<InvoiceColumnConfiguration>
-        {
-            new() { column_key = "line", column_name = "#", display_order = 1, is_visible = true },
-            new() { column_key = "product_name", column_name = "Item", display_order = 2, is_visible = true },
-            new() { column_key = "quantity", column_name = "Qty", display_order = 3, is_visible = true },
-            new() { column_key = "unit_price", column_name = "Rate", display_order = 4, is_visible = true },
-            new() { column_key = "taxable_value", column_name = "Amount", display_order = 5, is_visible = true }
-        };
+        return
+        [
+            new()
+            {
+                column_key = "line",
+                column_name = "#",
+                display_order = 1,
+                is_visible = true
+            },
+            new()
+            {
+                column_key = "product_name",
+                column_name = "Item",
+                display_order = 2,
+                is_visible = true
+            },
+            new()
+            {
+                column_key = "quantity",
+                column_name = "Qty",
+                display_order = 3,
+                is_visible = true
+            },
+            new()
+            {
+                column_key = "unit_price",
+                column_name = "Rate",
+                display_order = 4,
+                is_visible = true
+            },
+            new()
+            {
+                column_key = "taxable_value",
+                column_name = "Amount",
+                display_order = 5,
+                is_visible = true
+            }
+        ];
     }
-
-   
 
     protected override string FormatProductName(Item item)
     {
-        var name = System.Net.WebUtility.HtmlEncode(item.product_name ?? string.Empty);
-        var batch = System.Net.WebUtility.HtmlEncode(item.batch_number ?? string.Empty);
-        var expiry = System.Net.WebUtility.HtmlEncode(item.expiry ?? string.Empty);
-        var packing = System.Net.WebUtility.HtmlEncode(item.packing ?? string.Empty);
+        return item.product_name ?? string.Empty;
+    }
 
-        var details = new StringBuilder();
-        if (!string.IsNullOrWhiteSpace(batch)) details.Append(batch);
-        if (!string.IsNullOrWhiteSpace(expiry))
-        {
-            if (details.Length > 0) details.Append("  |  ");
-            details.Append(expiry);
-        }
+    protected override string FormatGst(Item item)
+    {
+        if (item.gst == null)
+            return "0.0+0.0";
 
-        var detailHtml = details.Length > 0
-            ? $"<div class=\"product-detail\">{details}</div>"
-            : string.Empty;
-
-        return $"<div class=\"product-name\">{name}<span class=\"packing\"> ({packing})</span></div>{detailHtml}";
+        return $"{item.gst.cgst_percent:F1}+{item.gst.sgst_percent:F1}";
     }
 }
