@@ -11,7 +11,7 @@ public sealed class A4InvoiceRenderer : BaseInvoiceRenderer
 
     protected override int GetRowsPerPage()
     {
-        return 40;
+        return 51;
     }
 
     protected override List<InvoiceColumnConfiguration> GetDefaultColumns()
