@@ -9,15 +9,23 @@
       "seller_address": "Shagun Garden Opp. City Hospital",
       "seller_city": "Vidisha",
       "seller_phone": "07592443414",
-      "seller_mobile": [ "9981994850", "9425614850" ],
+      "seller_mobile": [
+        "9981994850",
+        "9425614850"
+      ],
       "seller_gst_number": "23AQCPJ4047N1ZT",
-      "seller_drug_licenses": [ "20B/168/29/2017", "21B/169/29/2017" ]
+      "seller_drug_licenses": [
+        "20B/168/29/2017",
+        "21B/169/29/2017"
+      ]
     },
     "buyer": {
       "buyer_name": "SAWARIYA MEDICAL AGENCY",
       "buyer_address": "Near Kalpatru Hospital, Bareth Road",
       "buyer_city": "Ganjbasoda",
-      "buyer_mobile": [ "7000971169" ],
+      "buyer_mobile": [
+        "7000971169"
+      ],
       "buyer_gst_number": "23AMBPJ1341G1ZQ",
       "buyer_drug_license": "20B/756/29/2020",
       "mr_name": ""
@@ -35,7 +43,7 @@
         "mrp": 74.71,
         "unit_price": 56.92,
         "discount": 0.0,
-        "taxable_value": 569.20,
+        "taxable_value": 569.2,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -68,10 +76,10 @@
         "batch_number": "DPA260166",
         "expiry": "2028-12",
         "hsn_code": "3004",
-        "mrp": 32.20,
+        "mrp": 32.2,
         "unit_price": 24.54,
         "discount": 0.0,
-        "taxable_value": 1227.00,
+        "taxable_value": 1227.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -122,7 +130,7 @@
         "batch_number": "2612307AR",
         "expiry": "2028-10",
         "hsn_code": "3004",
-        "mrp": 196.40,
+        "mrp": 196.4,
         "unit_price": 149.64,
         "discount": 0.0,
         "taxable_value": 1346.76,
@@ -158,10 +166,10 @@
         "batch_number": "BLB260047",
         "expiry": "2029-01",
         "hsn_code": "3004",
-        "mrp": 67.10,
+        "mrp": 67.1,
         "unit_price": 24.21,
         "discount": 0.0,
-        "taxable_value": 1936.80,
+        "taxable_value": 1936.8,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -197,7 +205,7 @@
         "mrp": 174.45,
         "unit_price": 132.91,
         "discount": 0.0,
-        "taxable_value": 2658.20,
+        "taxable_value": 2658.2,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -215,7 +223,7 @@
         "mrp": 54.22,
         "unit_price": 15.89,
         "discount": 0.0,
-        "taxable_value": 3178.00,
+        "taxable_value": 3178.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -230,10 +238,10 @@
         "batch_number": "BPD260924",
         "expiry": "2028-01",
         "hsn_code": "3004",
-        "mrp": 226.40,
-        "unit_price": 172.50,
+        "mrp": 226.4,
+        "unit_price": 172.5,
         "discount": 0.0,
-        "taxable_value": 3450.00,
+        "taxable_value": 3450.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -248,7 +256,7 @@
         "batch_number": "MPD261123",
         "expiry": "2028-03",
         "hsn_code": "3004",
-        "mrp": 108.90,
+        "mrp": 108.9,
         "unit_price": 82.97,
         "discount": 0.0,
         "taxable_value": 746.73,
@@ -266,10 +274,10 @@
         "batch_number": "SPC260409",
         "expiry": "2028-02",
         "hsn_code": "3004",
-        "mrp": 125.00,
+        "mrp": 125.0,
         "unit_price": 95.24,
         "discount": 0.0,
-        "taxable_value": 2857.20,
+        "taxable_value": 2857.2,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -287,7 +295,7 @@
         "mrp": 145.31,
         "unit_price": 110.71,
         "discount": 0.0,
-        "taxable_value": 1107.10,
+        "taxable_value": 1107.1,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -302,7 +310,7 @@
         "batch_number": "SPA260093",
         "expiry": "2027-12",
         "hsn_code": "3004",
-        "mrp": 99.00,
+        "mrp": 99.0,
         "unit_price": 75.43,
         "discount": 0.0,
         "taxable_value": 226.29,
@@ -320,7 +328,7 @@
         "batch_number": "SPC260385",
         "expiry": "2028-02",
         "hsn_code": "3004",
-        "mrp": 99.00,
+        "mrp": 99.0,
         "unit_price": 75.43,
         "discount": 0.0,
         "taxable_value": 528.01,
@@ -338,10 +346,10 @@
         "batch_number": "SPC260464",
         "expiry": "2028-02",
         "hsn_code": "3004",
-        "mrp": 175.00,
+        "mrp": 175.0,
         "unit_price": 133.34,
         "discount": 0.0,
-        "taxable_value": 1333.40,
+        "taxable_value": 1333.4,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -359,7 +367,7 @@
         "mrp": 145.26,
         "unit_price": 110.67,
         "discount": 0.0,
-        "taxable_value": 2213.40,
+        "taxable_value": 2213.4,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -377,7 +385,7 @@
         "mrp": 5.43,
         "unit_price": 4.14,
         "discount": 0.0,
-        "taxable_value": 1035.00,
+        "taxable_value": 1035.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -392,10 +400,10 @@
         "batch_number": "AMX260101",
         "expiry": "2028-06",
         "hsn_code": "3004",
-        "mrp": 85.50,
-        "unit_price": 65.20,
+        "mrp": 85.5,
+        "unit_price": 65.2,
         "discount": 0.0,
-        "taxable_value": 6520.00,
+        "taxable_value": 6520.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -413,7 +421,7 @@
         "mrp": 45.75,
         "unit_price": 34.85,
         "discount": 0.0,
-        "taxable_value": 5227.50,
+        "taxable_value": 5227.5,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -428,10 +436,10 @@
         "batch_number": "DIC260312",
         "expiry": "2028-08",
         "hsn_code": "3004",
-        "mrp": 28.90,
-        "unit_price": 22.00,
+        "mrp": 28.9,
+        "unit_price": 22.0,
         "discount": 0.0,
-        "taxable_value": 4400.00,
+        "taxable_value": 4400.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -447,9 +455,9 @@
         "expiry": "2029-01",
         "hsn_code": "3004",
         "mrp": 15.25,
-        "unit_price": 11.60,
+        "unit_price": 11.6,
         "discount": 0.0,
-        "taxable_value": 5800.00,
+        "taxable_value": 5800.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -464,10 +472,10 @@
         "batch_number": "RAB260503",
         "expiry": "2028-09",
         "hsn_code": "3004",
-        "mrp": 95.60,
-        "unit_price": 72.80,
+        "mrp": 95.6,
+        "unit_price": 72.8,
         "discount": 0.0,
-        "taxable_value": 4368.00,
+        "taxable_value": 4368.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -482,10 +490,10 @@
         "batch_number": "CEF260608",
         "expiry": "2028-10",
         "hsn_code": "3004",
-        "mrp": 165.30,
-        "unit_price": 126.00,
+        "mrp": 165.3,
+        "unit_price": 126.0,
         "discount": 0.0,
-        "taxable_value": 5040.00,
+        "taxable_value": 5040.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -501,9 +509,9 @@
         "expiry": "2028-11",
         "hsn_code": "3004",
         "mrp": 210.25,
-        "unit_price": 160.20,
+        "unit_price": 160.2,
         "discount": 0.0,
-        "taxable_value": 4806.00,
+        "taxable_value": 4806.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -518,10 +526,10 @@
         "batch_number": "DOX260815",
         "expiry": "2028-12",
         "hsn_code": "3004",
-        "mrp": 52.40,
-        "unit_price": 39.90,
+        "mrp": 52.4,
+        "unit_price": 39.9,
         "discount": 0.0,
-        "taxable_value": 3192.00,
+        "taxable_value": 3192.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -539,7 +547,7 @@
         "mrp": 32.75,
         "unit_price": 24.95,
         "discount": 0.0,
-        "taxable_value": 2994.00,
+        "taxable_value": 2994.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -554,10 +562,10 @@
         "batch_number": "CLA261025",
         "expiry": "2028-04",
         "hsn_code": "3004",
-        "mrp": 185.90,
-        "unit_price": 141.60,
+        "mrp": 185.9,
+        "unit_price": 141.6,
         "discount": 0.0,
-        "taxable_value": 6372.00,
+        "taxable_value": 6372.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -572,10 +580,10 @@
         "batch_number": "LEV261128",
         "expiry": "2028-05",
         "hsn_code": "3004",
-        "mrp": 68.40,
-        "unit_price": 52.10,
+        "mrp": 68.4,
+        "unit_price": 52.1,
         "discount": 0.0,
-        "taxable_value": 3907.50,
+        "taxable_value": 3907.5,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -590,7 +598,7 @@
         "batch_number": "MON261230",
         "expiry": "2028-06",
         "hsn_code": "3004",
-        "mrp": 112.80,
+        "mrp": 112.8,
         "unit_price": 85.95,
         "discount": 0.0,
         "taxable_value": 4727.25,
@@ -608,10 +616,10 @@
         "batch_number": "OND261335",
         "expiry": "2028-07",
         "hsn_code": "3004",
-        "mrp": 78.90,
-        "unit_price": 60.10,
+        "mrp": 78.9,
+        "unit_price": 60.1,
         "discount": 0.0,
-        "taxable_value": 5409.00,
+        "taxable_value": 5409.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -629,7 +637,7 @@
         "mrp": 58.75,
         "unit_price": 44.75,
         "discount": 0.0,
-        "taxable_value": 6712.50,
+        "taxable_value": 6712.5,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -644,10 +652,10 @@
         "batch_number": "CEF261545",
         "expiry": "2028-09",
         "hsn_code": "3004",
-        "mrp": 72.30,
+        "mrp": 72.3,
         "unit_price": 55.05,
         "discount": 0.0,
-        "taxable_value": 11010.00,
+        "taxable_value": 11010.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -662,10 +670,10 @@
         "batch_number": "AMI261650",
         "expiry": "2028-10",
         "hsn_code": "3004",
-        "mrp": 95.40,
+        "mrp": 95.4,
         "unit_price": 72.65,
         "discount": 0.0,
-        "taxable_value": 7265.00,
+        "taxable_value": 7265.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -680,10 +688,10 @@
         "batch_number": "GEN261755",
         "expiry": "2028-11",
         "hsn_code": "3004",
-        "mrp": 28.50,
-        "unit_price": 21.70,
+        "mrp": 28.5,
+        "unit_price": 21.7,
         "discount": 0.0,
-        "taxable_value": 6510.00,
+        "taxable_value": 6510.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -698,10 +706,10 @@
         "batch_number": "HYD261860",
         "expiry": "2028-12",
         "hsn_code": "3004",
-        "mrp": 120.60,
+        "mrp": 120.6,
         "unit_price": 91.85,
         "discount": 0.0,
-        "taxable_value": 4592.50,
+        "taxable_value": 4592.5,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -716,10 +724,10 @@
         "batch_number": "VIT261965",
         "expiry": "2029-01",
         "hsn_code": "3004",
-        "mrp": 35.80,
+        "mrp": 35.8,
         "unit_price": 27.25,
         "discount": 0.0,
-        "taxable_value": 5450.00,
+        "taxable_value": 5450.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -734,10 +742,10 @@
         "batch_number": "DEX262070",
         "expiry": "2029-02",
         "hsn_code": "3004",
-        "mrp": 42.30,
-        "unit_price": 32.20,
+        "mrp": 42.3,
+        "unit_price": 32.2,
         "discount": 0.0,
-        "taxable_value": 4830.00,
+        "taxable_value": 4830.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -752,7 +760,7 @@
         "batch_number": "LIG262175",
         "expiry": "2029-03",
         "hsn_code": "3004",
-        "mrp": 68.90,
+        "mrp": 68.9,
         "unit_price": 52.45,
         "discount": 0.0,
         "taxable_value": 1311.25,
@@ -770,10 +778,10 @@
         "batch_number": "BET262280",
         "expiry": "2029-04",
         "hsn_code": "3004",
-        "mrp": 55.40,
-        "unit_price": 42.20,
+        "mrp": 55.4,
+        "unit_price": 42.2,
         "discount": 0.0,
-        "taxable_value": 1266.00,
+        "taxable_value": 1266.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -806,10 +814,10 @@
         "batch_number": "SAL262490",
         "expiry": "2029-06",
         "hsn_code": "3004",
-        "mrp": 32.60,
+        "mrp": 32.6,
         "unit_price": 24.85,
         "discount": 0.0,
-        "taxable_value": 1988.00,
+        "taxable_value": 1988.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -824,10 +832,10 @@
         "batch_number": "PRE262595",
         "expiry": "2029-07",
         "hsn_code": "3004",
-        "mrp": 55.80,
-        "unit_price": 42.50,
+        "mrp": 55.8,
+        "unit_price": 42.5,
         "discount": 0.0,
-        "taxable_value": 2550.00,
+        "taxable_value": 2550.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -842,10 +850,10 @@
         "batch_number": "FUR262700",
         "expiry": "2029-08",
         "hsn_code": "3004",
-        "mrp": 22.40,
+        "mrp": 22.4,
         "unit_price": 17.05,
         "discount": 0.0,
-        "taxable_value": 2046.00,
+        "taxable_value": 2046.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -860,10 +868,10 @@
         "batch_number": "SPI262805",
         "expiry": "2029-09",
         "hsn_code": "3004",
-        "mrp": 75.90,
-        "unit_price": 57.80,
+        "mrp": 75.9,
+        "unit_price": 57.8,
         "discount": 0.0,
-        "taxable_value": 2890.00,
+        "taxable_value": 2890.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -878,10 +886,10 @@
         "batch_number": "AML262910",
         "expiry": "2029-10",
         "hsn_code": "3004",
-        "mrp": 38.50,
+        "mrp": 38.5,
         "unit_price": 29.35,
         "discount": 0.0,
-        "taxable_value": 2935.00,
+        "taxable_value": 2935.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -896,10 +904,10 @@
         "batch_number": "MET263015",
         "expiry": "2029-11",
         "hsn_code": "3004",
-        "mrp": 42.60,
+        "mrp": 42.6,
         "unit_price": 32.45,
         "discount": 0.0,
-        "taxable_value": 2920.50,
+        "taxable_value": 2920.5,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -914,10 +922,10 @@
         "batch_number": "ENA263120",
         "expiry": "2029-12",
         "hsn_code": "3004",
-        "mrp": 48.90,
+        "mrp": 48.9,
         "unit_price": 37.25,
         "discount": 0.0,
-        "taxable_value": 2607.50,
+        "taxable_value": 2607.5,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -932,7 +940,7 @@
         "batch_number": "ATE263225",
         "expiry": "2029-01",
         "hsn_code": "3004",
-        "mrp": 35.40,
+        "mrp": 35.4,
         "unit_price": 26.95,
         "discount": 0.0,
         "taxable_value": 2290.75,
@@ -950,10 +958,10 @@
         "batch_number": "GLI263330",
         "expiry": "2029-02",
         "hsn_code": "3004",
-        "mrp": 28.50,
-        "unit_price": 21.70,
+        "mrp": 28.5,
+        "unit_price": 21.7,
         "discount": 0.0,
-        "taxable_value": 1302.00,
+        "taxable_value": 1302.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -968,10 +976,10 @@
         "batch_number": "PIO263435",
         "expiry": "2029-03",
         "hsn_code": "3004",
-        "mrp": 52.80,
-        "unit_price": 40.20,
+        "mrp": 52.8,
+        "unit_price": 40.2,
         "discount": 0.0,
-        "taxable_value": 1608.00,
+        "taxable_value": 1608.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -986,7 +994,7 @@
         "batch_number": "GLI263540",
         "expiry": "2029-04",
         "hsn_code": "3004",
-        "mrp": 45.20,
+        "mrp": 45.2,
         "unit_price": 34.45,
         "discount": 0.0,
         "taxable_value": 2583.75,
@@ -1007,7 +1015,7 @@
         "mrp": 32.75,
         "unit_price": 24.95,
         "discount": 0.0,
-        "taxable_value": 2994.00,
+        "taxable_value": 2994.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -1022,10 +1030,10 @@
         "batch_number": "CLO263750",
         "expiry": "2029-06",
         "hsn_code": "3004",
-        "mrp": 65.80,
-        "unit_price": 50.10,
+        "mrp": 65.8,
+        "unit_price": 50.1,
         "discount": 0.0,
-        "taxable_value": 1503.00,
+        "taxable_value": 1503.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -1040,7 +1048,7 @@
         "batch_number": "ATO263855",
         "expiry": "2029-07",
         "hsn_code": "3004",
-        "mrp": 72.40,
+        "mrp": 72.4,
         "unit_price": 55.15,
         "discount": 0.0,
         "taxable_value": 3584.75,
@@ -1058,10 +1066,10 @@
         "batch_number": "ROS263960",
         "expiry": "2029-08",
         "hsn_code": "3004",
-        "mrp": 85.60,
-        "unit_price": 65.20,
+        "mrp": 85.6,
+        "unit_price": 65.2,
         "discount": 0.0,
-        "taxable_value": 2934.00,
+        "taxable_value": 2934.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -1076,10 +1084,10 @@
         "batch_number": "FEN264065",
         "expiry": "2029-09",
         "hsn_code": "3004",
-        "mrp": 58.30,
-        "unit_price": 44.40,
+        "mrp": 58.3,
+        "unit_price": 44.4,
         "discount": 0.0,
-        "taxable_value": 1554.00,
+        "taxable_value": 1554.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -1094,10 +1102,10 @@
         "batch_number": "OME264170",
         "expiry": "2029-10",
         "hsn_code": "3004",
-        "mrp": 42.90,
+        "mrp": 42.9,
         "unit_price": 32.65,
         "discount": 0.0,
-        "taxable_value": 3265.00,
+        "taxable_value": 3265.0,
         "gst": {
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
@@ -1106,13 +1114,13 @@
     ],
     "summary": {
       "total_item_count": "60",
-      "sub_total": 124147.47,
-      "cash_discount": 12414.75,
-      "taxable_amount": 111732.72,
-      "cgst": 2793.32,
-      "sgst": 2793.32,
-      "net_payable": 117319.36,
-      "amount_in_words": "Rupees One Lakh Seventeen Thousand Three Hundred Nineteen and Thirty Six Paise Only"
+      "sub_total": 124148.0,
+      "cash_discount": 12414.8,
+      "taxable_amount": 111733.2,
+      "cgst": 2793.33,
+      "sgst": 2793.33,
+      "net_payable": 117319.86,
+      "amount_in_words": "Rupees One Lakh Seventeen Thousand Three Hundred Nineteen and Eighty Six Paise Only"
     },
     "remarks": "",
     "party_balance": null,

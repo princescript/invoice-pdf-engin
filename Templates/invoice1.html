@@ -405,26 +405,49 @@
         /* Bottom Legal & Signature Grid */
         .bottom-legal-flex {
             display: flex;
+            width: 100%;
+            height: 42px;
+            min-height: 42px;
+            flex-shrink: 0;
             border-top: 1px solid #222;
             align-items: stretch;
-            height: 42px;
-            flex-shrink: 0;
         }
 
         .terms-block {
+            flex: 0 0 65%;
             width: 65%;
+            height: 100%;
+            min-width: 0;
             padding: 2px 4px;
-            font-size: 6pt;
-            line-height: 1.1;
             border-right: 1px solid #222;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
+            align-items: flex-start;
+            text-align: left;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 6pt;
+            font-weight: 700;
+            line-height: 1.1;
             overflow: hidden;
         }
 
+            .terms-block > span {
+                display: block;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                text-align: center;
+                font-size: 8pt;
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
         .signature-net-container {
+            flex: 0 0 35%;
             width: 35%;
+            height: 100%;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -439,6 +462,21 @@
             text-align: right;
         }
 
+        .continuation-block {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+            .continuation-block > span {
+                display: block;
+                width: 100%;
+                text-align: center;
+                font-size: 8pt;
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
         .net-payable-badge {
             display: flex;
             justify-content: space-between;
@@ -448,6 +486,18 @@
             font-size: 8.5pt;
             font-weight: bold;
             border-top: 1px solid #222;
+        }
+        /*        this is for desired allingment*/
+        .text-left {
+            text-align: left !important;
+        }
+
+        .text-right {
+            text-align: right !important;
+        }
+
+        .text-center {
+            text-align: center !important;
         }
 
         @@media print {
@@ -554,42 +604,42 @@
                     </colgroup>
 
                     <thead>
-                        <tr class="item-head">
-                            <th class="text-center">SN</th>
-                            <th class="text-left">Product</th>
-                            <th class="text-center">Qty</th>
-                            <th class="text-center">Free</th>
-                            <th class="text-center">Pack</th>
-                            <th class="text-center">Batch</th>
-                            <th class="text-center">Exp</th>
-                            <th class="text-right">MRP</th>
-                            <th class="text-center">HSN</th>
-                            <th class="text-right">Price</th>
-                            <th class="text-right">Rate</th>
-                            <th class="text-center">Disc%</th>
-                            <th class="text-center">GST%</th>
+                        <tr class="item-head text-center ">
+                            <th>SN</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Free</th>
+                            <th>Pack</th>
+                            <th>Batch</th>
+                            <th>Exp</th>
+                            <th>MRP</th>
+                            <th>HSN</th>
+                            <th>Price</th>
+                            <th>Rate</th>
+                            <th>Disc%</th>
+                            <th>GST%</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var item in Model.Page.Items)
                         {
                         <tr>
-                            <td class="text-center font-bold">@item.Line</td>
+                            <td class="text-left font-bold">@item.Line</td>
                             <td class="text-left font-bold">@item.ProductName</td>
-                            <td class="text-center font-bold">@item.Quantity.ToString("0.##")</td>
-                            <td class="text-center font-bold">@item.FreeQuantity.ToString("0.##")</td>
-                            <td class="text-center">@item.Packing</td>
-                            <td class="text-center">@item.BatchNumber</td>
-                            <td class="text-center">@item.Expiry</td>
+                            <td class="text-right font-bold">@item.Quantity.ToString("0.##")</td>
+                            <td class="text-right font-bold">@item.FreeQuantity.ToString("0.##")</td>
+                            <td class="text-right">@item.Packing</td>
+                            <td class="text-right">@item.BatchNumber</td>
+                            <td class="text-right">@item.Expiry</td>
                             <td class="text-right font-bold">@item.Mrp.ToString("0.00")</td>
-                            <td class="text-center">@item.HsnCode</td>
+                            <td class="text-right">@item.HsnCode</td>
                             <td class="text-right">@item.TaxableAmount.ToString("0.00")</td>
                             <td class="text-right font-bold">@item.UnitPrice.ToString("0.00")</td>
-                            <td class="text-center">@item.Discount.ToString("0.##")%</td>
+                            <td class="text-right">@item.Discount.ToString("0.##")%</td>
                             <td class="text-center">@item.GstFormatted</td>
                         </tr>
                         }
-                        <!-- Empty spacer row stretches height to push vertical lines down to the bottom border -->
+
                         <tr class="spacer-row">
                             <td></td>
                             <td></td>
@@ -738,10 +788,11 @@
                 }
                 else
                 {
-                <div class="terms-block">
+                <div class="terms-block continuation-block">
                     <span>@Model.Page.ContinuationText</span>
                 </div>
-                <div class="signature-net-container" style="justify-content: flex-end;">
+
+                <div class="signature-net-container continuation-total">
                     <div class="net-payable-badge">
                         <span>C/F TOTAL</span>
                         <span>@Model.Page.CarriedForward.ToString("0.00")</span>
