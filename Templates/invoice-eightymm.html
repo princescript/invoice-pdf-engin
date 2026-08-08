@@ -24,12 +24,40 @@
         font-size: 8.5px;
         line-height: 1.1;
     }
-
     .invoice {
+        position: relative;
         width: 100%;
         padding: 1.5mm 1mm;
+        overflow: hidden;
+    }
+    /* ================= WATERMARK ================= */
+
+    .watermark-container {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
     }
 
+    .watermark-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-25deg);
+        font-family: Arial, sans-serif;
+        font-size: 12pt;
+        font-weight: 500;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        text-align: center;
+        color: rgba(0, 0, 0, 0.07);
+        pointer-events: none;
+        user-select: none;
+    }
     .center {
         text-align: center;
     }
@@ -211,6 +239,11 @@
         <div>@Model.Seller.City</div>
         <div>Mob: @Model.Seller.Mobile</div>
         <div>GSTIN: @Model.Seller.GST</div>
+    </div>
+
+
+    <div class="watermark-container">
+        <div class="watermark-text">@Model.Seller.Name</div>
     </div>
 
     <div class="divider"></div>

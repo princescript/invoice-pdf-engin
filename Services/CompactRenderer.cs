@@ -1,17 +1,26 @@
-﻿using server.Models;
+﻿using RazorLight;
+using server.Models;
 
 namespace server.Services.Renderers;
 
 public sealed class CompactInvoiceRenderer : BaseInvoiceRenderer
 {
-    public CompactInvoiceRenderer(IWebHostEnvironment env)
-        : base(env)
+    public CompactInvoiceRenderer(
+        IWebHostEnvironment env,
+        InvoicePaginator invoicePaginator,
+        RazorLightEngine razor,
+        IQrCodeService qrCodeService)
+        : base(
+            env,
+            invoicePaginator,
+            razor,
+            qrCodeService)
     {
     }
 
     protected override int GetRowsPerPage()
     {
-        return 15;
+        return 16;
     }
 
     protected override List<InvoiceColumnConfiguration> GetDefaultColumns()

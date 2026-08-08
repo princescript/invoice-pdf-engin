@@ -9,6 +9,8 @@ public class InvoiceTemplateModel
     public InvoicePageTemplateModel Page { get; set; } = new();
 
     public List<InvoiceColumnConfiguration> Columns { get; set; } = [];
+
+    public string QrCodeSvg { get; set; } = string.Empty;
 }
 public class SellerTemplateModel
 {

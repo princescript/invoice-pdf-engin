@@ -1,11 +1,20 @@
-﻿using server.Models;
+﻿using RazorLight;
+using server.Models;
 
 namespace server.Services.Renderers;
 
 public sealed class Thermal80mmRenderer : BaseInvoiceRenderer
 {
-    public Thermal80mmRenderer(IWebHostEnvironment env)
-        : base(env)
+    public Thermal80mmRenderer(
+         IWebHostEnvironment env,
+         InvoicePaginator invoicePaginator,
+         RazorLightEngine razor,
+         IQrCodeService qrCodeService)
+         : base(
+             env,
+             invoicePaginator,
+             razor,
+             qrCodeService)
     {
     }
 

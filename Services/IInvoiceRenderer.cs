@@ -1,6 +1,7 @@
 ﻿using RazorLight;
 using server.Models;
 using System.Text;
+using System.Text.Json;
 
 namespace server.Services;
 
@@ -17,15 +18,19 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
     protected readonly IWebHostEnvironment _env;
     protected readonly InvoicePaginator _paginator;
     protected readonly RazorLightEngine _razor;
+    protected readonly IQrCodeService _qrCodeService ;
 
-    protected BaseInvoiceRenderer(IWebHostEnvironment env)
+
+    protected BaseInvoiceRenderer(
+        IWebHostEnvironment env,
+        InvoicePaginator invoicePaginator,
+        RazorLightEngine razor,
+        IQrCodeService qrCodeService)
     {
         _env = env;
-        _paginator = new InvoicePaginator();
-
-        _razor = new RazorLightEngineBuilder()
-            .UseMemoryCachingProvider()
-            .Build();
+        _paginator = invoicePaginator;
+        _razor = razor;
+        _qrCodeService = qrCodeService;
     }
 
     public virtual async Task<string> RenderAsync(
@@ -42,6 +47,10 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
             GetRowsPerPage()
         );
 
+        var qrPayload = BuildQrPayload(invoice);
+
+        var qrCodeSvg = _qrCodeService.GenerateSvg(qrPayload);
+
         // 3. Render every page
         var html = new StringBuilder();
 
@@ -50,7 +59,8 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
             var model = BuildTemplateModel(
                 invoice,
                 page,
-                visibleColumns
+                visibleColumns,
+                qrCodeSvg
             );
 
             var pageHtml = await RenderTemplateAsync(
@@ -78,7 +88,8 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
     protected virtual InvoiceTemplateModel BuildTemplateModel(
         InvoiceNew invoice,
         InvoicePage page,
-        List<InvoiceColumnConfiguration> columns)
+        List<InvoiceColumnConfiguration> columns,
+        string qrCodeSvg)
     {
         return new InvoiceTemplateModel
         {
@@ -91,7 +102,8 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
                 page
             ),
 
-            Columns = columns
+            Columns = columns,
+            QrCodeSvg = qrCodeSvg
         };
     }
 
@@ -293,5 +305,18 @@ public abstract class BaseInvoiceRenderer : IInvoiceRenderer
             return string.Empty;
 
         return string.Join(" / ", numbers);
+    }
+
+    protected virtual string BuildQrPayload(InvoiceNew invoice)
+    {
+        return JsonSerializer.Serialize(new
+        {
+            invoice_id = invoice.invoice_id,
+            invoice_number = invoice.invoice_number,
+            invoice_date = invoice.invoice_date,
+            seller_gst = invoice.seller?.seller_gst_number ?? string.Empty,
+            buyer_gst = invoice.buyer?.buyer_gst_number ?? string.Empty,
+            amount = invoice.summary?.net_payable ?? 0m
+        });
     }
 }

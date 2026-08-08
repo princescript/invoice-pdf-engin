@@ -1,11 +1,20 @@
-﻿using server.Models;
+﻿using RazorLight;
+using server.Models;
 
 namespace server.Services.Renderers;
 
 public sealed class A4InvoiceRenderer : BaseInvoiceRenderer
 {
-    public A4InvoiceRenderer(IWebHostEnvironment env)
-        : base(env)
+    public A4InvoiceRenderer(
+         IWebHostEnvironment env,
+         InvoicePaginator invoicePaginator,
+         RazorLightEngine razor,
+         IQrCodeService qrCodeService)
+         : base(
+             env,
+             invoicePaginator,
+             razor,
+             qrCodeService)
     {
     }
 

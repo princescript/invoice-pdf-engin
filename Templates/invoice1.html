@@ -176,6 +176,7 @@
             .qr-container svg {
                 width: 100%;
                 height: 100%;
+                display: block;
             }
 
         /* Bottom full-width rows under QR and Seller Info */
@@ -538,14 +539,7 @@
                             </div>
 
                             <div class="qr-container">
-                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill="#000" d="M0,0 h35 v35 h-35 z M5,5 v25 h25 v-25 z M10,10 h15 v15 h-15 z" />
-                                    <path fill="#000" d="M65,0 h35 v35 h-35 z M70,5 v25 h25 v-25 z M75,10 h15 v15 h-15 z" />
-                                    <path fill="#000" d="M0,65 h35 v35 h-35 z M5,70 v25 h25 v-25 z M10,75 h15 v15 h-15 z" />
-                                    <path fill="#000" d="M40,0 h15 v15 h-15 z M40,20 h10 v15 h-10 z M45,40 h20 v10 h-20 z M0,40 h25 v15 h-25 z" />
-                                    <path fill="#000" d="M70,40 h15 v10 h-15 z M85,55 h15 v20 h-15 z M65,65 h15 v15 h-15 z M40,65 h15 v35 h-15 z" />
-                                    <path fill="#000" d="M55,80 h20 v20 h-20 z M80,85 h20 v15 h-20 z" />
-                                </svg>
+                                @Raw(Model.QrCodeSvg)
                             </div>
                         </div>
 
