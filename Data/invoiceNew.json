@@ -1110,17 +1110,827 @@
           "cgst_percent": 2.5,
           "sgst_percent": 2.5
         }
+      },
+      {
+        "line": 61,
+        "product_name": "RANITIDINE 150MG TAB",
+        "quantity": 200.0,
+        "free_quantity": 20.0,
+        "packing": "1X10",
+        "batch_number": "RAN264275",
+        "expiry": "2029-11",
+        "hsn_code": "3004",
+        "mrp": 18.5,
+        "unit_price": 14.1,
+        "discount": 0.0,
+        "taxable_value": 2820.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 62,
+        "product_name": "NORFLOXACIN 400MG TAB",
+        "quantity": 80.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "NOR264380",
+        "expiry": "2029-12",
+        "hsn_code": "3004",
+        "mrp": 38.2,
+        "unit_price": 29.1,
+        "discount": 0.0,
+        "taxable_value": 2328.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 63,
+        "product_name": "NYSTATIN ORAL SUSPENSION",
+        "quantity": 60.0,
+        "free_quantity": 6.0,
+        "packing": "1X15ML",
+        "batch_number": "NYS264485",
+        "expiry": "2030-01",
+        "hsn_code": "3004",
+        "mrp": 52.75,
+        "unit_price": 40.15,
+        "discount": 0.0,
+        "taxable_value": 2409.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 64,
+        "product_name": "TERBINAFINE 250MG TAB",
+        "quantity": 40.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "TER264590",
+        "expiry": "2030-02",
+        "hsn_code": "3004",
+        "mrp": 92.6,
+        "unit_price": 70.55,
+        "discount": 0.0,
+        "taxable_value": 2822.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 65,
+        "product_name": "GRISEOFULVIN 500MG TAB",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X10",
+        "batch_number": "GRI264695",
+        "expiry": "2030-03",
+        "hsn_code": "3004",
+        "mrp": 65.8,
+        "unit_price": 50.1,
+        "discount": 0.0,
+        "taxable_value": 1503.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 66,
+        "product_name": "KETOCONAZOLE 200MG TAB",
+        "quantity": 50.0,
+        "free_quantity": 5.0,
+        "packing": "1X10",
+        "batch_number": "KET264800",
+        "expiry": "2030-04",
+        "hsn_code": "3004",
+        "mrp": 48.9,
+        "unit_price": 37.25,
+        "discount": 0.0,
+        "taxable_value": 1862.5,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 67,
+        "product_name": "ACYCLOVIR 400MG TAB",
+        "quantity": 45.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "ACY264905",
+        "expiry": "2030-05",
+        "hsn_code": "3004",
+        "mrp": 72.4,
+        "unit_price": 55.15,
+        "discount": 0.0,
+        "taxable_value": 2481.75,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 68,
+        "product_name": "CIPROFLOXACIN EAR DROP",
+        "quantity": 35.0,
+        "free_quantity": 0.0,
+        "packing": "1X10ML",
+        "batch_number": "CIP265010",
+        "expiry": "2030-06",
+        "hsn_code": "3004",
+        "mrp": 58.3,
+        "unit_price": 44.4,
+        "discount": 0.0,
+        "taxable_value": 1554.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 69,
+        "product_name": "DEXAMETHASONE EYE DROP",
+        "quantity": 55.0,
+        "free_quantity": 5.0,
+        "packing": "1X5ML",
+        "batch_number": "DEX265115",
+        "expiry": "2030-07",
+        "hsn_code": "3004",
+        "mrp": 32.6,
+        "unit_price": 24.85,
+        "discount": 0.0,
+        "taxable_value": 1366.75,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 70,
+        "product_name": "TIMOLOL 0.5% EYE DROP",
+        "quantity": 40.0,
+        "free_quantity": 0.0,
+        "packing": "1X5ML",
+        "batch_number": "TIM265220",
+        "expiry": "2030-08",
+        "hsn_code": "3004",
+        "mrp": 45.8,
+        "unit_price": 34.9,
+        "discount": 0.0,
+        "taxable_value": 1396.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 71,
+        "product_name": "DICLOFENAC GEL 1%",
+        "quantity": 75.0,
+        "free_quantity": 0.0,
+        "packing": "1X30GM",
+        "batch_number": "DIC265325",
+        "expiry": "2030-09",
+        "hsn_code": "3004",
+        "mrp": 38.5,
+        "unit_price": 29.35,
+        "discount": 0.0,
+        "taxable_value": 2201.25,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 72,
+        "product_name": "MUPIROCIN OINTMENT 2%",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X15GM",
+        "batch_number": "MUP265430",
+        "expiry": "2030-10",
+        "hsn_code": "3004",
+        "mrp": 85.6,
+        "unit_price": 65.2,
+        "discount": 0.0,
+        "taxable_value": 1956.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 73,
+        "product_name": "HALOPERIDOL 5MG TAB",
+        "quantity": 65.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "HAL265535",
+        "expiry": "2030-11",
+        "hsn_code": "3004",
+        "mrp": 28.9,
+        "unit_price": 22.0,
+        "discount": 0.0,
+        "taxable_value": 1430.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 74,
+        "product_name": "CHLORPROMAZINE 25MG TAB",
+        "quantity": 50.0,
+        "free_quantity": 5.0,
+        "packing": "1X10",
+        "batch_number": "CHL265640",
+        "expiry": "2030-12",
+        "hsn_code": "3004",
+        "mrp": 35.4,
+        "unit_price": 26.95,
+        "discount": 0.0,
+        "taxable_value": 1347.5,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 75,
+        "product_name": "THIOPENTAL SODIUM 500MG INJ",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1XVIAL",
+        "batch_number": "THI265745",
+        "expiry": "2031-01",
+        "hsn_code": "3004",
+        "mrp": 125.6,
+        "unit_price": 95.65,
+        "discount": 0.0,
+        "taxable_value": 1913.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 76,
+        "product_name": "PROPOFOL 1% INJ",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X20ML",
+        "batch_number": "PRO265850",
+        "expiry": "2031-02",
+        "hsn_code": "3004",
+        "mrp": 95.8,
+        "unit_price": 72.95,
+        "discount": 0.0,
+        "taxable_value": 2188.5,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 77,
+        "product_name": "ATROPINE 0.6MG INJ",
+        "quantity": 150.0,
+        "free_quantity": 0.0,
+        "packing": "1X1ML",
+        "batch_number": "ATR265955",
+        "expiry": "2031-03",
+        "hsn_code": "3004",
+        "mrp": 15.8,
+        "unit_price": 12.05,
+        "discount": 0.0,
+        "taxable_value": 1807.5,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 78,
+        "product_name": "NALOXONE 0.4MG INJ",
+        "quantity": 25.0,
+        "free_quantity": 0.0,
+        "packing": "1X1ML",
+        "batch_number": "NAL266060",
+        "expiry": "2031-04",
+        "hsn_code": "3004",
+        "mrp": 85.6,
+        "unit_price": 65.2,
+        "discount": 0.0,
+        "taxable_value": 1630.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 79,
+        "product_name": "EPHEDRINE 15MG INJ",
+        "quantity": 80.0,
+        "free_quantity": 8.0,
+        "packing": "1X1ML",
+        "batch_number": "EPH266165",
+        "expiry": "2031-05",
+        "hsn_code": "3004",
+        "mrp": 42.6,
+        "unit_price": 32.45,
+        "discount": 0.0,
+        "taxable_value": 2596.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 80,
+        "product_name": "DOPAMINE 50MG INJ",
+        "quantity": 60.0,
+        "free_quantity": 0.0,
+        "packing": "1X5ML",
+        "batch_number": "DOP266270",
+        "expiry": "2031-06",
+        "hsn_code": "3004",
+        "mrp": 55.4,
+        "unit_price": 42.2,
+        "discount": 0.0,
+        "taxable_value": 2532.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 81,
+        "product_name": "DIGOXIN 0.25MG TAB",
+        "quantity": 40.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "DIG266375",
+        "expiry": "2031-07",
+        "hsn_code": "3004",
+        "mrp": 38.9,
+        "unit_price": 29.65,
+        "discount": 0.0,
+        "taxable_value": 1186.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 82,
+        "product_name": "WARFARIN 5MG TAB",
+        "quantity": 25.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "WAR266480",
+        "expiry": "2031-08",
+        "hsn_code": "3004",
+        "mrp": 52.6,
+        "unit_price": 40.05,
+        "discount": 0.0,
+        "taxable_value": 1001.25,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 83,
+        "product_name": "HEPARIN 5000IU INJ",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X5ML",
+        "batch_number": "HEP266585",
+        "expiry": "2031-09",
+        "hsn_code": "3004",
+        "mrp": 68.4,
+        "unit_price": 52.1,
+        "discount": 0.0,
+        "taxable_value": 1563.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 84,
+        "product_name": "INSULIN 40IU/ML INJ",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X10ML",
+        "batch_number": "INS266690",
+        "expiry": "2031-10",
+        "hsn_code": "3004",
+        "mrp": 85.6,
+        "unit_price": 65.2,
+        "discount": 0.0,
+        "taxable_value": 1304.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 85,
+        "product_name": "GLIPIZIDE 5MG TAB",
+        "quantity": 65.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "GLI266795",
+        "expiry": "2031-11",
+        "hsn_code": "3004",
+        "mrp": 42.8,
+        "unit_price": 32.6,
+        "discount": 0.0,
+        "taxable_value": 2119.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 86,
+        "product_name": "VOGLIBOSE 0.3MG TAB",
+        "quantity": 50.0,
+        "free_quantity": 5.0,
+        "packing": "1X10",
+        "batch_number": "VOG266900",
+        "expiry": "2031-12",
+        "hsn_code": "3004",
+        "mrp": 55.9,
+        "unit_price": 42.6,
+        "discount": 0.0,
+        "taxable_value": 2130.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 87,
+        "product_name": "ACARBOSE 50MG TAB",
+        "quantity": 35.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "ACA267005",
+        "expiry": "2032-01",
+        "hsn_code": "3004",
+        "mrp": 72.4,
+        "unit_price": 55.15,
+        "discount": 0.0,
+        "taxable_value": 1930.25,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 88,
+        "product_name": "ISOSORBIDE DINITRATE 10MG TAB",
+        "quantity": 80.0,
+        "free_quantity": 8.0,
+        "packing": "1X10",
+        "batch_number": "ISO267110",
+        "expiry": "2032-02",
+        "hsn_code": "3004",
+        "mrp": 28.5,
+        "unit_price": 21.7,
+        "discount": 0.0,
+        "taxable_value": 1736.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 89,
+        "product_name": "NITROGLYCERINE 0.5MG TAB",
+        "quantity": 45.0,
+        "free_quantity": 0.0,
+        "packing": "1X25",
+        "batch_number": "NIT267215",
+        "expiry": "2032-03",
+        "hsn_code": "3004",
+        "mrp": 42.6,
+        "unit_price": 32.45,
+        "discount": 0.0,
+        "taxable_value": 1460.25,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 90,
+        "product_name": "CLONIDINE 0.1MG TAB",
+        "quantity": 55.0,
+        "free_quantity": 5.0,
+        "packing": "1X10",
+        "batch_number": "CLO267320",
+        "expiry": "2032-04",
+        "hsn_code": "3004",
+        "mrp": 35.8,
+        "unit_price": 27.25,
+        "discount": 0.0,
+        "taxable_value": 1498.75,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 91,
+        "product_name": "METHYLDOPA 250MG TAB",
+        "quantity": 30.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "MET267425",
+        "expiry": "2032-05",
+        "hsn_code": "3004",
+        "mrp": 55.9,
+        "unit_price": 42.6,
+        "discount": 0.0,
+        "taxable_value": 1278.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 92,
+        "product_name": "DOBUTAMINE 250MG INJ",
+        "quantity": 25.0,
+        "free_quantity": 0.0,
+        "packing": "1X20ML",
+        "batch_number": "DOB267530",
+        "expiry": "2032-06",
+        "hsn_code": "3004",
+        "mrp": 95.6,
+        "unit_price": 72.8,
+        "discount": 0.0,
+        "taxable_value": 1820.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 93,
+        "product_name": "ISOPRENALINE 0.2MG INJ",
+        "quantity": 40.0,
+        "free_quantity": 4.0,
+        "packing": "1X1ML",
+        "batch_number": "ISO267635",
+        "expiry": "2032-07",
+        "hsn_code": "3004",
+        "mrp": 65.8,
+        "unit_price": 50.1,
+        "discount": 0.0,
+        "taxable_value": 2004.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 94,
+        "product_name": "AMIODARONE 150MG INJ",
+        "quantity": 20.0,
+        "free_quantity": 0.0,
+        "packing": "1X3ML",
+        "batch_number": "AMI267740",
+        "expiry": "2032-08",
+        "hsn_code": "3004",
+        "mrp": 85.9,
+        "unit_price": 65.45,
+        "discount": 0.0,
+        "taxable_value": 1309.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 95,
+        "product_name": "FUROSEMIDE 20MG INJ",
+        "quantity": 60.0,
+        "free_quantity": 0.0,
+        "packing": "1X2ML",
+        "batch_number": "FUR267845",
+        "expiry": "2032-09",
+        "hsn_code": "3004",
+        "mrp": 32.8,
+        "unit_price": 24.95,
+        "discount": 0.0,
+        "taxable_value": 1497.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 96,
+        "product_name": "HYDROCHLOROTHIAZIDE 25MG TAB",
+        "quantity": 75.0,
+        "free_quantity": 5.0,
+        "packing": "1X10",
+        "batch_number": "HYD267950",
+        "expiry": "2032-10",
+        "hsn_code": "3004",
+        "mrp": 18.9,
+        "unit_price": 14.4,
+        "discount": 0.0,
+        "taxable_value": 1080.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 97,
+        "product_name": "DILTIAZEM 30MG TAB",
+        "quantity": 50.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "DIL268055",
+        "expiry": "2032-11",
+        "hsn_code": "3004",
+        "mrp": 48.9,
+        "unit_price": 37.25,
+        "discount": 0.0,
+        "taxable_value": 1862.5,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 98,
+        "product_name": "NIFEDIPINE 10MG CAP",
+        "quantity": 40.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "NIF268160",
+        "expiry": "2032-12",
+        "hsn_code": "3004",
+        "mrp": 55.4,
+        "unit_price": 42.2,
+        "discount": 0.0,
+        "taxable_value": 1688.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 99,
+        "product_name": "VERAPAMIL 40MG TAB",
+        "quantity": 35.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "VER268265",
+        "expiry": "2033-01",
+        "hsn_code": "3004",
+        "mrp": 62.8,
+        "unit_price": 47.85,
+        "discount": 0.0,
+        "taxable_value": 1674.75,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 100,
+        "product_name": "SOTALOL 40MG TAB",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X10",
+        "batch_number": "SOT268370",
+        "expiry": "2033-02",
+        "hsn_code": "3004",
+        "mrp": 45.6,
+        "unit_price": 34.75,
+        "discount": 0.0,
+        "taxable_value": 1042.5,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 101,
+        "product_name": "DISOPYRAMIDE 100MG CAP",
+        "quantity": 25.0,
+        "free_quantity": 0.0,
+        "packing": "1X10",
+        "batch_number": "DIS268475",
+        "expiry": "2033-03",
+        "hsn_code": "3004",
+        "mrp": 72.8,
+        "unit_price": 55.45,
+        "discount": 0.0,
+        "taxable_value": 1386.25,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 102,
+        "product_name": "LIDOCAINE 2% INJ",
+        "quantity": 100.0,
+        "free_quantity": 10.0,
+        "packing": "1X30ML",
+        "batch_number": "LID268580",
+        "expiry": "2033-04",
+        "hsn_code": "3004",
+        "mrp": 38.9,
+        "unit_price": 29.65,
+        "discount": 0.0,
+        "taxable_value": 2965.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 103,
+        "product_name": "BUPIVACAINE 0.5% INJ",
+        "quantity": 50.0,
+        "free_quantity": 0.0,
+        "packing": "1X4ML",
+        "batch_number": "BUP268685",
+        "expiry": "2033-05",
+        "hsn_code": "3004",
+        "mrp": 52.8,
+        "unit_price": 40.2,
+        "discount": 0.0,
+        "taxable_value": 2010.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 104,
+        "product_name": "KETAMINE 50MG INJ",
+        "quantity": 30.0,
+        "free_quantity": 3.0,
+        "packing": "1X10ML",
+        "batch_number": "KET268790",
+        "expiry": "2033-06",
+        "hsn_code": "3004",
+        "mrp": 75.6,
+        "unit_price": 57.6,
+        "discount": 0.0,
+        "taxable_value": 1728.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
+      },
+      {
+        "line": 105,
+        "product_name": "MIDAZOLAM 5MG INJ",
+        "quantity": 40.0,
+        "free_quantity": 0.0,
+        "packing": "1X5ML",
+        "batch_number": "MID268895",
+        "expiry": "2033-07",
+        "hsn_code": "3004",
+        "mrp": 62.4,
+        "unit_price": 47.55,
+        "discount": 0.0,
+        "taxable_value": 1902.0,
+        "gst": {
+          "cgst_percent": 2.5,
+          "sgst_percent": 2.5
+        }
       }
     ],
     "summary": {
-      "total_item_count": "60",
-      "sub_total": 124148.0,
-      "cash_discount": 12414.8,
-      "taxable_amount": 111733.2,
-      "cgst": 2793.33,
-      "sgst": 2793.33,
-      "net_payable": 117319.86,
-      "amount_in_words": "Rupees One Lakh Seventeen Thousand Three Hundred Nineteen and Eighty Six Paise Only"
+      "total_item_count": "105",
+      "sub_total": 225843.43,
+      "cash_discount": 22584.34,
+      "taxable_amount": 203259.09,
+      "cgst": 5081.48,
+      "sgst": 5081.48,
+      "net_payable": 213422.05,
+      "amount_in_words": "Rupees Two Lakh Thirteen Thousand Four Hundred Twenty Two and Paise Five Only"
     },
     "remarks": "",
     "party_balance": null,

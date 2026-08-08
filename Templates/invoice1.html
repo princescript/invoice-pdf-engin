@@ -500,6 +500,13 @@
         .text-center {
             text-align: center !important;
         }
+        .product-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-wrap: normal !important;
+            overflow-wrap: normal !important;
+        }
 
         @@media print {
             html, body {
@@ -619,7 +626,7 @@
                         {
                         <tr>
                             <td class="text-left font-bold">@item.Line</td>
-                            <td class="text-left font-bold">@item.ProductName</td>
+                            <td class="text-left font-bold product-name ">@item.ProductName</td>
                             <td class="text-right font-bold">@item.Quantity.ToString("0.##")</td>
                             <td class="text-right font-bold">@item.FreeQuantity.ToString("0.##")</td>
                             <td class="text-right">@item.Packing</td>
