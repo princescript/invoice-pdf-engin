@@ -588,75 +588,168 @@
             <!-- ============ ITEMS TABLE ============ -->
             <div class="table-wrapper">
                 <table class="invoice-master">
+
+                    <!-- ============ DYNAMIC COLUMN WIDTHS ============ -->
                     <colgroup>
-                        <col style="width: 4%;" />   <!-- SN -->
-                        <col style="width: 23%;" />  <!-- Product -->
-                        <col style="width: 4%;" />   <!-- Qty -->
-                        <col style="width: 4%;" />   <!-- Free -->
-                        <col style="width: 7%;" />   <!-- Pack -->
-                        <col style="width: 9%;" />   <!-- Batch -->
-                        <col style="width: 7%;" />   <!-- Exp -->
-                        <col style="width: 7%;" />   <!-- MRP -->
-                        <col style="width: 6%;" />   <!-- HSN -->
-                        <col style="width: 10%;" />  <!-- Amount -->
-                        <col style="width: 7%;" />   <!-- Rate -->
-                        <col style="width: 5%;" />   <!-- Disc% -->
-                        <col style="width: 7%;" />   <!-- GST% -->
+                        @foreach (var column in Model.Columns)
+                        {
+                        var width = column.column_key switch
+                        {
+                        "line" => "4%",
+                        "product_name" => "23%",
+                        "quantity" => "4%",
+                        "free_quantity" => "4%",
+                        "packing" => "7%",
+                        "batch_number" => "9%",
+                        "expiry" => "7%",
+                        "mrp" => "7%",
+                        "hsn_code" => "6%",
+                        "unit_price" => "7%",
+                        "taxable_amount" => "10%",
+                        "discount" => "5%",
+                        "gst" => "7%",
+                        _ => "auto"
+                        };
+
+                        <col style="width: @width;" />
+                        }
                     </colgroup>
 
+
+                    <!-- ============ DYNAMIC HEADER ============ -->
                     <thead>
-                        <tr class="item-head text-center ">
-                            <th>SN</th>
-                            <th>Product</th>
-                            <th>Qty</th>
-                            <th>Free</th>
-                            <th>Pack</th>
-                            <th>Batch</th>
-                            <th>Exp</th>
-                            <th>MRP</th>
-                            <th>HSN</th>
-                            <th>Price</th>
-                            <th>Rate</th>
-                            <th>Disc%</th>
-                            <th>GST%</th>
+                        <tr class="item-head text-center">
+
+                            @foreach (var column in Model.Columns)
+                            {
+                            <th>
+                                @column.column_name
+                            </th>
+                            }
+
                         </tr>
                     </thead>
+
+
+                    <!-- ============ DYNAMIC DATA ============ -->
                     <tbody>
+
                         @foreach (var item in Model.Page.Items)
                         {
                         <tr>
-                            <td class="text-left font-bold">@item.Line</td>
-                            <td class="text-left font-bold product-name ">@item.ProductName</td>
-                            <td class="text-right font-bold">@item.Quantity.ToString("0.##")</td>
-                            <td class="text-right font-bold">@item.FreeQuantity.ToString("0.##")</td>
-                            <td class="text-right">@item.Packing</td>
-                            <td class="text-right">@item.BatchNumber</td>
-                            <td class="text-right">@item.Expiry</td>
-                            <td class="text-right font-bold">@item.Mrp.ToString("0.00")</td>
-                            <td class="text-right">@item.HsnCode</td>
-                            <td class="text-right">@item.TaxableAmount.ToString("0.00")</td>
-                            <td class="text-right font-bold">@item.UnitPrice.ToString("0.00")</td>
-                            <td class="text-right">@item.Discount.ToString("0.##")%</td>
-                            <td class="text-center">@item.GstFormatted</td>
+
+                            @foreach (var column in Model.Columns)
+                            {
+                            switch (column.column_key)
+                            {
+                            case "line":
+                            <td class="text-left font-bold">
+                                @item.Line
+                            </td>
+                            break;
+
+
+                            case "product_name":
+                            <td class="text-left font-bold product-name">
+                                @item.ProductName
+                            </td>
+                            break;
+
+
+                            case "quantity":
+                            <td class="text-right font-bold">
+                                @item.Quantity.ToString("0.##")
+                            </td>
+                            break;
+
+
+                            case "free_quantity":
+                            <td class="text-right font-bold">
+                                @item.FreeQuantity.ToString("0.##")
+                            </td>
+                            break;
+
+
+                            case "packing":
+                            <td class="text-right">
+                                @item.Packing
+                            </td>
+                            break;
+
+
+                            case "batch_number":
+                            <td class="text-right">
+                                @item.BatchNumber
+                            </td>
+                            break;
+
+
+                            case "expiry":
+                            <td class="text-right">
+                                @item.Expiry
+                            </td>
+                            break;
+
+
+                            case "mrp":
+                            <td class="text-right font-bold">
+                                @item.Mrp.ToString("0.00")
+                            </td>
+                            break;
+
+
+                            case "hsn_code":
+                            <td class="text-right">
+                                @item.HsnCode
+                            </td>
+                            break;
+
+
+                            case "unit_price":
+                            <td class="text-right font-bold">
+                                @item.UnitPrice.ToString("0.00")
+                            </td>
+                            break;
+
+
+                            case "taxable_amount":
+                            <td class="text-right">
+                                @item.TaxableAmount.ToString("0.00")
+                            </td>
+                            break;
+
+
+                            case "discount":
+                            <td class="text-right">
+                                @item.Discount.ToString("0.##")%
+                            </td>
+                            break;
+
+
+                            case "gst":
+                            <td class="text-center">
+                                @item.GstFormatted
+                            </td>
+                            break;
+                            }
+                            }
+
                         </tr>
                         }
 
+
+                        <!-- ============ DYNAMIC SPACER ROW ============ -->
                         <tr class="spacer-row">
+
+                            @foreach (var column in Model.Columns)
+                            {
                             <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            }
+
                         </tr>
+
                     </tbody>
+
                 </table>
             </div>
         </div>

@@ -37,7 +37,7 @@ public sealed class A4InvoiceRenderer : BaseInvoiceRenderer
             new()
             {
                 column_key = "product_name",
-                column_name = "Product",
+                column_name = "Product Name",
                 display_order = 2,
                 is_visible = true
             },
@@ -58,7 +58,7 @@ public sealed class A4InvoiceRenderer : BaseInvoiceRenderer
             new()
             {
                 column_key = "packing",
-                column_name = "Pack",
+                column_name = "Packing",
                 display_order = 5,
                 is_visible = true
             },
@@ -93,14 +93,14 @@ public sealed class A4InvoiceRenderer : BaseInvoiceRenderer
             new()
             {
                 column_key = "unit_price",
-                column_name = "Rate",
+                column_name = "Price",
                 display_order = 10,
                 is_visible = true
             },
-            new()
+           new()
             {
-                column_key = "taxable_value",
-                column_name = "Value",
+               column_key = "taxable_amount",   // FIX
+               column_name = "Value",
                 display_order = 11,
                 is_visible = true
             },
