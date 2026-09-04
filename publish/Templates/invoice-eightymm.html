@@ -1,0 +1,369 @@
+﻿@using System
+@using System.Linq
+@using System.Collections.Generic
+@model server.Models.InvoiceTemplateModel
+
+<style>
+    @@page {
+        size: 80mm auto;
+        margin: 0;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html, body {
+        width: 80mm;
+        height: auto;
+        background: #fff;
+        color: #000;
+        font-family: Arial, sans-serif;
+        font-size: 8.5px;
+        line-height: 1.1;
+    }
+    .invoice {
+        position: relative;
+        width: 100%;
+        padding: 1.5mm 1mm;
+        overflow: hidden;
+    }
+    /* ================= WATERMARK ================= */
+
+    .watermark-container {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .watermark-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-25deg);
+        font-family: Arial, sans-serif;
+        font-size: 12pt;
+        font-weight: 500;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        text-align: center;
+        color: rgba(0, 0, 0, 0.07);
+        pointer-events: none;
+        user-select: none;
+    }
+    .center {
+        text-align: center;
+    }
+
+    .right {
+        text-align: right;
+    }
+
+    .divider {
+        width: 100%;
+        border-bottom: 1px dashed #000;
+        margin: 3px 0;
+    }
+
+    .double-divider {
+        width: 100%;
+        border-bottom: 1px solid #000;
+        margin: 4px 0;
+    }
+
+    .store {
+        font-size: 11px;
+        font-weight: bold;
+        line-height: 1.1;
+    }
+
+    .title {
+        font-size: 10px;
+        font-weight: bold;
+        margin-bottom: 1px;
+        line-height: 1.1;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    td {
+        padding: 1px 0;
+        vertical-align: top;
+    }
+    /* ================= BUYER / BILL ================= */
+    .invoice-info {
+        width: 100%;
+        table-layout: fixed;
+        font-size: 8px;
+    }
+
+        .invoice-info td {
+            padding: 1px 0;
+            vertical-align: top;
+            line-height: 1.1;
+        }
+
+    .buyer-info {
+        width: 55%;
+        text-align: left;
+        word-break: break-word;
+        padding-right: 3px !important;
+    }
+
+    .bill-info {
+        width: 45%;
+        text-align: right;
+        white-space: nowrap;
+    }
+    /* ================= ITEMS ================= */
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: auto;
+        font-size: 7.5px;
+        margin: 2px 0;
+    }
+
+        .items-table thead tr.item-head th {
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding: 2px 0.5px;
+            text-align: left;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .items-table tbody td {
+            padding: 1.5px 0.5px;
+            vertical-align: top;
+            white-space: nowrap;
+        }
+
+        .items-table tbody tr {
+            border-bottom: 1px dashed #ccc;
+        }
+
+            .items-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+        .items-table .col-pname {
+            white-space: normal;
+            word-break: break-word;
+            max-width: 50px;
+            line-height: 1.1;
+        }
+    /* ================= SUMMARY ================= */
+    .summary {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .summary td {
+            padding: 1px 0;
+            font-size: 8.5px;
+            line-height: 1.1;
+        }
+    /* ================= NET PAYABLE ================= */
+    .total-box {
+        width: 100%;
+        margin: 4px 0;
+        padding: 2px 0;
+        font-size: 10px;
+        font-weight: bold;
+        line-height: 1.1;
+    }
+
+        .total-box td {
+            padding: 1px 0;
+            font-size: 10px;
+            font-weight: bold;
+        }
+    /* ================= AMOUNT WORDS ================= */
+    .amount-words {
+        font-size: 8px;
+        line-height: 1.1;
+        word-break: break-word;
+    }
+    /* ================= TERMS ================= */
+    .terms {
+        font-size: 8px;
+        line-height: 1.15;
+        word-break: break-word;
+    }
+
+    .terms-title {
+        font-weight: bold;
+        margin-bottom: 1px;
+    }
+
+    .term-row {
+        margin-bottom: 1px;
+    }
+    /* ================= FOOTER ================= */
+    .footer {
+        text-align: center;
+        margin-top: 5px;
+        font-size: 8.5px;
+        font-weight: bold;
+        line-height: 1.1;
+    }
+    /* ================= PRINT ================= */
+    @@media print {
+        html, body {
+            width: 80mm;
+        }
+
+        .invoice {
+            width: 78mm;
+        }
+    }
+</style>
+
+<div class="invoice">
+    <!-- ================= HEADER ================= -->
+    <div class="center">
+        <div class="title">@Model.Invoice.Type</div>
+        <div class="store">@Model.Seller.Name</div>
+        <div>@Model.Seller.Address</div>
+        <div>@Model.Seller.City</div>
+        <div>Mob: @Model.Seller.Mobile</div>
+        <div>GSTIN: @Model.Seller.GST</div>
+    </div>
+
+
+    <div class="watermark-container">
+        <div class="watermark-text">@Model.Seller.Name</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ================= BUYER / BILL ================= -->
+    <table class="invoice-info">
+        <tr>
+            <td class="buyer-info">
+                <b>@Model.Buyer.Name</b><br />
+                @Model.Buyer.Address, @Model.Buyer.City
+            </td>
+            <td class="bill-info">
+                <b>Bill No:</b> @Model.Invoice.Number<br />
+                <b>Date:</b> @Model.Invoice.Date
+            </td>
+        </tr>
+    </table>
+
+    <!-- ================= ITEMS ================= -->
+    <table class="items-table">
+        <thead>
+            <tr class="item-head">
+                <th>#</th>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Page.Items)
+            {
+            <tr>
+                <td>@item.Line</td>
+                <td class="col-pname">@item.ProductName</td>
+                <td>@item.Quantity.ToString("0.##")</td>
+                <td>@item.UnitPrice.ToString("0.00")</td>
+                <td class="right">@item.TaxableAmount.ToString("0.00")</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- ================= LAST PAGE ================= -->
+    @if (Model.Page.IsLastPage && Model.Page.Summary != null)
+    {
+    <div class="divider"></div>
+
+    <!-- SUMMARY -->
+    <table class="summary">
+        <tr>
+            <td>Subtotal</td>
+            <td class="right">@Model.Page.Summary.SubTotal.ToString("0.00")</td>
+        </tr>
+        <tr>
+            <td>Cash Discount</td>
+            <td class="right">@Model.Page.Summary.CashDiscount.ToString("0.00")</td>
+        </tr>
+        <tr>
+            <td>Taxable Amount</td>
+            <td class="right">@Model.Page.Summary.TaxableAmount.ToString("0.00")</td>
+        </tr>
+        <tr>
+            <td>CGST</td>
+            <td class="right">@Model.Page.Summary.Cgst.ToString("0.00")</td>
+        </tr>
+        <tr>
+            <td>SGST</td>
+            <td class="right">@Model.Page.Summary.Sgst.ToString("0.00")</td>
+        </tr>
+    </table>
+
+    <!-- NET PAYABLE -->
+    <div class="total-box">
+        <table>
+            <tr>
+                <td>NET PAYABLE</td>
+                <td class="right">₹@Model.Page.Summary.NetPayable.ToString("0.00")</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- AMOUNT IN WORDS -->
+    <div class="amount-words">
+        <b>Amount in Words:</b><br />
+        @Model.Page.Summary.AmountInWords
+    </div>
+
+    <div class="double-divider"></div>
+
+    <!-- TERMS -->
+    @if (Model.Page.Terms != null && Model.Page.Terms.Count > 0)
+    {
+    <div class="terms">
+        <div class="terms-title">Terms &amp; Conditions:</div>
+        @for (int i = 0; i < Model.Page.Terms.Count; i++)
+        {
+        <div class="term-row">@(i + 1). @Model.Page.Terms[i]</div>
+        }
+    </div>
+    }
+
+    <!-- FOOTER -->
+    <div class="footer">
+        THANK YOU<br /><br />
+        Authorised Signatory
+    </div>
+    }
+    else
+    {
+    <!-- ================= CONTINUATION ================= -->
+    <div class="divider"></div>
+    <div class="center">@Model.Page.ContinuationText</div>
+    <div class="total-box">
+        <table>
+            <tr>
+                <td>C/F TOTAL</td>
+                <td class="right">₹@Model.Page.CarriedForward.ToString("0.00")</td>
+            </tr>
+        </table>
+    </div>
+    }
+</div>
