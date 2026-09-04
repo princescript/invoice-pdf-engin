@@ -57,7 +57,7 @@ public sealed class Thermal80mmRenderer : BaseInvoiceRenderer
             },
             new()
             {
-                column_key = "taxable_value",
+                column_key = "taxable_amount",
                 column_name = "Amount",
                 display_order = 5,
                 is_visible = true
